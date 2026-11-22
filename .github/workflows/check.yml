@@ -1,0 +1,41 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  TOOLS_REV: 7c75f57712dc82b5f68a530f3a311f1f2de59571
+
+jobs:
+  validate-uv:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [Ivans-Mac-mini, Mooings-MacBook-Air, Mooings-MacBook-Pro]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: >-
+          uvx --from "git+https://github.com/ivankovnatsky/tools@${TOOLS_REV}"
+          tools validate "machines/${{ matrix.machine }}.yaml"
+          --platform darwin --config-dir .
+
+  validate-nix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [Ivans-Mac-mini, Mooings-MacBook-Air, Mooings-MacBook-Pro]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - run: >-
+          nix run "github:ivankovnatsky/tools/${TOOLS_REV}#tools" --
+          validate "machines/${{ matrix.machine }}.yaml"
+          --platform darwin --config-dir .
