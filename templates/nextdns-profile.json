@@ -16,6 +16,12 @@
       "tlds": [
         {
           "id": "ru"
+        },
+        {
+          "id": "su"
+        },
+        {
+          "id": "xn--p1ai"
         }
       ]
     },
@@ -108,6 +114,10 @@
         "active": true
       },
       {
+        "id": "acgtracker.com",
+        "active": true
+      },
+      {
         "id": "aliexpress.com",
         "active": true
       },
@@ -121,6 +131,10 @@
       },
       {
         "id": "cdn-updates.orbstack.dev",
+        "active": true
+      },
+      {
+        "id": "corbina.net",
         "active": true
       },
       {
