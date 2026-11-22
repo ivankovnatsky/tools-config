@@ -32,6 +32,8 @@ gh repo edit ivankovnatsky/tools-config --default-branch main
 ## Bootstrap
 
 ```console
+# FIXME: We don't have brew on fresh machine, we use uv to do it, we download
+# it and then we install it I guess, or we check before what is best way.
 # Install uv (Python package manager) and ghq
 brew install uv ghq
 
