@@ -9,8 +9,12 @@ configs.
 
 ```console
 # Create the GitHub repo
-gh repo create ivankovnatsky/tools-config --public \
+gh repo create ivankovnatsky/tools-config --private \
   --description "Per-host declarative config for tools"
+
+# Or switch an existing public repo
+gh repo edit ivankovnatsky/tools-config --visibility private \
+  --accept-visibility-change-consequences
 
 # Clone via ghq
 ghq get ivankovnatsky/tools-config
