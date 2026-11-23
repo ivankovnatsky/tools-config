@@ -1,5 +1,5 @@
 # macOS user and /etc files mini and the mooing laptops share, on top of
-# ../base/files.yaml. Host files append their own entries.
+# ../base/. Host files append their own entries.
 fetch:
   "~/Library/Application Support/Firefox/Profiles/default/extensions/addon@darkreader.org.xpi":
     url: https://addons.mozilla.org/firefox/downloads/file/5055786/darkreader-4.9.133.xpi

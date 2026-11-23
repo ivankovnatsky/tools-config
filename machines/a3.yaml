@@ -1,7 +1,7 @@
 # a3 on Arch Linux (exploration). Not for a3 while it runs NixOS:
 # home-manager's local.tools shares ~/.local/state/tools/state.json there.
-# Parts that need tools sections not built yet live in machines/a3/pending/
-# and are not included below.
+# Parts that need tools sections not built yet, or a person at the console,
+# live in machines/a3/pending/ and are not included below.
 include:
   - ../shared/base.yaml
   - a3/sops.yaml
@@ -9,6 +9,7 @@ include:
   - a3/packages.yaml
   - a3/files.yaml
   - a3/files-system.yaml
+  - a3/users.yaml
   - a3/mgmt/syncthing.yaml
 
 vars:

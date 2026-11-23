@@ -1,5 +1,8 @@
 include:
+  - base/fetch.yaml
   - base/files.yaml
+  - base/git-repos.yaml
+  - base/links.yaml
 
 stateFile: ~/.local/state/tools/state.json
 

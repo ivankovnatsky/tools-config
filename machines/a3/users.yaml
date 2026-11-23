@@ -1,5 +1,3 @@
-# PENDING: needs the Linux backend of the tools `users` section; not included
-# from machines/a3.yaml (the Mac backend would reject these keys).
 users:
   ivan:
     uid: 1000

@@ -1,4 +1,4 @@
-# User files for a3; shared/base/files.yaml has the ones every machine
+# User files for a3; shared/base/ has the ones every machine
 # shares. System files are in files-system.yaml.
 
 # Keys are literal paths: ${vars} are not substituted in them.
