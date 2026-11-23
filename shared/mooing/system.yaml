@@ -26,6 +26,9 @@ defaults:
     com.apple.Terminal:
       Default Window Settings: Basic
       Startup Window Settings: Basic
+    # Stop Outlook adding its "Get Outlook for Mac" signature by default.
+    com.microsoft.Outlook:
+      DisableDefaultAppSignature: true
     # Keep the pinned 2.1.4 (files.yaml fetch): tools replaces a self-updated app.
     io.nextdns.NextDNSMac:
       SUEnableAutomaticChecks: false
