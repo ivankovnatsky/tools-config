@@ -1,3 +1,6 @@
+include:
+  - base/files.yaml
+
 stateFile: ~/.local/state/tools/state.json
 
 vars:
@@ -20,6 +23,20 @@ uv:
       binary: claude-statusline
 
 templates:
+  # Host kitty.conf files include it and add their own settings.
+  kitty-common:
+    path: ~/.config/kitty/common.conf
+    file: shared/home/.config/kitty/common.conf
+    mode: "0644"
+  # pi runs a `!`-prefixed key as a command, so the key stays in its sops file.
+  pi-auth:
+    path: ~/.pi/agent/auth.json
+    format: json
+    mode: "0600"
+    content:
+      anthropic:
+        type: api_key
+        key: "!cat ${sopsPath:anthropic-api-key}"
   claude-settings:
     path: ~/.claude/settings.json
     file: templates/claude-settings.json

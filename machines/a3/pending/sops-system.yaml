@@ -1,9 +1,9 @@
-# PENDING: needs root-phase sops/templates; not included from machines/a3.yaml.
-# Entries merge into the `sops`/`templates` sections of machines/a3/sops.yaml;
-# a `path` the user cannot write makes them system entries that `sudo tools
-# deploy` decrypts with the same age config and writes root:root 0600 to
+# PENDING: needs root-phase sops; not included from machines/a3.yaml.
+# Entries merge into the `sops` section of machines/a3/sops.yaml; a `path`
+# the user cannot write makes them system entries that `sudo tools deploy`
+# decrypts with the same age config and writes root:root 0600 to
 # /etc/credstore, where LoadCredential= finds them by file name
-# (pending/systemd.yaml).
+# (pending/systemd.yaml). Root templates are in pending/templates-system.yaml.
 sops:
   secrets:
     credstore-external-domain:
@@ -46,44 +46,3 @@ sops:
       path: /etc/credstore/beszel-hub-public-key
       mode: "0600"
       restartUnits: [systemd:beszel-agent.service]
-
-templates:
-  stubby.yml:
-    path: /etc/credstore/stubby.yml
-    mode: "0600"
-    restartUnits: [systemd:stubby.service]
-    content: |
-      resolution_type: GETDNS_RESOLUTION_STUB
-      dns_transport_list:
-        - GETDNS_TRANSPORT_TLS
-      tls_authentication: GETDNS_AUTHENTICATION_REQUIRED
-      tls_query_padding_blocksize: 128
-      round_robin_upstreams: 1
-      idle_timeout: 10000
-      listen_addresses:
-        - ${bindAddress}@5453
-      upstream_recursive_servers:
-        - address_data: ${sops:nextdns-server-a3-1}
-          tls_auth_name: ${sops:nextdns-endpoint-a3}
-        - address_data: ${sops:nextdns-server-a3-2}
-          tls_auth_name: ${sops:nextdns-endpoint-a3}
-  # Included by /etc/dnsmasq.conf; dnsmasq reads it as root before it
-  # drops to the dnsmasq user.
-  dnsmasq-domain.conf:
-    path: /etc/credstore/dnsmasq-domain.conf
-    mode: "0600"
-    restartUnits: [systemd:dnsmasq.service]
-    content: |
-      domain=${sops:credstore-external-domain}
-      local=/${sops:credstore-external-domain}/
-      dhcp-option=option:domain-search,${sops:credstore-external-domain}
-      address=/${sops:credstore-external-domain}/${a3Ip}
-      mx-host=${sops:credstore-external-domain},${sops:credstore-external-domain},10
-  open-webui.env:
-    path: /etc/credstore/open-webui.env
-    mode: "0600"
-    restartUnits: [systemd:open-webui.service]
-    content: |
-      WEBUI_URL=https://openwebui.${sops:credstore-external-domain}
-      # Here, not in Environment=: it must override /etc/open-webui/environment.
-      OLLAMA_BASE_URL=http://127.0.0.1:11434

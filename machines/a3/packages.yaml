@@ -123,25 +123,12 @@ curlShell:
       for p in ~/.local/bin/agy ~/.cache/antigravity; do
       if [ -e "$p" ] || [ -L "$p" ]; then trash "$p"; fi; done
 
-# Keys are literal paths: ${vars} are not substituted in them.
-fetch:
-  ~/.config/nvim/spell/uk.utf-8.spl:
-    url: https://ftp.nluug.nl/vim/runtime/spell/uk.utf-8.spl
-    sha256: e1686ca4a54d7068fe66e9a6921f3bad29ccbf14046bf7048598cbe6ec072814
-  ~/.local/bin/treefmt:
-    url: https://github.com/numtide/treefmt/releases/download/v2.6.0/treefmt_2.6.0_linux_amd64.tar.gz
-    sha256: 2deff4c0f381d560784c5632cf5860da712891ccd9185306e73d8ba37778ab7f
-    install: |
-      tar -xzf "$src" treefmt
-      mv treefmt "$out"
-    mode: "0755"
-  ~/.local/bin/hadolint:
-    url: https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64
-    sha256: c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507
-    mode: "0755"
-  ~/.mozilla/firefox/dev-edition-default/extensions/addon@darkreader.org.xpi:
-    url: https://addons.mozilla.org/firefox/downloads/file/5055786/darkreader-4.9.133.xpi
-    sha256: eb06c5096d761616c7f1d954c11524ca4bff4fe7229044dc1fce288a8c0853ab
-  "~/.mozilla/firefox/dev-edition-default/extensions/{446900e4-71c2-419f-a6a7-df9c091e268b}.xpi":
-    url: https://addons.mozilla.org/firefox/downloads/file/5125667/bitwarden_password_manager-2026.10.0.xpi
-    sha256: a25e02e961f4ffcecda12584f32f1993102ad7509e9ca84582e5287109f5bd20
+ollamaModels:
+  models:
+    - gemma4:26b
+
+flatpak:
+  remotes:
+    flathub: https://dl.flathub.org/repo/flathub.flatpakrepo
+  packages:
+    - com.bitwarden.desktop

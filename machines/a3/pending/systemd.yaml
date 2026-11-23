@@ -1,7 +1,7 @@
 # PENDING: needs the tools `systemd` section and systemd:/systemd-user:
 # restartUnits; not included from machines/a3.yaml. Proposed shape: mappings
 # render to INI sections, a list repeats the key, "" first resets it.
-# Credentials come from /etc/credstore (pending/sops-system.yaml) via
+# Credentials come from /etc/credstore (pending/*-system.yaml) via
 # LoadCredential=, readable as $CREDENTIALS_DIRECTORY or %d.
 systemd:
   system:
@@ -13,14 +13,12 @@ systemd:
     avahi-daemon.service: { enable: true }
     bluetooth.service: { enable: true }
     sddm.service: { enable: true }
-
     stubby.service:
       enable: true
       dropIn:
         Service:
           LoadCredential: stubby.yml
           ExecStart: ["", "/usr/bin/stubby -C %d/stubby.yml"]
-
     # No After=stubby: dnsmasq is Before=network-online.target and stubby
     # After= it, so that would be an ordering cycle. strict-order falls back
     # to 1.1.1.1 until stubby answers.
@@ -30,7 +28,6 @@ systemd:
       dropIn:
         Unit:
           Wants: stubby.service
-
     # Repo caddy unit with the xcaddy-built /usr/local/bin/caddy; Caddyfile
     # rendered at start like nix-config http.nix preStart. The repo package's
     # tmpfiles and ReadWritePaths cover /run/caddy and /var/log/caddy.
@@ -66,7 +63,6 @@ systemd:
               "",
               "/usr/local/bin/caddy reload --config /run/caddy/Caddyfile --adapter caddyfile --force",
             ]
-
     tailscaled.service: { enable: true }
     # nixpkgs services.tailscale.extraSetFlags; routes stay a one-time
     # `tailscale set --advertise-routes=192.168.50.0/24`.
@@ -82,7 +78,6 @@ systemd:
           ExecStart: /usr/bin/tailscale set --accept-dns=false
         Install:
           WantedBy: multi-user.target
-
     ollama.service:
       enable: true
       dropIn:
@@ -90,7 +85,6 @@ systemd:
           Environment:
             - OLLAMA_HOST=0.0.0.0:11434
             - OLLAMA_CONTEXT_LENGTH=211920
-
     # AUR open-webui serves on 8080 and its wrapper takes no arguments; Caddy
     # and gatus expect 8091. The version pin must follow the AUR pkgver.
     open-webui.service:
@@ -106,7 +100,6 @@ systemd:
           ExecStart:
             - ""
             - /usr/bin/uvx --python 3.11 open-webui@0.13.4 serve --host 0.0.0.0 --port 8091
-
     # Media stays at nix-config's /storage/data/photos.
     immich-server.service:
       enable: true
@@ -119,7 +112,6 @@ systemd:
           EnvironmentFile: /etc/immich-a3.conf
           ReadWritePaths: /storage/data/photos
     immich-machine-learning.service: { enable: true }
-
     beszel-agent.service:
       enable: true
       dropIn:
@@ -128,7 +120,6 @@ systemd:
           Environment:
             - LISTEN=45876
             - KEY_FILE=%d/beszel-hub-public-key
-
     auto-poweroff-notify.service:
       unit:
         Unit: { Description: Auto power-off notification }
@@ -159,12 +150,10 @@ systemd:
         Unit: { Description: Daily auto power-off at 22:20 }
         Timer: { OnCalendar: "*-*-* 22:20:00", Persistent: false }
         Install: { WantedBy: timers.target }
-
     sleep.target: { mask: true }
     suspend.target: { mask: true }
     hibernate.target: { mask: true }
     hybrid-sleep.target: { mask: true }
-
   user:
     syncthing.service:
       enable: true
@@ -175,7 +164,6 @@ systemd:
               "",
               "/usr/bin/syncthing serve --no-browser --no-restart --gui-address=0.0.0.0:8384",
             ]
-
     # REPOSYNC_TIMER=1 marks a timer run: reposync waits out the first
     # minutes after boot.
     reposync.service:
@@ -189,7 +177,6 @@ systemd:
       unit:
         Timer: { OnBootSec: 1min, OnUnitActiveSec: 5min }
         Install: { WantedBy: timers.target }
-
     notifications-digest.service:
       unit:
         Service:
@@ -200,7 +187,6 @@ systemd:
       unit:
         Timer: { OnCalendar: "*-*-* 21:00:00" }
         Install: { WantedBy: timers.target }
-
     mbsync-icloud.service:
       unit:
         Unit: { Description: mbsync iCloud sync }
@@ -212,7 +198,6 @@ systemd:
       unit:
         Timer: { OnBootSec: 1min, OnUnitActiveSec: 600s }
         Install: { WantedBy: timers.target }
-
     settings-daemon.service:
       enable: true
       unit:
@@ -224,7 +209,6 @@ systemd:
           Restart: on-failure
           RestartSec: 30
         Install: { WantedBy: default.target }
-
     # The Macs run this as the tools-mgmt launchd agent every 3h.
     tools-mgmt.service:
       unit:
@@ -236,7 +220,6 @@ systemd:
       unit:
         Timer: { OnBootSec: 5min, OnUnitActiveSec: 3h }
         Install: { WantedBy: timers.target }
-
     # The permission persists: removing the unit does not revoke it.
     kde-remote-desktop-authorize.service:
       enable: true
@@ -253,5 +236,4 @@ systemd:
             org.freedesktop.impl.portal.PermissionStore
             SetPermission sbssas kde-authorized true remote-desktop "" 1 yes
         Install: { WantedBy: graphical-session.target }
-
     gpg-agent-ssh.socket: { enable: true }

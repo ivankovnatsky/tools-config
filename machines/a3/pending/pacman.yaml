@@ -14,7 +14,6 @@ pacman:
     - lib32-nvidia-utils
     - tpm2-tss
     - tpm2-tools
-
     # Services.
     - nftables
     - avahi
@@ -22,7 +21,8 @@ pacman:
     - dnsmasq
     - stubby
     - tailscale
-    # Unit, user and dirs only; the binary is xcaddy-built (machines/a3.yaml).
+    # Unit, user and dirs only; the binary is xcaddy-built
+    # (machines/a3/files.yaml).
     - caddy
     - ollama-cuda
     # immich-server needs these; valkey provides redis and redis.service.
@@ -41,7 +41,6 @@ pacman:
     - curl
     - python
     - sops
-
     # Desktop.
     - plasma-meta
     - sddm
@@ -63,7 +62,6 @@ pacman:
     - kitty
     - wl-clipboard
     - libnotify
-
     # Sensors and monitoring.
     - nvtop
     - amdgpu_top
@@ -75,7 +73,6 @@ pacman:
     - fastfetch
     - lsof
     - nethogs
-
     # Shells and CLIs (nix-config home packages and home-manager modules).
     - fish
     - zsh

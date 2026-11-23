@@ -1,4 +1,4 @@
-# PENDING: append to machines/a3.yaml `files` once the AUR immich package
+# PENDING: append to machines/a3/files-system.yaml once the AUR immich package
 # (pending/pacman.yaml) has created the immich user; tmpfiles fails on an
 # unknown user.
 files:

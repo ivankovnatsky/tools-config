@@ -1,0 +1,119 @@
+# User files for a3; shared/base/files.yaml has the ones every machine
+# shares. System files are in files-system.yaml.
+
+# Keys are literal paths: ${vars} are not substituted in them.
+fetch:
+  ~/.local/bin/treefmt:
+    url: https://github.com/numtide/treefmt/releases/download/v2.6.0/treefmt_2.6.0_linux_amd64.tar.gz
+    sha256: 2deff4c0f381d560784c5632cf5860da712891ccd9185306e73d8ba37778ab7f
+    install: |
+      tar -xzf "$src" treefmt
+      mv treefmt "$out"
+    mode: "0755"
+  ~/.local/bin/hadolint:
+    url: https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64
+    sha256: c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507
+    mode: "0755"
+  ~/.mozilla/firefox/dev-edition-default/extensions/addon@darkreader.org.xpi:
+    url: https://addons.mozilla.org/firefox/downloads/file/5055786/darkreader-4.9.133.xpi
+    sha256: eb06c5096d761616c7f1d954c11524ca4bff4fe7229044dc1fce288a8c0853ab
+  "~/.mozilla/firefox/dev-edition-default/extensions/{446900e4-71c2-419f-a6a7-df9c091e268b}.xpi":
+    url: https://addons.mozilla.org/firefox/downloads/file/5125667/bitwarden_password_manager-2026.10.0.xpi
+    sha256: a25e02e961f4ffcecda12584f32f1993102ad7509e9ca84582e5287109f5bd20
+
+files:
+  - target: ~/.config/kwinoutputconfig.json
+    source: machines/a3/home/.config/kwinoutputconfig.json
+    mode: "0644"
+    backup: false
+  - target: ~/.pi/agent/models.json
+    source: machines/a3/home/.pi/agent/models.json
+    mode: "0644"
+  - target: ~/.gnupg/gpg-agent.conf
+    source: machines/a3/home/.gnupg/gpg-agent.conf
+    mode: "0600"
+    onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
+  - target: ~/.gitconfig
+    source: machines/a3/home/.gitconfig
+    mode: "0644"
+  # dotfiles puts config.nu where macOS nushell reads it.
+  - target: ~/.config/nushell/config.nu
+    source: dotfiles/Library/Application Support/nushell/config.nu
+    mode: "0644"
+  - target: ~/.ssh/authorized_keys
+    source: machines/a3/home/.ssh/authorized_keys
+    mode: "0600"
+  - target: ~/Mail/iCloud
+    directory: true
+    mode: "0700"
+  # caddy with caddy-dns/cloudflare, built like on the Macs; the root entry
+  # in files-system.yaml installs it as /usr/local/bin/caddy for the repo caddy unit.
+  - target: ~/.local/share/caddy/build.env
+    source: machines/a3/home/.local/share/caddy/build.env
+    mode: "0644"
+    onChange: >-
+      . ${home}/.local/share/caddy/build.env &&
+      ${goBin}/xcaddy build "$CADDY_VERSION"
+      --with "github.com/caddy-dns/cloudflare@$CADDY_DNS_CLOUDFLARE_VERSION"
+      --output ${home}/.local/share/caddy/caddy
+  - target: ${firefoxProfile}/user.js
+    source: machines/a3/home/.mozilla/firefox/dev-edition-default/user.js
+    mode: "0644"
+  - target: ${firefoxProfile}/chrome/userContent.css
+    source: machines/a3/home/.mozilla/firefox/dev-edition-default/chrome/userContent.css
+    mode: "0644"
+  - target: ~/.mozilla/firefox/profiles.ini
+    source: machines/a3/home/.mozilla/firefox/profiles.ini
+    mode: "0644"
+    backup: false
+  - target: ~/.config/plasma-workspace/env/10-import-systemd-env.sh
+    source: machines/a3/home/.config/plasma-workspace/env/10-import-systemd-env.sh
+    mode: "0644"
+  - target: ${localBin}/steam-launcher
+    source: machines/a3/home/.local/bin/steam-launcher
+    mode: "0755"
+  - source: ${toolsPath}/packages/eat/eat.sh
+    target: ${localBin}/eat
+    mode: "0755"
+  - source: ${toolsPath}/packages/find-grep/find-grep.sh
+    target: ${localBin}/find-grep
+    mode: "0755"
+  - source: ${toolsPath}/packages/ghq-cd/ghq-cd.sh
+    target: ${localBin}/ghq-cd
+    mode: "0755"
+  - source: ${toolsPath}/packages/go-lint-wrapper/go-lint-wrapper.sh
+    target: ${localBin}/go-lint-wrapper
+    mode: "0755"
+  - source: ${toolsPath}/packages/gpg-edit/gpg-edit.sh
+    target: ${localBin}/gpg-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/gwq-merge/gwq-merge.sh
+    target: ${localBin}/gwq-merge
+    mode: "0755"
+  - source: ${toolsPath}/packages/image-meta/image-meta.sh
+    target: ${localBin}/image-meta
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-edit-staged/nvim-edit-staged.sh
+    target: ${localBin}/nvim-edit-staged
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-find-edit/nvim-find-edit.sh
+    target: ${localBin}/nvim-find-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/path-copy/path-copy.sh
+    target: ${localBin}/path-copy
+    mode: "0755"
+  - source: ${toolsPath}/packages/reboot/reboot.sh
+    target: ${localBin}/reboot
+    mode: "0755"
+  - source: ${toolsPath}/packages/tac/tac.sh
+    target: ${localBin}/tac
+    mode: "0755"
+  - source: ${toolsPath}/packages/tmux-attach/tmux-attach.sh
+    target: ${localBin}/tmux-attach
+    mode: "0755"
+  - source: ${toolsPath}/packages/torrent-dl/torrent-dl.fish
+    target: ${localBin}/torrent-dl
+    mode: "0755"
+  - source: ${toolsPath}/packages/backup-system/backup-system.sh
+    target: ${localBin}/backup-system
+    mode: "0755"

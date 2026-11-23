@@ -9,7 +9,6 @@ include:
   - Ivans-Mac-mini/templates/ghorg.yaml
   - Ivans-Mac-mini/templates/mailpit.yaml
   - Ivans-Mac-mini/templates/miniserve.yaml
-  - Ivans-Mac-mini/templates/pi.yaml
   - Ivans-Mac-mini/templates/podservice.yaml
   - Ivans-Mac-mini/templates/rabbitmq.yaml
   - Ivans-Mac-mini/templates/rbw.yaml
@@ -211,9 +210,6 @@ files:
   - target: ~/.config/uv/uv.toml
     source: machines/Ivans-Mac-mini/.config/uv/uv.toml
     mode: "0644"
-  - target: ~/.local/bin/diff-deep
-    source: shared/home/.local/bin/diff-deep
-    mode: "0755"
   # nix-config home/git/default.nix activation.ghAuth (laptops get gh auth
   # from sops). Failed runs retry next deploy.
   - target: ~/.local/bin/gh-auth-login

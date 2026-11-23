@@ -28,7 +28,6 @@ templates:
     path: ~/.config/env/env.nu
     file: machines/a3/home/.config/env/env.nu
     mode: "0644"
-
   rbw-config:
     path: ~/.config/rbw/config.json
     format: json
@@ -38,17 +37,6 @@ templates:
       lock_timeout: 2419200
       sync_interval: 3600
       pinentry: /usr/bin/pinentry-tty
-
-  # pi runs a `!`-prefixed key as a command, so the key stays in its sops file.
-  pi-auth:
-    path: ~/.pi/agent/auth.json
-    format: json
-    mode: "0600"
-    content:
-      anthropic:
-        type: api_key
-        key: "!cat ${sopsPath:anthropic-api-key}"
-
   # https://github.com/gabrie30/ghorg/blob/master/sample-conf.yaml
   ghorg-conf:
     path: ~/.config/ghorg/conf.yaml
@@ -64,7 +52,6 @@ templates:
       GHORG_ABSOLUTE_PATH_TO_CLONE_TO: ${home}/Sources/github.com
       GHORG_SKIP_ARCHIVED: true
       GHORG_GITHUB_TOKEN: ${sopsPath:github-token}
-
   reposync-config:
     path: ~/.config/reposync/config.json
     format: json
@@ -123,7 +110,6 @@ templates:
           remoteUrl: https://forgejo.@domain@/@username@/cv.git
           branch: main
           identity: *forgejoIdentity
-
   # nix-config modules/home/mail (iCloud via mbsync, msmtp, himalaya).
   mbsyncrc:
     path: ~/.mbsyncrc
@@ -201,13 +187,11 @@ templates:
       folder.aliases.trash = "Deleted Messages"
       folder.aliases.junk = "Junk"
       folder.aliases.archive = "Archive"
-
   # Opens Big Picture when started without arguments.
   steam-desktop:
     path: ~/.local/share/applications/steam.desktop
     file: machines/a3/home/.local/share/applications/steam.desktop
     mode: "0644"
-
   forgejo-credential-helper:
     path: ~/.local/bin/forgejo-credential-helper
     file: templates/forgejo-credential-helper.sh

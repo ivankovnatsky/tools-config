@@ -1,5 +1,5 @@
 # PENDING: /etc files that can lock out ssh, sudo, network, packages or boot.
-# Append to machines/a3.yaml `files` once files entries support `check:`
+# Append to machines/a3/files-system.yaml once files entries support `check:`
 # (tools worktree linux-root-order; %s is the staged new file). Entries
 # without a usable check stay manual: deploy them one at a time by hand, with
 # a console or a second session open.
@@ -29,7 +29,6 @@ files:
     source: machines/a3/system/etc/udev/rules.d/90-a3.rules
     mode: "0644"
     check: udevadm verify %s
-
   # Manual: no validator.
   # Network: NetworkManager device handling and ARP/forwarding sysctls.
   - target: /etc/NetworkManager/conf.d/a3.conf
