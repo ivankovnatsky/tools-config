@@ -1,0 +1,2 @@
+DEFAULT_BROWSER=/usr/bin/firefox-developer-edition
+QT_LOGGING_RULES=default.warning=false;qt.qml.typeregistration.warning=false;qt.qpa.services.warning=false

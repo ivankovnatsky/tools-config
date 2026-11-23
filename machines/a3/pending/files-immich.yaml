@@ -1,0 +1,7 @@
+# PENDING: append to machines/a3.yaml `files` once the AUR immich package
+# (pending/pacman.yaml) has created the immich user; tmpfiles fails on an
+# unknown user.
+files:
+  - target: /etc/tmpfiles.d/immich-a3.conf
+    source: machines/a3/system/etc/tmpfiles.d/immich-a3.conf
+    mode: "0644"

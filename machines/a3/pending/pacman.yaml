@@ -1,0 +1,178 @@
+# PENDING: needs the tools `pacman` section; not included from machines/a3.yaml.
+# Repo and AUR names checked against the archlinux.org packages JSON API and
+# AUR RPC v5 on 2026-11-21. Needs [multilib] (pending/files-sensitive.yaml).
+# Source order: official repos, then AUR, then custom builds (caddy).
+pacman:
+  packages:
+    # Kernel, initramfs, GPU driver, sudo, sshd and NetworkManager stay
+    # manual (pacstrap): a removal here would uninstall what boots or reaches
+    # the box. Base: linux linux-headers linux-firmware amd-ucode lvm2
+    # nvidia-open nvidia-utils sudo openssh networkmanager (linux-lts +
+    # nvidia-open-lts is the alternative kernel).
+    - dkms
+    - nvidia-settings
+    - lib32-nvidia-utils
+    - tpm2-tss
+    - tpm2-tools
+
+    # Services.
+    - nftables
+    - avahi
+    - nss-mdns
+    - dnsmasq
+    - stubby
+    - tailscale
+    # Unit, user and dirs only; the binary is xcaddy-built (machines/a3.yaml).
+    - caddy
+    - ollama-cuda
+    # immich-server needs these; valkey provides redis and redis.service.
+    - postgresql
+    - vectorchord
+    - jellyfin-ffmpeg
+    - libvips
+    - valkey
+    - syncthing
+    - bluez
+    - bluez-utils
+    - pacman-contrib
+    # tools trashes removals with gio (glib2) or trash-put.
+    - trash-cli
+    - git
+    - curl
+    - python
+    - sops
+
+    # Desktop.
+    - plasma-meta
+    - sddm
+    - xdg-desktop-portal-kde
+    - kwallet-pam
+    - pipewire
+    - pipewire-pulse
+    - wireplumber
+    - flatpak
+    - steam
+    - partitionmanager
+    - krdc
+    - ttf-hack-nerd
+    - noto-fonts
+    - noto-fonts-emoji
+    - firefox-developer-edition
+    - discord
+    - obsidian
+    - kitty
+    - wl-clipboard
+    - libnotify
+
+    # Sensors and monitoring.
+    - nvtop
+    - amdgpu_top
+    - rocm-smi-lib
+    - lm_sensors
+    - smartmontools
+    - pciutils
+    - btop
+    - fastfetch
+    - lsof
+    - nethogs
+
+    # Shells and CLIs (nix-config home packages and home-manager modules).
+    - fish
+    - zsh
+    - nushell
+    - starship
+    - atuin
+    - fzf
+    - zoxide
+    - direnv
+    - tmux
+    - neovim
+    # nvim-treesitter compiles parsers with it.
+    - tree-sitter-cli
+    - lua-language-server
+    - gopls
+    - rust-analyzer
+    - pyright
+    - tinymist
+    - yazi
+    - ranger
+    - ffmpegthumbnailer
+    - lsd
+    - bat
+    - mpv
+    - ffmpeg
+    - github-cli
+    - git-delta
+    - ghq
+    - gitleaks
+    - pre-commit
+    - rumdl
+    - gnupg
+    - pinentry
+    - rbw
+    - age
+    - isync
+    - msmtp
+    - himalaya
+    - parallel
+    - jq
+    - go-yq
+    - ripgrep
+    - fd
+    - tree
+    - unzip
+    - file
+    - wget
+    - aria2
+    - pv
+    - pigz
+    - net-tools
+    - bind
+    - doggo
+    - curlie
+    - autossh
+    - bubblewrap
+    - rclone
+    - magic-wormhole
+    - duf
+    - dust
+    - erdtree
+    - hyperfine
+    - glow
+    - gum
+    - perl-image-exiftool
+    - imagemagick
+    - poppler
+    - pandoc-cli
+    - typst
+    - typstyle
+    - typos
+    - shellcheck
+    - shfmt
+    - stylua
+    - ruff
+    - prettier
+    - gofumpt
+    - golangci-lint
+    - go
+    - rust
+    - nodejs
+    - npm
+    - uv
+    - make
+    - grc
+    - libpulse
+
+# AUR, manual for now (the pacman section takes only `packages`): built as
+# the invoking user, never by root. Read each PKGBUILD first.
+#   nct6687d-dkms-git
+#   zsa-zapp
+#   powerstat
+#   beszel-agent-bin
+#   open-webui
+#   immich-server (split package: clone and build pkgbase `immich`)
+#   immich-machine-learning (/etc/immich.conf enables ML on 127.0.0.1:3003)
+#   ungoogled-chromium-bin
+#   z.lua
+#   forgit
+#   velocidrone

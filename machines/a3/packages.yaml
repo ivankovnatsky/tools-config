@@ -1,0 +1,147 @@
+# User-phase packages. Distro packages (CLIs included) are in
+# pending/pacman.yaml; these are what Arch and the AUR don't carry, own
+# tools-repo items, and per-user installers.
+npm:
+  packages:
+    "@earendil-works/pi-coding-agent": {}
+    "@bitwarden/cli": {}
+    "@steipete/summarize": {}
+
+uv:
+  packages:
+    yt-dlp:
+      source: yt-dlp[default,curl-cffi]
+    openai-whisper: {}
+    markitdown: {}
+    grip: {}
+    homelab:
+      source: git+file://${toolsPath}#subdirectory=packages/homelab
+      binary: homelab
+    notifications:
+      source: git+file://${toolsPath}#subdirectory=packages/notifications
+      binary: notifications
+    reposync:
+      source: git+file://${toolsPath}#subdirectory=packages/reposync
+      binary: reposync
+    settingsctl:
+      source: git+file://${toolsPath}#subdirectory=packages/settingsctl
+      binary: settings
+    gh-pr:
+      source: git+file://${toolsPath}#subdirectory=packages/gh-pr
+      binary: gh-pr
+    asusrouter-cli:
+      source: git+file://${toolsPath}#subdirectory=packages/asusrouter-cli
+      binary: asusrouter-cli
+    backup-home:
+      source: git+file://${toolsPath}#subdirectory=packages/backup-home
+      binary: backup-home
+    cleanup-home:
+      source: git+file://${toolsPath}#subdirectory=packages/cleanup-home
+      binary: cleanup-home
+    dns:
+      source: git+file://${toolsPath}#subdirectory=packages/dns
+      binary: dns
+    gh-notifications:
+      source: git+file://${toolsPath}#subdirectory=packages/gh-notifications
+      binary: gh-notifications
+    git-restore:
+      source: git+file://${toolsPath}#subdirectory=packages/git-restore
+      binary: git-restore
+    gpg-pass:
+      source: git+file://${toolsPath}#subdirectory=packages/gpg-pass
+      binary: gpg-pass
+    arr-mgmt:
+      source: git+file://${toolsPath}#subdirectory=packages/arr-mgmt
+      binary: arr-mgmt
+    beszel-mgmt:
+      source: git+file://${toolsPath}#subdirectory=packages/beszel-mgmt
+      binary: beszel-mgmt
+    forgejo-mgmt:
+      source: git+file://${toolsPath}#subdirectory=packages/forgejo-mgmt
+      binary: forgejo-mgmt
+    jellyfin-mgmt:
+      source: git+file://${toolsPath}#subdirectory=packages/jellyfin-mgmt
+      binary: jellyfin-mgmt
+    nextdns-mgmt:
+      source: git+file://${toolsPath}#subdirectory=packages/nextdns-mgmt
+      binary: nextdns-mgmt
+    syncthing-mgmt:
+      source: git+file://${toolsPath}#subdirectory=packages/syncthing-mgmt
+      binary: syncthing-mgmt
+    ps-top:
+      source: git+file://${toolsPath}#subdirectory=packages/ps-top
+      binary: ps-top
+    subs:
+      source: git+file://${toolsPath}#subdirectory=packages/subs
+      binary: subs
+    tasks:
+      source: git+file://${toolsPath}#subdirectory=packages/tasks-cli
+      binary: tasks
+    youtube:
+      source: git+file://${toolsPath}#subdirectory=packages/youtube
+      binary: youtube
+
+go:
+  packages:
+    go-grip:
+      source: github.com/chrishrb/go-grip
+      binary: go-grip
+    gwq:
+      source: github.com/d-kuro/gwq/cmd/gwq
+      binary: gwq
+    ggh:
+      source: github.com/byawitz/ggh
+      binary: ggh
+    ghorg:
+      source: github.com/gabrie30/ghorg
+      binary: ghorg
+    q:
+      source: github.com/natesales/q
+      binary: q
+    username:
+      source: github.com/ivankovnatsky/username
+      binary: username
+    xcaddy:
+      source: github.com/caddyserver/xcaddy/cmd/xcaddy
+      binary: xcaddy
+
+cargo:
+  packages:
+    genpass:
+      version: 0.5.1
+
+curlShell:
+  "https://claude.ai/install.sh":
+    shell: bash
+    uninstall: >-
+      for p in ~/.local/bin/claude ~/.local/share/claude ~/.local/state/claude
+      ~/.cache/claude ~/.claude/downloads; do
+      if [ -e "$p" ] || [ -L "$p" ]; then trash "$p"; fi; done
+  "https://antigravity.google/cli/install.sh":
+    shell: bash
+    uninstall: >-
+      for p in ~/.local/bin/agy ~/.cache/antigravity; do
+      if [ -e "$p" ] || [ -L "$p" ]; then trash "$p"; fi; done
+
+# Keys are literal paths: ${vars} are not substituted in them.
+fetch:
+  ~/.config/nvim/spell/uk.utf-8.spl:
+    url: https://ftp.nluug.nl/vim/runtime/spell/uk.utf-8.spl
+    sha256: e1686ca4a54d7068fe66e9a6921f3bad29ccbf14046bf7048598cbe6ec072814
+  ~/.local/bin/treefmt:
+    url: https://github.com/numtide/treefmt/releases/download/v2.6.0/treefmt_2.6.0_linux_amd64.tar.gz
+    sha256: 2deff4c0f381d560784c5632cf5860da712891ccd9185306e73d8ba37778ab7f
+    install: |
+      tar -xzf "$src" treefmt
+      mv treefmt "$out"
+    mode: "0755"
+  ~/.local/bin/hadolint:
+    url: https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64
+    sha256: c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507
+    mode: "0755"
+  ~/.mozilla/firefox/dev-edition-default/extensions/addon@darkreader.org.xpi:
+    url: https://addons.mozilla.org/firefox/downloads/file/5055786/darkreader-4.9.133.xpi
+    sha256: eb06c5096d761616c7f1d954c11524ca4bff4fe7229044dc1fce288a8c0853ab
+  "~/.mozilla/firefox/dev-edition-default/extensions/{446900e4-71c2-419f-a6a7-df9c091e268b}.xpi":
+    url: https://addons.mozilla.org/firefox/downloads/file/5125667/bitwarden_password_manager-2026.10.0.xpi
+    sha256: a25e02e961f4ffcecda12584f32f1993102ad7509e9ca84582e5287109f5bd20

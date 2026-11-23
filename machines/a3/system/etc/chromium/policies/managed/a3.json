@@ -1,0 +1,12 @@
+{
+  "BrowserSignin": 0,
+  "DefaultNotificationsSetting": 2,
+  "HardwareAccelerationModeEnabled": true,
+  "PasswordManagerEnabled": false,
+  "RestoreOnStartup": 1,
+  "SearchSuggestEnabled": false,
+  "SpellcheckEnabled": true,
+  "SpellcheckLanguage": ["en-US"],
+  "SyncDisabled": true,
+  "TranslateEnabled": true
+}

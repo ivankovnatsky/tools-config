@@ -1,0 +1,257 @@
+# PENDING: needs the tools `systemd` section and systemd:/systemd-user:
+# restartUnits; not included from machines/a3.yaml. Proposed shape: mappings
+# render to INI sections, a list repeats the key, "" first resets it.
+# Credentials come from /etc/credstore (pending/sops-system.yaml) via
+# LoadCredential=, readable as $CREDENTIALS_DIRECTORY or %d.
+systemd:
+  system:
+    sshd.service: { enable: true }
+    NetworkManager.service: { enable: true }
+    systemd-resolved.service: { enable: true }
+    # Sensitive: enable only once /etc/nftables.conf passed `nft -c`.
+    nftables.service: { enable: true }
+    avahi-daemon.service: { enable: true }
+    bluetooth.service: { enable: true }
+    sddm.service: { enable: true }
+
+    stubby.service:
+      enable: true
+      dropIn:
+        Service:
+          LoadCredential: stubby.yml
+          ExecStart: ["", "/usr/bin/stubby -C %d/stubby.yml"]
+
+    # No After=stubby: dnsmasq is Before=network-online.target and stubby
+    # After= it, so that would be an ordering cycle. strict-order falls back
+    # to 1.1.1.1 until stubby answers.
+    dnsmasq.service:
+      enable: true
+      restartOn: [/etc/dnsmasq.conf]
+      dropIn:
+        Unit:
+          Wants: stubby.service
+
+    # Repo caddy unit with the xcaddy-built /usr/local/bin/caddy; Caddyfile
+    # rendered at start like nix-config http.nix preStart. The repo package's
+    # tmpfiles and ReadWritePaths cover /run/caddy and /var/log/caddy.
+    caddy.service:
+      enable: true
+      restartOn: [/etc/caddy/Caddyfile.template, /usr/local/bin/caddy]
+      dropIn:
+        Service:
+          LoadCredential:
+            - external-domain
+            - lets-encrypt-email
+            - cloudflare-api-token
+          ExecStartPre:
+            - ""
+            - >-
+              /bin/sh -c 'umask 077 && printf
+              "s|@externalDomain@|%%s|g;s|@letsEncryptEmail@|%%s|g;s|@cloudflareApiToken@|%%s|g"
+              "$$(cat %d/external-domain)" "$$(cat %d/lets-encrypt-email)"
+              "$$(cat %d/cloudflare-api-token)" | /usr/bin/sed -f -
+              -e "s|@bindAddress@|${bindAddress}|g"
+              -e "s|@machineIp@|${miniIp}|g"
+              -e "s|@a3Ip@|${a3Ip}|g"
+              -e "s|@logPathPrefix@|/var/log|g"
+              /etc/caddy/Caddyfile.template > /run/caddy/Caddyfile'
+            - /usr/local/bin/caddy validate --config /run/caddy/Caddyfile --adapter caddyfile
+          ExecStart:
+            [
+              "",
+              "/usr/local/bin/caddy run --config /run/caddy/Caddyfile --adapter caddyfile",
+            ]
+          ExecReload:
+            [
+              "",
+              "/usr/local/bin/caddy reload --config /run/caddy/Caddyfile --adapter caddyfile --force",
+            ]
+
+    tailscaled.service: { enable: true }
+    # nixpkgs services.tailscale.extraSetFlags; routes stay a one-time
+    # `tailscale set --advertise-routes=192.168.50.0/24`.
+    tailscaled-set.service:
+      enable: true
+      unit:
+        Unit:
+          Description: Apply tailscale preferences
+          After: tailscaled.service
+          Requires: tailscaled.service
+        Service:
+          Type: oneshot
+          ExecStart: /usr/bin/tailscale set --accept-dns=false
+        Install:
+          WantedBy: multi-user.target
+
+    ollama.service:
+      enable: true
+      dropIn:
+        Service:
+          Environment:
+            - OLLAMA_HOST=0.0.0.0:11434
+            - OLLAMA_CONTEXT_LENGTH=211920
+
+    # AUR open-webui serves on 8080 and its wrapper takes no arguments; Caddy
+    # and gatus expect 8091. The version pin must follow the AUR pkgver.
+    open-webui.service:
+      enable: true
+      dropIn:
+        Service:
+          EnvironmentFile: /etc/credstore/open-webui.env
+          Environment:
+            - DEFAULT_MODELS=gemma4:26b
+            - ENABLE_WEB_SEARCH=true
+            - ENABLE_VERSION_UPDATE_CHECK=false
+          WorkingDirectory: /var/lib/open-webui
+          ExecStart:
+            - ""
+            - /usr/bin/uvx --python 3.11 open-webui@0.13.4 serve --host 0.0.0.0 --port 8091
+
+    # Media stays at nix-config's /storage/data/photos.
+    immich-server.service:
+      enable: true
+      dropIn:
+        Unit:
+          RequiresMountsFor: /storage
+          # The AUR unit only Requires= them; StartLimitBurst=3 gives up fast.
+          After: [postgresql.service, redis.service]
+        Service:
+          EnvironmentFile: /etc/immich-a3.conf
+          ReadWritePaths: /storage/data/photos
+    immich-machine-learning.service: { enable: true }
+
+    beszel-agent.service:
+      enable: true
+      dropIn:
+        Service:
+          LoadCredential: beszel-hub-public-key
+          Environment:
+            - LISTEN=45876
+            - KEY_FILE=%d/beszel-hub-public-key
+
+    auto-poweroff-notify.service:
+      unit:
+        Unit: { Description: Auto power-off notification }
+        Service:
+          Type: oneshot
+          User: ivan
+          ExecStart: ${uvBin}/homelab auto-notify
+    auto-poweroff-notify.timer:
+      enable: true
+      unit:
+        Unit: { Description: Daily auto power-off notification at 22:10 }
+        Timer: { OnCalendar: "*-*-* 22:10:00", Persistent: false }
+        Install: { WantedBy: timers.target }
+    # Root never runs ${uvBin}/homelab (user-writable). This is homelab
+    # auto-shutdown's skip-file logic with root-owned binaries.
+    auto-poweroff.service:
+      unit:
+        Unit: { Description: Auto power-off }
+        Service:
+          Type: oneshot
+          ExecStart: >-
+            /bin/sh -c 'if [ -e /tmp/skip-auto-shutdown ];
+            then /usr/bin/rm -f /tmp/skip-auto-shutdown;
+            else /usr/bin/systemctl poweroff; fi'
+    auto-poweroff.timer:
+      enable: true
+      unit:
+        Unit: { Description: Daily auto power-off at 22:20 }
+        Timer: { OnCalendar: "*-*-* 22:20:00", Persistent: false }
+        Install: { WantedBy: timers.target }
+
+    sleep.target: { mask: true }
+    suspend.target: { mask: true }
+    hibernate.target: { mask: true }
+    hybrid-sleep.target: { mask: true }
+
+  user:
+    syncthing.service:
+      enable: true
+      dropIn:
+        Service:
+          ExecStart:
+            [
+              "",
+              "/usr/bin/syncthing serve --no-browser --no-restart --gui-address=0.0.0.0:8384",
+            ]
+
+    # REPOSYNC_TIMER=1 marks a timer run: reposync waits out the first
+    # minutes after boot.
+    reposync.service:
+      unit:
+        Service:
+          Type: oneshot
+          Environment: REPOSYNC_TIMER=1
+          ExecStart: ${uvBin}/reposync sync --config-file ${home}/.config/reposync/config.json
+    reposync.timer:
+      enable: true
+      unit:
+        Timer: { OnBootSec: 1min, OnUnitActiveSec: 5min }
+        Install: { WantedBy: timers.target }
+
+    notifications-digest.service:
+      unit:
+        Service:
+          Type: oneshot
+          ExecStart: ${uvBin}/notifications digest-flush
+    notifications-digest.timer:
+      enable: true
+      unit:
+        Timer: { OnCalendar: "*-*-* 21:00:00" }
+        Install: { WantedBy: timers.target }
+
+    mbsync-icloud.service:
+      unit:
+        Unit: { Description: mbsync iCloud sync }
+        Service:
+          Type: oneshot
+          ExecStart: /usr/bin/mbsync -a
+    mbsync-icloud.timer:
+      enable: true
+      unit:
+        Timer: { OnBootSec: 1min, OnUnitActiveSec: 600s }
+        Install: { WantedBy: timers.target }
+
+    settings-daemon.service:
+      enable: true
+      unit:
+        Service:
+          ExecStart: >-
+            ${uvBin}/settings daemon run --autovolume
+            --autovolume-idle 1800 --autovolume-threshold 6
+            --check-interval 300 --verbose
+          Restart: on-failure
+          RestartSec: 30
+        Install: { WantedBy: default.target }
+
+    # The Macs run this as the tools-mgmt launchd agent every 3h.
+    tools-mgmt.service:
+      unit:
+        Service:
+          Type: oneshot
+          ExecStart: ${uvBin}/tools deploy --config ${toolsConfigPath} --scope mgmt --approve
+    tools-mgmt.timer:
+      enable: true
+      unit:
+        Timer: { OnBootSec: 5min, OnUnitActiveSec: 3h }
+        Install: { WantedBy: timers.target }
+
+    # The permission persists: removing the unit does not revoke it.
+    kde-remote-desktop-authorize.service:
+      enable: true
+      unit:
+        Unit:
+          Description: Authorize XWayland apps for the KDE RemoteDesktop portal
+          After: xdg-desktop-portal.service
+        Service:
+          Type: oneshot
+          ExecStart: >-
+            /usr/bin/busctl --user call
+            org.freedesktop.impl.portal.PermissionStore
+            /org/freedesktop/impl/portal/PermissionStore
+            org.freedesktop.impl.portal.PermissionStore
+            SetPermission sbssas kde-authorized true remote-desktop "" 1 yes
+        Install: { WantedBy: graphical-session.target }
+
+    gpg-agent-ssh.socket: { enable: true }

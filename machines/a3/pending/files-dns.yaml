@@ -1,0 +1,19 @@
+# PENDING: append to machines/a3.yaml `files` once pending/systemd.yaml
+# (dnsmasq, stubby) and pending/sops-system.yaml (dnsmasq-domain.conf,
+# stubby.yml) are live. Earlier, resolved would point at a dnsmasq that is not
+# running, and dnsmasq exits without its included file: no DNS after boot.
+files:
+  - target: /etc/dnsmasq.conf
+    source: machines/a3/system/etc/dnsmasq.conf
+    mode: "0644"
+    # The conf-file include is rendered by root sops, which runs after files.
+    check: grep -v '^conf-file=' %s | dnsmasq --test -C /dev/stdin
+
+  # Manual: no validator. Deploy by hand with a console open; resolved has no
+  # FallbackDNS, so a bad file here leaves the host without DNS.
+  - target: /etc/systemd/resolved.conf.d/a3.conf
+    source: machines/a3/system/etc/systemd/resolved.conf.d/a3.conf
+    mode: "0644"
+  - target: /etc/NetworkManager/conf.d/a3-dns.conf
+    source: machines/a3/system/etc/NetworkManager/conf.d/a3-dns.conf
+    mode: "0644"

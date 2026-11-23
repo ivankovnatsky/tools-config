@@ -1,0 +1,266 @@
+# a3 on Arch Linux (exploration). Not for a3 while it runs NixOS:
+# home-manager's local.tools shares ~/.local/state/tools/state.json there.
+# Parts that need tools sections not built yet live in machines/a3/pending/
+# and are not included below.
+include:
+  - ../shared/base.yaml
+  - a3/sops.yaml
+  - a3/templates.yaml
+  - a3/packages.yaml
+  - a3/mgmt/syncthing.yaml
+
+vars:
+  hostName: a3
+  miniIp: 192.168.50.4
+  a3Ip: 192.168.50.6
+  a3WifiIp: 192.168.50.11
+  bindAddress: 0.0.0.0
+  localAddress: 127.0.0.1
+  localBin: ${home}/.local/bin
+  uvBin: ${localBin}
+  npmBin: ${home}/.npm/bin
+  goBin: ${home}/.go/bin
+  toolsConfigPath: ${home}/Sources/github.com/ivankovnatsky/tools-config
+  secretsDir: ${home}/.local/state/tools/secrets
+  renderedDir: ${secretsDir}/rendered
+  firefoxProfile: ${home}/.mozilla/firefox/dev-edition-default
+
+paths:
+  uv: /usr/bin
+  uvBin: ${uvBin}
+  uvToolDir: ${home}/.local/share/uv/tools
+  nodejs: /usr/bin
+  npmBin: ${npmBin}
+  goPath: ${home}/.go
+  goBin: ${goBin}
+  cargoHome: ${home}/.cargo
+  # cargo bins go next to uv tools, so .cargo/bin stays off PATH.
+  cargoRoot: ${home}/.local
+
+# Shell env files are the env-* templates; this section only exports into
+# tools' own process.
+env:
+  vars: {}
+  shells: []
+
+files:
+  - dir: dotfiles
+  - target: ~/.local/bin/diff-deep
+    source: shared/home/.local/bin/diff-deep
+    mode: "0755"
+  - target: ~/.config/kwinoutputconfig.json
+    source: machines/a3/home/.config/kwinoutputconfig.json
+    mode: "0644"
+    backup: false
+  - target: ~/.config/btop/btop.conf
+    source: shared/home/.config/btop/btop.conf
+    mode: "0644"
+    backup: false
+  - target: ~/.config/gh/config.yml
+    source: shared/home/.config/gh/config.yml
+    mode: "0644"
+    backup: false
+  - target: ~/.pi/agent/models.json
+    source: machines/a3/home/.pi/agent/models.json
+    mode: "0644"
+  - target: ~/.gnupg
+    directory: true
+    mode: "0700"
+  - target: ~/.gnupg/gpg.conf
+    source: shared/home/.gnupg/gpg.conf
+    mode: "0600"
+  - target: ~/.gnupg/gpg-agent.conf
+    source: machines/a3/home/.gnupg/gpg-agent.conf
+    mode: "0600"
+    onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
+  - target: ~/.gitconfig
+    source: machines/a3/home/.gitconfig
+    mode: "0644"
+  # dotfiles puts config.nu where macOS nushell reads it.
+  - target: ~/.config/nushell/config.nu
+    source: dotfiles/Library/Application Support/nushell/config.nu
+    mode: "0644"
+  - target: ~/.ssh/config
+    source: dotfiles/.ssh/config
+    mode: "0600"
+  - target: ~/.ssh/authorized_keys
+    source: machines/a3/home/.ssh/authorized_keys
+    mode: "0600"
+  - target: ~/Mail/iCloud
+    directory: true
+    mode: "0700"
+  - target: ~/.config/kitty/quick-access-terminal.conf
+    source: shared/home/.config/kitty/quick-access-terminal.conf
+    mode: "0644"
+  - target: ~/.config/kitty/dark-theme.auto.conf
+    source: shared/home/.config/kitty/dark-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/light-theme.auto.conf
+    source: shared/home/.config/kitty/light-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/no-preference-theme.auto.conf
+    source: shared/home/.config/kitty/no-preference-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/default.conf
+    source: shared/home/.config/kitty/themes/default.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/GitHub_Light.conf
+    source: shared/home/.config/kitty/themes/GitHub_Light.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/Tokyo_Night_Moon.conf
+    source: shared/home/.config/kitty/themes/Tokyo_Night_Moon.conf
+    mode: "0644"
+  - target: ~/.config/bat/config
+    source: dotfiles/.config/bat/config
+    onChange: if command -v bat >/dev/null; then bat cache --build; fi
+  - target: ~/.config/nvim/lua/config/pack.lua
+    source: dotfiles/.config/nvim/lua/config/pack.lua
+    onChange: nvim --headless +qa
+    onUpdate: nvim --headless "+lua vim.pack.update(nil, { force = true })" +qa
+  # caddy with caddy-dns/cloudflare, built like on the Macs; the root entry
+  # below installs it as /usr/local/bin/caddy for the repo caddy unit.
+  - target: ~/.local/share/caddy/build.env
+    source: machines/a3/home/.local/share/caddy/build.env
+    mode: "0644"
+    onChange: >-
+      . ${home}/.local/share/caddy/build.env &&
+      ${goBin}/xcaddy build "$CADDY_VERSION"
+      --with "github.com/caddy-dns/cloudflare@$CADDY_DNS_CLOUDFLARE_VERSION"
+      --output ${home}/.local/share/caddy/caddy
+  - target: ${firefoxProfile}/user.js
+    source: machines/a3/home/.mozilla/firefox/dev-edition-default/user.js
+    mode: "0644"
+  - target: ${firefoxProfile}/chrome/userContent.css
+    source: machines/a3/home/.mozilla/firefox/dev-edition-default/chrome/userContent.css
+    mode: "0644"
+  - target: ~/.mozilla/firefox/profiles.ini
+    source: machines/a3/home/.mozilla/firefox/profiles.ini
+    mode: "0644"
+    backup: false
+  - target: ~/.config/plasma-workspace/env/10-import-systemd-env.sh
+    source: machines/a3/home/.config/plasma-workspace/env/10-import-systemd-env.sh
+    mode: "0644"
+  - target: ${localBin}/steam-launcher
+    source: machines/a3/home/.local/bin/steam-launcher
+    mode: "0755"
+  - source: ${toolsPath}/packages/eat/eat.sh
+    target: ${localBin}/eat
+    mode: "0755"
+  - source: ${toolsPath}/packages/find-grep/find-grep.sh
+    target: ${localBin}/find-grep
+    mode: "0755"
+  - source: ${toolsPath}/packages/ghq-cd/ghq-cd.sh
+    target: ${localBin}/ghq-cd
+    mode: "0755"
+  - source: ${toolsPath}/packages/go-lint-wrapper/go-lint-wrapper.sh
+    target: ${localBin}/go-lint-wrapper
+    mode: "0755"
+  - source: ${toolsPath}/packages/gpg-edit/gpg-edit.sh
+    target: ${localBin}/gpg-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/gwq-merge/gwq-merge.sh
+    target: ${localBin}/gwq-merge
+    mode: "0755"
+  - source: ${toolsPath}/packages/image-meta/image-meta.sh
+    target: ${localBin}/image-meta
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-edit-staged/nvim-edit-staged.sh
+    target: ${localBin}/nvim-edit-staged
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-find-edit/nvim-find-edit.sh
+    target: ${localBin}/nvim-find-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/path-copy/path-copy.sh
+    target: ${localBin}/path-copy
+    mode: "0755"
+  - source: ${toolsPath}/packages/reboot/reboot.sh
+    target: ${localBin}/reboot
+    mode: "0755"
+  - source: ${toolsPath}/packages/tac/tac.sh
+    target: ${localBin}/tac
+    mode: "0755"
+  - source: ${toolsPath}/packages/tmux-attach/tmux-attach.sh
+    target: ${localBin}/tmux-attach
+    mode: "0755"
+  - source: ${toolsPath}/packages/torrent-dl/torrent-dl.fish
+    target: ${localBin}/torrent-dl
+    mode: "0755"
+  - source: ${toolsPath}/packages/backup-system/backup-system.sh
+    target: ${localBin}/backup-system
+    mode: "0755"
+
+  # System files (sudo tools deploy). No post-write hooks exist for them yet;
+  # most apply at the next boot. Files that can lock out ssh, sudo, network
+  # or boot are in pending/files-sensitive.yaml until `check:` exists.
+  - target: /etc/tmpfiles.d/a3.conf
+    source: machines/a3/system/etc/tmpfiles.d/a3.conf
+    mode: "0644"
+  - target: /etc/systemd/journald.conf.d/60-a3.conf
+    source: machines/a3/system/etc/systemd/journald.conf.d/60-a3.conf
+    mode: "0644"
+  - target: /etc/systemd/logind.conf.d/60-a3.conf
+    source: machines/a3/system/etc/systemd/logind.conf.d/60-a3.conf
+    mode: "0644"
+  - target: /etc/sddm.conf.d/10-a3.conf
+    source: machines/a3/system/etc/sddm.conf.d/10-a3.conf
+    mode: "0644"
+  - target: /etc/bluetooth/main.conf
+    source: machines/a3/system/etc/bluetooth/main.conf
+    mode: "0644"
+  - target: /etc/fonts/local.conf
+    source: machines/a3/system/etc/fonts/local.conf
+    mode: "0644"
+  - target: /etc/environment
+    source: machines/a3/system/etc/environment
+    mode: "0644"
+  - target: /etc/xdg/mimeapps.list
+    source: machines/a3/system/etc/xdg/mimeapps.list
+    mode: "0644"
+  - target: /etc/chromium/policies/managed/a3.json
+    source: machines/a3/system/etc/chromium/policies/managed/a3.json
+    mode: "0644"
+  - target: /etc/default/tailscaled
+    source: machines/a3/system/etc/default/tailscaled
+    mode: "0644"
+  - target: /usr/local/bin/caddy
+    source: ${home}/.local/share/caddy/caddy
+    mode: "0755"
+  - target: /etc/immich-a3.conf
+    source: machines/a3/system/etc/immich-a3.conf
+    mode: "0644"
+  - target: /etc/caddy/Caddyfile.template
+    source: templates/Caddyfile
+    mode: "0644"
+  - target: /etc/gitconfig
+    source: shared/etc/gitconfig
+    mode: "0644"
+
+gitRepos:
+  ~/.local/share/fish-plugins/autopair: https://github.com/jorgebucaran/autopair.fish
+  ~/.local/share/fish-plugins/bass: https://github.com/edc/bass
+  ~/.local/share/fish-plugins/colored-man-pages: https://github.com/PatrickF1/colored_man_pages.fish
+  ~/.local/share/fish-plugins/done: https://github.com/franciscolourenco/done
+  ~/.local/share/fish-plugins/fish-bd: https://github.com/0rax/fish-bd
+  ~/.local/share/fish-plugins/fzf-fish: https://github.com/PatrickF1/fzf.fish
+  ~/.local/share/fish-plugins/git-abbr: https://github.com/lewisacidic/fish-git-abbr
+  ~/.local/share/fish-plugins/grc: https://github.com/oh-my-fish/plugin-grc
+  ~/.local/share/fish-plugins/puffer: https://github.com/nickeb96/puffer-fish
+  ~/.local/share/tmux-plugins/tmux-continuum: https://github.com/tmux-plugins/tmux-continuum
+  ~/.local/share/tmux-plugins/tmux-sensible: https://github.com/tmux-plugins/tmux-sensible
+  ~/.local/share/tmux-plugins/tmux-yank: https://github.com/tmux-plugins/tmux-yank
+  # yazi loads <name>.yazi dirs from here; piper.yazi is used by yazi.toml.
+  ~/.config/yazi/plugins: https://github.com/yazi-rs/plugins
+
+links:
+  - source: ~/.codex/AGENTS.md
+    target: ~/.pi/agent/AGENTS.md
+
+ollamaModels:
+  models:
+    - gemma4:26b
+
+flatpak:
+  remotes:
+    flathub: https://dl.flathub.org/repo/flathub.flatpakrepo
+  packages:
+    - com.bitwarden.desktop

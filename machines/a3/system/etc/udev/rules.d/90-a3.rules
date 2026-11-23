@@ -1,0 +1,4 @@
+# CalDigit dock: authorize Thunderbolt devices when IOMMU DMA protection is on.
+ACTION=="add", SUBSYSTEM=="thunderbolt", ATTRS{iommu_dma_protection}=="1", ATTR{authorized}=="0", ATTR{authorized}="1"
+# ZSA keyboard is not a joystick.
+SUBSYSTEM=="input", ATTRS{idVendor}=="3297", ATTRS{idProduct}=="2030", ENV{ID_INPUT_JOYSTICK}=""

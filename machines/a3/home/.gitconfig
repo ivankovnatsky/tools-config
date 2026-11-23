@@ -1,0 +1,17 @@
+# Read after ~/.config/git/config, whose gh and delta paths are Homebrew ones.
+[credential "https://gist.github.com"]
+	helper = ""
+	helper = "/usr/bin/gh auth git-credential"
+
+[credential "https://github.com"]
+	helper = ""
+	helper = "/usr/bin/gh auth git-credential"
+
+[interactive]
+	diffFilter = "/usr/bin/delta --color-only"
+
+[pager]
+	blame = "/usr/bin/delta"
+	diff = "/usr/bin/delta"
+	log = "/usr/bin/delta"
+	show = "/usr/bin/delta"
