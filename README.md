@@ -31,17 +31,39 @@ gh repo edit ivankovnatsky/tools-config --default-branch main
 
 ## Bootstrap
 
+A fresh Mac has no Homebrew; tools installs it (and everything else) on the
+first deploy. Only git (Xcode Command Line Tools) and uv are needed first.
+Both repos are private: clone over SSH with a key added to GitHub. sops
+decrypts secrets with `~/.ssh/id_ed25519`: restore that key, or add the new
+key's age recipient to `.sops.yaml` and re-encrypt before the first deploy.
+The key must have no passphrase; tools can't convert a protected one.
+
 ```console
-# FIXME: We don't have brew on fresh machine, we use uv to do it, we download
-# it and then we install it I guess, or we check before what is best way.
-# Install uv (Python package manager) and ghq
-brew install uv ghq
+# git comes with the Xcode Command Line Tools; finish the GUI installer
+# it opens before going on
+xcode-select --install
+
+# uv, standalone installer (no Homebrew yet)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Put ~/.local/bin on PATH in this shell (or open a new one)
+source "$HOME/.local/bin/env"
 
 # Clone tools where shared/base.yaml installs its packages from (toolsPath)
-GHQ_ROOT=~/Sources ghq get ivankovnatsky/tools
+git clone git@github.com:ivankovnatsky/tools.git ~/Sources/github.com/ivankovnatsky/tools
 
 # Install tools CLI into an isolated venv
 uv tool install "git+file://$HOME/Sources/github.com/ivankovnatsky/tools"
+
+# Clone this repo
+git clone git@github.com:ivankovnatsky/tools-config.git ~/Sources/github.com/ivankovnatsky/tools-config
+cd ~/Sources/github.com/ivankovnatsky/tools-config
+
+# First deploy, `just apply` plus --machine (just is not installed). Homebrew
+# lands mid-run and is not on PATH until the next run, so run it twice.
+# <machine> is the machines/<machine>.yaml name; the deploy sets the hostname
+sudo "$(command -v tools)" deploy --config . --machine <machine>
+sudo "$(command -v tools)" deploy --config . --machine <machine>
 ```
 
 ## Usage
