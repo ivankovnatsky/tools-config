@@ -64,6 +64,7 @@ dock:
     - /Applications/kitty.app
     - /Applications/Firefox Developer Edition.app
     - /Applications/Bitwarden.app
+    - /Applications/Claude.app
     - /Applications/Obsidian.app
     - /Applications/TaskForge.app
     - /Applications/WhatsApp.app
