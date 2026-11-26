@@ -85,3 +85,29 @@ just format
 # Lint: fail if formatting changes any file
 just lint
 ```
+
+## CI
+
+`check` fetches the private `tools` repo, so it needs repository secret
+`TOOLS_GITHUB_TOKEN`. nix-config's `eval` needs the same secret.
+
+1. Create a fine-grained PAT at
+   <https://github.com/settings/personal-access-tokens/new>: resource owner
+   `ivankovnatsky`, only repositories `tools` and `tools-config`, permission
+   Contents: Read-only.
+2. Store it in both repos; `gh` prompts for the value:
+
+   ```console
+   gh secret set TOOLS_GITHUB_TOKEN -R ivankovnatsky/tools-config
+   gh secret set TOOLS_GITHUB_TOKEN -R ivankovnatsky/nix-config
+   ```
+
+3. Re-run the failed runs and check them:
+
+   ```console
+   gh run rerun <run-id> --failed -R ivankovnatsky/tools-config
+   gh run list -R ivankovnatsky/tools-config -L 3
+   gh run view <run-id> -R ivankovnatsky/tools-config --log-failed
+   ```
+
+When the token expires, create a new one and repeat step 2.
