@@ -217,6 +217,9 @@ files:
     mode: "0644"
   # nix-config home/git/default.nix activation.ghAuth (laptops get gh auth
   # from sops). Failed runs retry next deploy.
+  - target: ~/.config/hunk/config.toml
+    source: machines/Ivans-Mac-mini/home/.config/hunk/config.toml
+    mode: "0644"
   - target: ~/.local/bin/gh-auth-login
     source: machines/Ivans-Mac-mini/.local/bin/gh-auth-login
     mode: "0755"
