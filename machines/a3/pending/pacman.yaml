@@ -4,11 +4,9 @@
 # Source order: official repos, then AUR, then custom builds (caddy).
 pacman:
   packages:
-    # Kernel, initramfs, GPU driver, sudo, sshd and NetworkManager stay
-    # manual (pacstrap): a removal here would uninstall what boots or reaches
-    # the box. Base: linux linux-headers linux-firmware amd-ucode lvm2
-    # nvidia-open nvidia-utils sudo openssh networkmanager (linux-lts +
-    # nvidia-open-lts is the alternative kernel).
+    # Kernel, initramfs, GPU driver, sudo, sshd and NetworkManager came with
+    # pacstrap and stay out of this list; tools never removes a package it
+    # didn't install, and `protected` below keeps them from being taken along.
     - dkms
     - nvidia-settings
     - lib32-nvidia-utils
@@ -159,8 +157,30 @@ pacman:
     - make
     - grc
     - libpulse
+  # Never removed or demoted, and no removal may take one along: what a3
+  # needs to boot (systemd-boot, mkinitcpio, LUKS + LVM, ext4), reach the box
+  # and manage packages.
+  protected:
+    - base
+    - systemd
+    - mkinitcpio
+    - linux
+    - linux-headers
+    - linux-firmware
+    - amd-ucode
+    - cryptsetup
+    - lvm2
+    - e2fsprogs
+    - dosfstools
+    - nvidia-open
+    - nvidia-utils
+    - sudo
+    - openssh
+    - networkmanager
+    - pacman
+    - archlinux-keyring
 
-# AUR, manual for now (the pacman section takes only `packages`): built as
+# AUR, manual for now (tools installs from the sync databases only): built as
 # the invoking user, never by root. Read each PKGBUILD first.
 #   nct6687d-dkms-git
 #   zsa-zapp
