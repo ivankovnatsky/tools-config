@@ -98,6 +98,11 @@ env:
     UV_PYTHON_INSTALL_DIR: ${externalStoragePath}/.local/share/uv/python
   shells: []
 
+npm:
+  packages:
+    hunkdiff:
+      binary: hunk
+
 uv:
   packages:
     yt-dlp:
