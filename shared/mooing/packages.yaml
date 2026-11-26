@@ -101,7 +101,6 @@ brew:
     - vals
     - wireguard-tools
   casks:
-    - claude
     - coconutbattery
     - microsoft-teams
     - session-manager-plugin
