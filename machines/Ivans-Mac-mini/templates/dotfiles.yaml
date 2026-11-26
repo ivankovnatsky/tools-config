@@ -21,7 +21,7 @@ templates:
     mode: "0644"
   go-env:
     path: "~/Library/Application Support/go/env"
-    file: "machines/Ivans-Mac-mini/Library/Application Support/go/env"
+    file: "machines/Ivans-Mac-mini/home/Library/Application Support/go/env"
     mode: "0644"
   env-fish:
     path: ~/.config/env/env.fish

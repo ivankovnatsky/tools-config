@@ -51,5 +51,5 @@ files:
     source: shared/home/.config/kitty/themes/Tokyo_Night_Moon.conf
     mode: "0644"
   - target: /etc/gitconfig
-    source: shared/etc/gitconfig
+    source: shared/system/etc/gitconfig
     mode: "0644"

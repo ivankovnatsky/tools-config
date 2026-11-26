@@ -24,10 +24,10 @@ files:
     directory: true
     mode: "0755"
   - target: /etc/shells
-    source: shared/etc/shells
+    source: shared/system/etc/shells
     mode: "0644"
   - target: /etc/pam.d/sudo_local
-    source: shared/etc/pam.d/sudo_local
+    source: shared/system/etc/pam.d/sudo_local
     mode: "0444"
 
 gitRepos:
