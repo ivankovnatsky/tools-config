@@ -45,6 +45,9 @@ defaults:
       # macOS 27 screencapture reads per-target keys, not `location`.
       location-screenrecording: ${env:HOME}/Screenshots
       location-screenshot: ${env:HOME}/Screenshots
+    com.apple.screencaptureui:
+      # Floating thumbnail stays 2s instead of ~5s (undocumented, tested on macOS 27).
+      thumbnailExpiration: 2.0
     com.amethyst.Amethyst:
       SUEnableAutomaticChecks: false
       SUAutomaticallyUpdate: false
@@ -68,6 +71,7 @@ defaults:
       HSUploadCrashData: false
   restart:
     com.apple.screencapture: screencaptureui
+    com.apple.screencaptureui: screencaptureui
 
 dock:
   others:
