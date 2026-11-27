@@ -8,6 +8,7 @@ pacman:
     # pacstrap and stay out of this list; tools never removes a package it
     # didn't install, and `protected` below keeps them from being taken along.
     - dkms
+    - linux-headers
     - nvidia-settings
     - lib32-nvidia-utils
     - tpm2-tss
@@ -159,20 +160,17 @@ pacman:
     - grc
     - libpulse
   # Never removed or demoted, and no removal may take one along: what a3
-  # needs to boot (systemd-boot, mkinitcpio, LUKS + LVM, ext4), reach the box
+  # needs to boot (systemd-boot, mkinitcpio, LUKS + LVM), reach the box
   # and manage packages.
   protected:
     - base
     - systemd
     - mkinitcpio
     - linux
-    - linux-headers
     - linux-firmware
     - amd-ucode
     - cryptsetup
     - lvm2
-    - e2fsprogs
-    - dosfstools
     - nvidia-open
     - nvidia-utils
     - sudo
