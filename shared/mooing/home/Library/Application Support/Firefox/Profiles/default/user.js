@@ -11,6 +11,7 @@ user_pref("network.trr.mode", 5);
 user_pref("permissions.default.desktop-notification", 2);
 user_pref("permissions.default.geo", 2);
 user_pref("permissions.default.persistent-storage", 2);
+user_pref("sidebar.main.tools", "opentabs,aichat,{446900e4-71c2-419f-a6a7-df9c091e268b}");
 user_pref("sidebar.position_start", true);
 user_pref("sidebar.verticalTabs", true);
 user_pref("signon.rememberSignons", false);
