@@ -111,6 +111,7 @@ pacman:
     - himalaya
     - parallel
     - jq
+    - just
     - go-yq
     - ripgrep
     - fd

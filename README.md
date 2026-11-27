@@ -59,8 +59,9 @@ uv tool install "git+file://$HOME/Sources/github.com/ivankovnatsky/tools"
 git clone git@github.com:ivankovnatsky/tools-config.git ~/Sources/github.com/ivankovnatsky/tools-config
 cd ~/Sources/github.com/ivankovnatsky/tools-config
 
-# First deploy, `just apply` plus --machine (just is not installed). Homebrew
-# lands mid-run and is not on PATH until the next run, so run it twice.
+# First deploy, `just deploy` plus --machine (this deploy installs just).
+# Homebrew lands mid-run and is not on PATH until the next run, so run it
+# twice.
 # <machine> is the machines/<machine>.yaml name; the deploy sets the hostname
 sudo "$(command -v tools)" deploy --config . --machine <machine>
 sudo "$(command -v tools)" deploy --config . --machine <machine>
@@ -69,12 +70,12 @@ sudo "$(command -v tools)" deploy --config . --machine <machine>
 ## Usage
 
 ```console
-# Apply config for this host (sudo: daemons, /etc files, system defaults,
+# Deploy config for this host (sudo: daemons, /etc files, system defaults,
 # settingsctl and users need root; tools drops to the user for the rest)
-just apply
+just deploy
 
-# Apply only the user part, no sudo
-just apply-user
+# Deploy only the user part, no sudo
+just deploy-user
 
 # Dry-run — show what would change
 just diff
