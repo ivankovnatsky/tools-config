@@ -1,15 +1,8 @@
-# PENDING: /etc files that can lock out ssh, network or boot and need a
-# person at the console: sshd until key login (air, mini) is confirmed, the
-# rest because they have no usable `check:`. Deploy them one at a time by
-# hand, with a console or a second session open, then move them to
+# PENDING: /etc files that can lock out network or boot and need a person
+# at the console because they have no usable `check:`. Deploy them one at a
+# time by hand, with a console or a second session open, then move them to
 # machines/a3/files-system.yaml.
 files:
-  # sshd: keys only. Deploy only after key login (air, mini) is confirmed,
-  # with a console or a second session open.
-  - target: /etc/ssh/sshd_config.d/10-a3.conf
-    source: machines/a3/system/etc/ssh/sshd_config.d/10-a3.conf
-    mode: "0644"
-    check: sshd -t -f %s
   # Manual: no validator.
   # Network: NetworkManager device handling and ARP/forwarding sysctls.
   - target: /etc/NetworkManager/conf.d/a3.conf

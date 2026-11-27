@@ -47,6 +47,11 @@ files:
     source: machines/a3/system/etc/sudoers.d/10-wheel
     mode: "0440"
     check: visudo -c -f %s
+  # sshd: keys only; a broken file can cut ssh.
+  - target: /etc/ssh/sshd_config.d/10-a3.conf
+    source: machines/a3/system/etc/ssh/sshd_config.d/10-a3.conf
+    mode: "0644"
+    check: sshd -t -f %s
   # Firewall: policy drop on input; a bad rule set can cut ssh.
   - target: /etc/nftables.conf
     source: machines/a3/system/etc/nftables.conf
