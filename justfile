@@ -10,10 +10,6 @@ lint:
 deploy:
     sudo "$(command -v tools)" deploy --config .
 
-# Deploy only the user part (no daemons, /etc files, system defaults, settingsctl, users)
-deploy-user:
-    tools deploy --config .
-
 # Dry-run — show what would change
 diff:
     tools diff --config .

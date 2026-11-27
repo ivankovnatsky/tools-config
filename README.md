@@ -74,9 +74,6 @@ sudo "$(command -v tools)" deploy --config . --machine <machine>
 # settingsctl and users need root; tools drops to the user for the rest)
 just deploy
 
-# Deploy only the user part, no sudo
-just deploy-user
-
 # Dry-run — show what would change
 just diff
 
