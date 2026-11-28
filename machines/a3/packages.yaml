@@ -74,7 +74,7 @@ uv:
     subs:
       source: git+file://${toolsPath}#subdirectory=packages/subs
       binary: subs
-    tasks:
+    tasks-cli:
       source: git+file://${toolsPath}#subdirectory=packages/tasks-cli
       binary: tasks
     youtube:

@@ -76,7 +76,7 @@ uv:
     syncthing-mgmt:
       source: git+file://${toolsPath}#subdirectory=packages/syncthing-mgmt
       binary: syncthing-mgmt
-    tasks:
+    tasks-cli:
       source: git+file://${toolsPath}#subdirectory=packages/tasks-cli
       binary: tasks
     youtube:
