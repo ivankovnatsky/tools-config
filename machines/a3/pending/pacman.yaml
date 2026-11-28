@@ -160,17 +160,22 @@ pacman:
     - grc
     - libpulse
   # Never removed or demoted, and no removal may take one along: what a3
-  # needs to boot (systemd-boot, mkinitcpio, LUKS + LVM), reach the box
+  # needs to boot (systemd-boot, mkinitcpio, LUKS + LVM, ext4), reach the box
   # and manage packages.
+  # FIXME: protected on purpose for a3's boot and remote access, so config
+  # edits can't remove them; trim later only with care.
   protected:
     - base
     - systemd
     - mkinitcpio
     - linux
+    - linux-headers
     - linux-firmware
     - amd-ucode
     - cryptsetup
     - lvm2
+    - e2fsprogs
+    - dosfstools
     - nvidia-open
     - nvidia-utils
     - sudo
