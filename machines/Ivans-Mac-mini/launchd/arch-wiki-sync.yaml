@@ -1,0 +1,10 @@
+launchd:
+  agents:
+    arch-wiki-sync:
+      keepAlive: false
+      waitForMounts:
+        - ${externalVolume}
+      startCalendarInterval: { hour: 12, minute: 0 }
+      environment:
+        PATH: /opt/homebrew/bin:/usr/bin:/bin
+      command: ${externalStoragePath}/.local/bin/arch-wiki-sync ${externalStoragePath}/Sources/wiki.archlinux.org
