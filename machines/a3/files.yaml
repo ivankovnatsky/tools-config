@@ -69,6 +69,15 @@ files:
   - target: ~/.config/plasma-workspace/env/10-import-systemd-env.sh
     source: machines/a3/home/.config/plasma-workspace/env/10-import-systemd-env.sh
     mode: "0644"
+  - target: ~/.config/plasma-workspace/systemmonitor-colors.js
+    source: machines/a3/home/.config/plasma-workspace/systemmonitor-colors.js
+    mode: "0644"
+    onChange: >-
+      export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}";
+      if busctl --user status org.kde.plasmashell >/dev/null 2>&1; then
+      busctl --user call org.kde.plasmashell /PlasmaShell
+      org.kde.PlasmaShell evaluateScript s
+      "$(cat ${home}/.config/plasma-workspace/systemmonitor-colors.js)"; fi
   - target: ${localBin}/steam-launcher
     source: machines/a3/home/.local/bin/steam-launcher
     mode: "0755"
