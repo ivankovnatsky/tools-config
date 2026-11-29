@@ -72,15 +72,35 @@ files:
   - target: ~/.config/plasma-workspace/env/10-import-systemd-env.sh
     source: machines/a3/home/.config/plasma-workspace/env/10-import-systemd-env.sh
     mode: "0644"
+  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
+    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
+    mode: "0644"
+  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
+    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
+    mode: "0644"
+  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
+    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
+    mode: "0644"
+  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
+    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
+    mode: "0644"
+  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
+    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
+    mode: "0644"
+  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
+    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
+    mode: "0644"
+  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
+    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
+    mode: "0644"
   - target: ~/.config/plasma-workspace/systemmonitor-colors.js
     source: machines/a3/home/.config/plasma-workspace/systemmonitor-colors.js
     mode: "0644"
     onChange: >-
       export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}";
-      if busctl --user status org.kde.plasmashell >/dev/null 2>&1; then
       busctl --user call org.kde.plasmashell /PlasmaShell
       org.kde.PlasmaShell evaluateScript s
-      "$(cat ${home}/.config/plasma-workspace/systemmonitor-colors.js)"; fi
+      "$(cat ${home}/.config/plasma-workspace/systemmonitor-colors.js)"
   - target: ${localBin}/steam-launcher
     source: machines/a3/home/.local/bin/steam-launcher
     mode: "0755"
