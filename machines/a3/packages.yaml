@@ -6,6 +6,7 @@ npm:
     "@earendil-works/pi-coding-agent": {}
     "@bitwarden/cli": {}
     "@steipete/summarize": {}
+    "@xai-official/grok": {}
 
 uv:
   packages:

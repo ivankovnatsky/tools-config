@@ -29,6 +29,9 @@ files:
   - target: ~/.pi/agent/models.json
     source: machines/a3/home/.pi/agent/models.json
     mode: "0644"
+  - target: ~/.grok/config.toml
+    source: shared/home/.grok/config.toml
+    mode: "0644"
   - target: ~/.gnupg/gpg-agent.conf
     source: machines/a3/home/.gnupg/gpg-agent.conf
     mode: "0600"
