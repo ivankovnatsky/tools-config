@@ -10,3 +10,6 @@ templates:
         codex: ${home}/.codex/sessions
         pi: ${home}/.pi/agent/sessions
         grok: ${home}/.grok/sessions
+      # true: full transcripts in md/ (thinking, tool calls and unredacted
+      # output, subagent files; ~25x the size), not user/assistant text only.
+      full: false
