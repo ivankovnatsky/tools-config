@@ -134,7 +134,7 @@ systemd:
           User: ivan
           ExecStart: ${uvBin}/homelab auto-notify
     auto-poweroff-notify.timer:
-      enable: true
+      enable: false
       unit:
         Unit: { Description: Daily auto power-off notification at 22:10 }
         Timer: { OnCalendar: "*-*-* 22:10:00", Persistent: false }
@@ -151,7 +151,7 @@ systemd:
             then /usr/bin/rm -f /tmp/skip-auto-shutdown;
             else /usr/bin/systemctl poweroff; fi'
     auto-poweroff.timer:
-      enable: true
+      enable: false
       unit:
         Unit: { Description: Daily auto power-off at 22:20 }
         Timer: { OnCalendar: "*-*-* 22:20:00", Persistent: false }

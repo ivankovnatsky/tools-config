@@ -1,6 +1,7 @@
 launchd:
   agents:
     auto-poweroff:
+      disabled: true
       waitForMounts:
         - ${externalVolume}
       runAtLoad: false
@@ -9,6 +10,7 @@ launchd:
       command: ${uvBin}/homelab auto-shutdown
 
     auto-poweroff-notify:
+      disabled: true
       waitForMounts:
         - ${externalVolume}
       runAtLoad: false
