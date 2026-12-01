@@ -9,6 +9,9 @@ files:
   - target: /etc/tmpfiles.d/steam-a3.conf
     source: machines/a3/system/etc/tmpfiles.d/steam-a3.conf
     mode: "0644"
+  - target: /etc/tmpfiles.d/open-webui-a3.conf
+    source: machines/a3/system/etc/tmpfiles.d/open-webui-a3.conf
+    mode: "0644"
   - target: /etc/tmpfiles.d/games-a3.conf
     source: machines/a3/system/etc/tmpfiles.d/games-a3.conf
     mode: "0644"

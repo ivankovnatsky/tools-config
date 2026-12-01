@@ -9,6 +9,7 @@ include:
   - a3/packages.yaml
   - a3/files.yaml
   - a3/files-system.yaml
+  - a3/systemd/open-webui.yaml
   - a3/users.yaml
   - a3/mgmt/syncthing.yaml
 

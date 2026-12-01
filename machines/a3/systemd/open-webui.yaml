@@ -1,0 +1,22 @@
+systemd:
+  system:
+    # AUR open-webui serves on 8080 and its wrapper takes no arguments; Caddy
+    # and gatus expect 8091. The version pin must follow the AUR pkgver.
+    # State in the same place and layout as nix-config (DATA_DIR = <dir>/data).
+    open-webui.service:
+      enable: true
+      dropIn:
+        Unit:
+          RequiresMountsFor: /storage
+        Service:
+          EnvironmentFile: /etc/credstore/open-webui.env
+          Environment:
+            - HOME=/storage/data/system/var/lib/private/open-webui
+            - DATA_DIR=/storage/data/system/var/lib/private/open-webui/data
+            - DEFAULT_MODELS=gemma4:26b
+            - ENABLE_WEB_SEARCH=true
+            - ENABLE_VERSION_UPDATE_CHECK=false
+          WorkingDirectory: /storage/data/system/var/lib/private/open-webui
+          ExecStart:
+            - ""
+            - /usr/bin/uvx --python 3.11 open-webui@0.13.4 serve --host 0.0.0.0 --port 8091
