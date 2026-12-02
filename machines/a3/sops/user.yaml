@@ -1,5 +1,5 @@
 # User secrets (recipient &a3-user), decrypted with the user SSH key like the
-# mini. Root-phase secrets (/etc/credstore) are in pending/sops-system.yaml.
+# mini. Root-phase secrets (/etc/credstore) are in sops/credstore.yaml.
 sops:
   age:
     sshKeyPaths: [~/.ssh/id_ed25519]

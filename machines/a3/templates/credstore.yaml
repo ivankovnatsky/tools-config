@@ -1,6 +1,6 @@
-# PENDING: needs root-phase templates; not included from machines/a3.yaml.
-# Entries merge into the `templates` section of machines/a3/templates.yaml and
-# render root:root into /etc/credstore from pending/sops-system.yaml secrets.
+# Not included from machines/a3.yaml: needs root-phase templates (tools
+# linux-root-secrets). Entries merge into the `templates` section and render
+# root:root into /etc/credstore from sops/credstore.yaml secrets.
 templates:
   stubby.yml:
     path: /etc/credstore/stubby.yml

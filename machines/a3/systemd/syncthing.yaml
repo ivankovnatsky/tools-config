@@ -1,0 +1,13 @@
+# Not included from machines/a3.yaml: goes live with the other a3 units after
+# tools linux-root-secrets (see systemd/base.yaml).
+systemd:
+  user:
+    syncthing.service:
+      enable: true
+      dropIn:
+        Service:
+          ExecStart:
+            [
+              "",
+              "/usr/bin/syncthing serve --no-browser --no-restart --gui-address=0.0.0.0:8384",
+            ]

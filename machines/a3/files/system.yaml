@@ -1,8 +1,7 @@
 files:
   # System files (sudo tools deploy); most apply at the next boot. Files that
   # can lock out sudo, packages or boot carry a `check:` (%s is the staged new
-  # file). Ones that need a person at the console are in
-  # pending/files-sensitive.yaml.
+  # file). Ones that need a person at the console are in files/sensitive.yaml.
   - target: /etc/tmpfiles.d/a3.conf
     source: machines/a3/system/etc/tmpfiles.d/a3.conf
     mode: "0644"

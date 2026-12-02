@@ -1,6 +1,7 @@
-# PENDING: needs the tools `pacman` section; not included from machines/a3.yaml.
-# Repo and AUR names checked against the archlinux.org packages JSON API and
-# AUR RPC v5 on 2026-11-21. Needs [multilib] (files-system.yaml).
+# Not included from machines/a3.yaml yet; the tools `pacman` section exists,
+# so it can be added to the includes. Repo and AUR names checked against the
+# archlinux.org packages JSON API and AUR RPC v5 on 2026-11-21. Needs
+# [multilib] (files/system.yaml).
 # Source order: official repos, then AUR, then custom builds (caddy).
 pacman:
   packages:
@@ -21,7 +22,7 @@ pacman:
     - stubby
     - tailscale
     # Unit, user and dirs only; the binary is xcaddy-built
-    # (machines/a3/files.yaml).
+    # (machines/a3/files/home.yaml).
     - caddy
     - ollama-cuda
     # immich-server needs these; valkey provides redis and redis.service.

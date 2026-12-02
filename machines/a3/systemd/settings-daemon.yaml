@@ -1,0 +1,15 @@
+# Not included from machines/a3.yaml: goes live with the other a3 units after
+# tools linux-root-secrets (see systemd/base.yaml).
+systemd:
+  user:
+    settings-daemon.service:
+      enable: true
+      unit:
+        Service:
+          ExecStart: >-
+            ${uvBin}/settings daemon run --autovolume
+            --autovolume-idle 1800 --autovolume-threshold 6
+            --check-interval 300 --verbose
+          Restart: on-failure
+          RestartSec: 30
+        Install: { WantedBy: default.target }

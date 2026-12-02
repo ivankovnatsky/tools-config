@@ -1,0 +1,16 @@
+# Not included from machines/a3.yaml: the AUR immich packages are built by
+# hand (packages/pacman.yaml) and need systemd/postgresql.yaml.
+systemd:
+  system:
+    # Media stays at nix-config's /storage/data/photos.
+    immich-server.service:
+      enable: true
+      dropIn:
+        Unit:
+          RequiresMountsFor: /storage
+          # The AUR unit only Requires= them; StartLimitBurst=3 gives up fast.
+          After: [postgresql.service, redis.service]
+        Service:
+          EnvironmentFile: /etc/immich-a3.conf
+          ReadWritePaths: /storage/data/photos
+    immich-machine-learning.service: { enable: true }

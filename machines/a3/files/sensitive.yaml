@@ -1,7 +1,7 @@
-# PENDING: /etc files that can lock out network or boot and need a person
-# at the console because they have no usable `check:`. Deploy them one at a
-# time by hand, with a console or a second session open, then move them to
-# machines/a3/files-system.yaml.
+# Not included from machines/a3.yaml: /etc files that can lock out network
+# or boot and need a person at the console because they have no usable
+# `check:`. Deploy them one at a time by hand, with a console or a second
+# session open, then move them to files/system.yaml.
 files:
   # Manual: no validator.
   # Network: NetworkManager device handling and ARP/forwarding sysctls.

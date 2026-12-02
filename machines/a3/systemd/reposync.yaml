@@ -1,0 +1,17 @@
+# Not included from machines/a3.yaml: goes live with the other a3 units after
+# tools linux-root-secrets (see systemd/base.yaml).
+systemd:
+  user:
+    # REPOSYNC_TIMER=1 marks a timer run: reposync waits out the first
+    # minutes after boot.
+    reposync.service:
+      unit:
+        Service:
+          Type: oneshot
+          Environment: REPOSYNC_TIMER=1
+          ExecStart: ${uvBin}/reposync sync --config-file ${home}/.config/reposync/config.json
+    reposync.timer:
+      enable: true
+      unit:
+        Timer: { OnBootSec: 1min, OnUnitActiveSec: 5min }
+        Install: { WantedBy: timers.target }

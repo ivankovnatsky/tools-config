@@ -1,7 +1,8 @@
-# PENDING: append to machines/a3/files-system.yaml once pending/systemd.yaml
-# (dnsmasq, stubby) and pending/templates-system.yaml (dnsmasq-domain.conf,
-# stubby.yml) are live. Earlier, resolved would point at a dnsmasq that is not
-# running, and dnsmasq exits without its included file: no DNS after boot.
+# Not included from machines/a3.yaml: append to files/system.yaml once
+# systemd/dns.yaml (dnsmasq, stubby) and templates/credstore.yaml
+# (dnsmasq-domain.conf, stubby.yml) are live. Earlier, resolved would point
+# at a dnsmasq that is not running, and dnsmasq exits without its included
+# file: no DNS after boot.
 files:
   - target: /etc/dnsmasq.conf
     source: machines/a3/system/etc/dnsmasq.conf

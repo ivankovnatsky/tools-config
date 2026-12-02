@@ -1,5 +1,5 @@
 # User-phase packages. Distro packages (CLIs included) are in
-# pending/pacman.yaml; these are what Arch and the AUR don't carry, own
+# packages/pacman.yaml; these are what Arch and the AUR don't carry, own
 # tools-repo items, and per-user installers.
 npm:
   packages:

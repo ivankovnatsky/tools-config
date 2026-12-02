@@ -1,7 +1,0 @@
-# PENDING: append to machines/a3/files-system.yaml once the ollama package
-# (pending/pacman.yaml) has created the ollama user; tmpfiles fails on an
-# unknown user.
-files:
-  - target: /etc/tmpfiles.d/ollama-a3.conf
-    source: machines/a3/system/etc/tmpfiles.d/ollama-a3.conf
-    mode: "0644"

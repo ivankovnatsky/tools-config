@@ -1,0 +1,78 @@
+templates:
+  # nix-config modules/home/mail (iCloud via mbsync, msmtp, himalaya).
+  mbsyncrc:
+    path: ~/.mbsyncrc
+    mode: "0600"
+    content: |
+      IMAPAccount icloud
+      Host imap.mail.me.com
+      Port 993
+      User ${sops:mail-icloud-address}
+      PassCmd "cat ${sopsPath:mail-icloud-app-password}"
+      TLSType IMAPS
+      CertificateFile /etc/ssl/certs/ca-certificates.crt
+      PipelineDepth 50
+      Timeout 120
+
+      IMAPStore icloud-remote
+      Account icloud
+      UseNamespace yes
+      PathDelimiter /
+
+      MaildirStore icloud-local
+      Path ${home}/Mail/iCloud/
+      Inbox ${home}/Mail/iCloud/INBOX
+      SubFolders Verbatim
+      Trash "Deleted Messages"
+
+      Channel icloud
+      Far :icloud-remote:
+      Near :icloud-local:
+      Patterns *
+      Sync Pull
+      Create Near
+      Expunge None
+      SyncState *
+      MaxMessages 0
+      CopyArrivalDate yes
+  msmtprc:
+    path: ~/.msmtprc
+    mode: "0600"
+    content: |
+      defaults
+      auth           on
+      tls            on
+      tls_trust_file /etc/ssl/certs/ca-certificates.crt
+      logfile        ${home}/.msmtp.log
+
+      account        icloud
+      host           smtp.mail.me.com
+      port           587
+      tls_starttls   on
+      from           ${sops:mail-icloud-address}
+      user           ${sops:mail-icloud-address}
+      passwordeval   "cat ${sopsPath:mail-icloud-app-password}"
+
+      account default : icloud
+  himalaya-config:
+    path: ~/.config/himalaya/config.toml
+    mode: "0600"
+    content: |
+      [accounts.icloud]
+      default = true
+      email = "${sops:mail-icloud-address}"
+      display-name = "Ivan Kovnatsky"
+      downloads-dir = "${home}/Mail/iCloud/Downloads"
+
+      backend.type = "maildir"
+      backend.root-dir = "${home}/Mail/iCloud"
+
+      message.send.backend.type = "sendmail"
+      message.send.backend.cmd = "/usr/bin/msmtp"
+
+      folder.aliases.inbox = "INBOX"
+      folder.aliases.sent = "Sent Messages"
+      folder.aliases.drafts = "Drafts"
+      folder.aliases.trash = "Deleted Messages"
+      folder.aliases.junk = "Junk"
+      folder.aliases.archive = "Archive"

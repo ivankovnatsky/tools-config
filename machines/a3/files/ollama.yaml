@@ -1,0 +1,7 @@
+# Not included from machines/a3.yaml until the ollama package
+# (packages/pacman.yaml) has created the ollama user; tmpfiles fails on an
+# unknown user. Then append to files/system.yaml.
+files:
+  - target: /etc/tmpfiles.d/ollama-a3.conf
+    source: machines/a3/system/etc/tmpfiles.d/ollama-a3.conf
+    mode: "0644"
