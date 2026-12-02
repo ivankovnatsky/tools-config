@@ -5,3 +5,16 @@ files:
   - target: /etc/tmpfiles.d/immich-a3.conf
     source: machines/a3/system/etc/tmpfiles.d/immich-a3.conf
     mode: "0644"
+  # postgres user comes from the AUR postgresql16 package.
+  - target: /etc/tmpfiles.d/postgresql-a3.conf
+    source: machines/a3/system/etc/tmpfiles.d/postgresql-a3.conf
+    mode: "0644"
+  - target: /etc/postgresql16/postgresql.conf
+    source: machines/a3/system/etc/postgresql16/postgresql.conf
+    mode: "0644"
+  - target: /etc/postgresql16/pg_hba.conf
+    source: machines/a3/system/etc/postgresql16/pg_hba.conf
+    mode: "0644"
+  - target: /etc/postgresql16/pg_ident.conf
+    source: machines/a3/system/etc/postgresql16/pg_ident.conf
+    mode: "0644"

@@ -25,8 +25,9 @@ pacman:
     - caddy
     - ollama-cuda
     # immich-server needs these; valkey provides redis and redis.service.
-    - postgresql
-    - vectorchord
+    # Postgres and its extensions come from the AUR list below.
+    # /usr/bin/pg_dump and psql for immich backups (AUR list note).
+    - postgresql-libs
     - jellyfin-ffmpeg
     - libvips
     - valkey
@@ -191,6 +192,17 @@ pacman:
 #   powerstat
 #   beszel-agent-bin
 #   open-webui
+#   postgresql16 (/opt/postgresql16): same major as nix-config, so both run
+#     the data dir in /storage/data/system. Its unversioned provides=postgresql
+#     fails immich's postgresql>=14, so build it with provides=postgresql=16.15
+#     or the repo postgresql 18 gets pulled in
+#   pgvector16 and vectorchord16: the repo PKGBUILDs renamed and rebuilt
+#     with PATH=/opt/postgresql16/bin:$PATH, providing pgvector and
+#     vectorchord for immich; own names so -Syu can't swap in the repo
+#     builds for postgresql 18. a3 runs pgvector 0.8.7 and vectorchord 1.1.1.
+#     Immich backups use /usr/bin/pg_dump from the repo postgresql-libs (18),
+#     which dumps a 16 server fine. Switching the cluster between NixOS and
+#     Arch can change glibc collations: check and REINDEX after a switch
 #   immich-server (split package: clone and build pkgbase `immich`)
 #   immich-machine-learning (/etc/immich.conf enables ML on 127.0.0.1:3003)
 #   ungoogled-chromium-bin
