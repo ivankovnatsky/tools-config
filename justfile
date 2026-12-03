@@ -20,7 +20,7 @@ check:
     set -euo pipefail
     rev=$(sed -n 's/^  TOOLS_REV: //p' .github/workflows/check.yml)
     [ -n "$rev" ] || { echo "TOOLS_REV not found in .github/workflows/check.yml" >&2; exit 1; }
-    uvx --from "git+https://github.com/ivankovnatsky/tools@$rev" tools validate machines/*.yaml --platform darwin --config-dir .
+    uvx --from "git+https://github.com/ivankovnatsky/tools@$rev" tools validate machines/*/default.yaml --platform darwin --config-dir .
 
 # Same check through the tools flake
 check-nix:
@@ -28,4 +28,4 @@ check-nix:
     set -euo pipefail
     rev=$(sed -n 's/^  TOOLS_REV: //p' .github/workflows/check.yml)
     [ -n "$rev" ] || { echo "TOOLS_REV not found in .github/workflows/check.yml" >&2; exit 1; }
-    nix run "github:ivankovnatsky/tools/$rev#tools" -- validate machines/*.yaml --platform darwin --config-dir .
+    nix run "github:ivankovnatsky/tools/$rev#tools" -- validate machines/*/default.yaml --platform darwin --config-dir .

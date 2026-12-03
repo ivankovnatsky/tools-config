@@ -1,4 +1,4 @@
-# Not included from machines/a3.yaml: the AUR postgresql16 build is manual
+# Not included from machines/a3/default.yaml: the AUR postgresql16 build is manual
 # (packages/pacman.yaml) and its config waits in files/postgresql.yaml.
 systemd:
   system:

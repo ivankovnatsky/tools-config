@@ -1,4 +1,4 @@
-# Not included from machines/a3.yaml: needs root-phase templates (tools
+# Not included from machines/a3/default.yaml: needs root-phase templates (tools
 # linux-root-secrets). Entries merge into the `templates` section and render
 # root:root into /etc/credstore from sops/credstore.yaml secrets.
 templates:

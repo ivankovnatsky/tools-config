@@ -1,54 +1,75 @@
 # User and /etc files every machine shares (Macs and a3). Host and platform
 # files append their own entries.
 files:
-  - dir: dotfiles
+  - dir: dotfiles/config
+    target: ~/.config
+  - dir: dotfiles/ssh
+    target: ~/.ssh
+  - dir: dotfiles/parallel
+    target: ~/.parallel
+  - dir: dotfiles/summarize
+    target: ~/.summarize
+  - dir: dotfiles/Library
+    target: ~/Library
+  - target: ~/.bash_profile
+    source: dotfiles/bash_profile
+  - target: ~/.bashrc
+    source: dotfiles/bashrc
+  - target: ~/.profile
+    source: dotfiles/profile
+  - target: ~/.zprofile
+    source: dotfiles/zprofile
+  - target: ~/.zshenv
+    source: dotfiles/zshenv
+  - target: ~/.zshrc
+    source: dotfiles/zshrc
   - target: ~/.config/bat/config
-    source: dotfiles/.config/bat/config
+    source: dotfiles/config/bat/config
     onChange: if command -v bat >/dev/null; then bat cache --build; fi
   - target: ~/.config/nvim/lua/config/pack.lua
-    source: dotfiles/.config/nvim/lua/config/pack.lua
+    source: dotfiles/config/nvim/lua/config/pack.lua
     onChange: nvim --headless +qa
     onUpdate: nvim --headless "+lua vim.pack.update(nil, { force = true })" +qa
   - target: ~/.ssh/config
-    source: dotfiles/.ssh/config
+    source: dotfiles/ssh/config
     mode: "0600"
   - target: ~/.config/btop/btop.conf
-    source: shared/home/.config/btop/btop.conf
+    source: shared/home/config/btop/btop.conf
     mode: "0644"
     backup: false
   - target: ~/.config/gh/config.yml
-    source: shared/home/.config/gh/config.yml
+    source: shared/home/config/gh/config.yml
     mode: "0644"
     backup: false
   - target: ~/.gnupg
     directory: true
     mode: "0700"
   - target: ~/.gnupg/gpg.conf
-    source: shared/home/.gnupg/gpg.conf
+    source: shared/home/gnupg/gpg.conf
     mode: "0600"
   - target: ~/.local/bin/diff-deep
-    source: shared/home/.local/bin/diff-deep
+    source: shared/home/local/bin/diff-deep
     mode: "0755"
   - target: ~/.config/kitty/quick-access-terminal.conf
-    source: shared/home/.config/kitty/quick-access-terminal.conf
+    source: shared/home/config/kitty/quick-access-terminal.conf
     mode: "0644"
   - target: ~/.config/kitty/dark-theme.auto.conf
-    source: shared/home/.config/kitty/dark-theme.auto.conf
+    source: shared/home/config/kitty/dark-theme.auto.conf
     mode: "0644"
   - target: ~/.config/kitty/light-theme.auto.conf
-    source: shared/home/.config/kitty/light-theme.auto.conf
+    source: shared/home/config/kitty/light-theme.auto.conf
     mode: "0644"
   - target: ~/.config/kitty/no-preference-theme.auto.conf
-    source: shared/home/.config/kitty/no-preference-theme.auto.conf
+    source: shared/home/config/kitty/no-preference-theme.auto.conf
     mode: "0644"
   - target: ~/.config/kitty/themes/default.conf
-    source: shared/home/.config/kitty/themes/default.conf
+    source: shared/home/config/kitty/themes/default.conf
     mode: "0644"
   - target: ~/.config/kitty/themes/GitHub_Light.conf
-    source: shared/home/.config/kitty/themes/GitHub_Light.conf
+    source: shared/home/config/kitty/themes/GitHub_Light.conf
     mode: "0644"
   - target: ~/.config/kitty/themes/Tokyo_Night_Moon.conf
-    source: shared/home/.config/kitty/themes/Tokyo_Night_Moon.conf
+    source: shared/home/config/kitty/themes/Tokyo_Night_Moon.conf
     mode: "0644"
   - target: /etc/gitconfig
     source: shared/system/etc/gitconfig

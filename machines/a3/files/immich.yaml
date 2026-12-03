@@ -1,4 +1,4 @@
-# Not included from machines/a3.yaml until the hand-built AUR immich package
+# Not included from machines/a3/default.yaml until the hand-built AUR immich package
 # (packages/pacman.yaml) has created the immich user; tmpfiles fails on an
 # unknown user. Then append to files/system.yaml.
 files:

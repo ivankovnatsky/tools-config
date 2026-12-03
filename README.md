@@ -1,9 +1,16 @@
 # tools-config
 
 Per-host declarative config consumed by
-[ivankovnatsky/tools](https://github.com/ivankovnatsky/tools). Each machine
-file in `machines/` is the entry point, uses `include:` to pull in shared
-configs.
+[ivankovnatsky/tools](https://github.com/ivankovnatsky/tools). Each
+`machines/<host>/default.yaml` is a host's entry point and uses `include:` to
+pull in shared configs.
+
+Source files keep no dot names (only the repo-root git files do): a file
+deployed to `~/.config/x` lives at `<scope>/home/config/x`, and the `files:`
+entry names the real target. Host-only files sit under `machines/<host>/home/`
+and `machines/<host>/system/`; shared ones under `shared/home/`,
+`shared/system/` and `shared/<group>/home/`. `dotfiles/` is the tree every
+machine gets.
 
 ## Repo setup
 
@@ -62,7 +69,7 @@ cd ~/Sources/github.com/ivankovnatsky/tools-config
 # First deploy, `just deploy` plus --machine (this deploy installs just).
 # Homebrew lands mid-run and is not on PATH until the next run, so run it
 # twice.
-# <machine> is the machines/<machine>.yaml name; the deploy sets the hostname
+# <machine> is the machines/<machine>/ directory name; the deploy sets the hostname
 sudo "$(command -v tools)" deploy --config . --machine <machine>
 sudo "$(command -v tools)" deploy --config . --machine <machine>
 ```

@@ -45,19 +45,19 @@ fetch:
 
 files:
   - target: ~/.config/fish/conf.d/mooing.fish
-    source: shared/mooing/home/.config/fish/conf.d/mooing.fish
+    source: shared/mooing/home/config/fish/conf.d/mooing.fish
     mode: "0644"
   - target: ~/.config/shell/mooing.sh
-    source: shared/mooing/home/.config/shell/mooing.sh
+    source: shared/mooing/home/config/shell/mooing.sh
     mode: "0644"
   - target: ~/.config/direnv/lib/mise.sh
-    source: shared/mooing/home/.config/direnv/lib/mise.sh
+    source: shared/mooing/home/config/direnv/lib/mise.sh
     mode: "0644"
   - target: ~/.config/workmux/config.yaml
-    source: shared/mooing/home/.config/workmux/config.yaml
+    source: shared/mooing/home/config/workmux/config.yaml
     mode: "0644"
   - target: ~/.pi/agent/settings.json
-    source: shared/mooing/home/.pi/agent/settings.json
+    source: shared/mooing/home/pi/agent/settings.json
     mode: "0644"
     backup: false
   - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
@@ -68,7 +68,7 @@ files:
     mode: "0644"
     backup: false
   - target: ~/.hammerspoon/init.lua
-    source: shared/mooing/home/.hammerspoon/init.lua
+    source: shared/mooing/home/hammerspoon/init.lua
     mode: "0644"
     onChange: >-
       pkill -x Hammerspoon; for i in 1 2 3 4 5 6 7 8 9 10; do
@@ -79,12 +79,12 @@ files:
     mode: "0644"
   # Own scripts
   - target: ${localBin}/terminal-app-profile
-    source: shared/mooing/home/.local/bin/terminal-app-profile
+    source: shared/mooing/home/local/bin/terminal-app-profile
     mode: "0755"
     onChange: ${localBin}/terminal-app-profile
   # Voice download as nix-config's piperVoices activation; piper-tts via uv.
   - target: ${localBin}/piper-uk
-    source: shared/mooing/home/.local/bin/piper-uk
+    source: shared/mooing/home/local/bin/piper-uk
     mode: "0755"
   - source: ${toolsPath}/packages/aws-profile/aws-profile.sh
     target: ${localBin}/aws-profile

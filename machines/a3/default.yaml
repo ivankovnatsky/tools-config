@@ -3,23 +3,23 @@
 # Files in machines/a3/ that are not listed below wait for tools sections not
 # built yet, or for a person at the console; each one's header says why.
 include:
-  - ../shared/base.yaml
-  - a3/sops/user.yaml
-  - a3/templates/dotfiles.yaml
-  - a3/templates/rbw.yaml
-  - a3/templates/ghorg.yaml
-  - a3/templates/reposync.yaml
-  - a3/templates/mail.yaml
-  - a3/templates/steam.yaml
-  - a3/templates/forgejo.yaml
-  - a3/packages/pacman.yaml
-  - a3/packages/user.yaml
-  - a3/files/fetch.yaml
-  - a3/files/home.yaml
-  - a3/files/system.yaml
-  - a3/systemd/open-webui.yaml
-  - a3/users/ivan.yaml
-  - a3/mgmt/syncthing.yaml
+  - ../../shared/base.yaml
+  - sops/user.yaml
+  - templates/dotfiles.yaml
+  - templates/rbw.yaml
+  - templates/ghorg.yaml
+  - templates/reposync.yaml
+  - templates/mail.yaml
+  - templates/steam.yaml
+  - templates/forgejo.yaml
+  - packages/pacman.yaml
+  - packages/user.yaml
+  - files/fetch.yaml
+  - files/home.yaml
+  - files/system.yaml
+  - systemd/open-webui.yaml
+  - users/ivan.yaml
+  - mgmt/syncthing.yaml
 
 vars:
   hostName: a3

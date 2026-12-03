@@ -29,7 +29,7 @@ templates:
   # Host kitty.conf files include it and add their own settings.
   kitty-common:
     path: ~/.config/kitty/common.conf
-    file: shared/home/.config/kitty/common.conf
+    file: shared/home/config/kitty/common.conf
     mode: "0644"
   # pi runs a `!`-prefixed key as a command, so the key stays in its sops file.
   pi-auth:
@@ -49,12 +49,12 @@ templates:
     skip: true
   gwq:
     path: ~/.config/gwq/config.toml
-    file: shared/home/.config/gwq/config.toml
+    file: shared/home/config/gwq/config.toml
     mode: "0644"
   # nix-config: tools packages/turnoff (exec settings turnoff).
   turnoff:
     path: ~/.local/bin/turnoff
-    file: shared/home/.local/bin/turnoff
+    file: shared/home/local/bin/turnoff
     mode: "0755"
 
 curlShell:

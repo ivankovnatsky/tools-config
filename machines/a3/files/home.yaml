@@ -2,28 +2,28 @@
 # shares. System files are in files/system.yaml, downloads in files/fetch.yaml.
 files:
   - target: ~/.config/kwinoutputconfig.json
-    source: machines/a3/home/.config/kwinoutputconfig.json
+    source: machines/a3/home/config/kwinoutputconfig.json
     mode: "0644"
     backup: false
   - target: ~/.pi/agent/models.json
-    source: machines/a3/home/.pi/agent/models.json
+    source: machines/a3/home/pi/agent/models.json
     mode: "0644"
   - target: ~/.grok/config.toml
-    source: shared/home/.grok/config.toml
+    source: shared/home/grok/config.toml
     mode: "0644"
   - target: ~/.gnupg/gpg-agent.conf
-    source: machines/a3/home/.gnupg/gpg-agent.conf
+    source: machines/a3/home/gnupg/gpg-agent.conf
     mode: "0600"
     onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
   - target: ~/.gitconfig
-    source: machines/a3/home/.gitconfig
+    source: machines/a3/home/gitconfig
     mode: "0644"
   # dotfiles puts config.nu where macOS nushell reads it.
   - target: ~/.config/nushell/config.nu
     source: dotfiles/Library/Application Support/nushell/config.nu
     mode: "0644"
   - target: ~/.ssh/authorized_keys
-    source: machines/a3/home/.ssh/authorized_keys
+    source: machines/a3/home/ssh/authorized_keys
     mode: "0600"
   - target: ~/Mail/iCloud
     directory: true
@@ -31,7 +31,7 @@ files:
   # caddy with caddy-dns/cloudflare, built like on the Macs; the root entry in
   # files/system.yaml installs it as /usr/local/bin/caddy for the repo caddy unit.
   - target: ~/.local/share/caddy/build.env
-    source: machines/a3/home/.local/share/caddy/build.env
+    source: machines/a3/home/local/share/caddy/build.env
     mode: "0644"
     onChange: >-
       . ${home}/.local/share/caddy/build.env &&
@@ -39,41 +39,41 @@ files:
       --with "github.com/caddy-dns/cloudflare@$CADDY_DNS_CLOUDFLARE_VERSION"
       --output ${home}/.local/share/caddy/caddy
   - target: ${firefoxProfile}/user.js
-    source: machines/a3/home/.mozilla/firefox/dev-edition-default/user.js
+    source: machines/a3/home/mozilla/firefox/dev-edition-default/user.js
     mode: "0644"
   - target: ${firefoxProfile}/chrome/userContent.css
-    source: machines/a3/home/.mozilla/firefox/dev-edition-default/chrome/userContent.css
+    source: machines/a3/home/mozilla/firefox/dev-edition-default/chrome/userContent.css
     mode: "0644"
   - target: ~/.mozilla/firefox/profiles.ini
-    source: machines/a3/home/.mozilla/firefox/profiles.ini
+    source: machines/a3/home/mozilla/firefox/profiles.ini
     mode: "0644"
     backup: false
   - target: ~/.config/plasma-workspace/env/10-import-systemd-env.sh
-    source: machines/a3/home/.config/plasma-workspace/env/10-import-systemd-env.sh
+    source: machines/a3/home/config/plasma-workspace/env/10-import-systemd-env.sh
     mode: "0644"
   - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
-    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
+    source: machines/a3/home/local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
     mode: "0644"
   - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
-    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
+    source: machines/a3/home/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
     mode: "0644"
   - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
-    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
+    source: machines/a3/home/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
     mode: "0644"
   - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
-    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
+    source: machines/a3/home/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
     mode: "0644"
   - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
-    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
+    source: machines/a3/home/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
     mode: "0644"
   - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
-    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
+    source: machines/a3/home/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
     mode: "0644"
   - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
-    source: machines/a3/home/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
+    source: machines/a3/home/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
     mode: "0644"
   - target: ~/.config/plasma-workspace/systemmonitor-colors.js
-    source: machines/a3/home/.config/plasma-workspace/systemmonitor-colors.js
+    source: machines/a3/home/config/plasma-workspace/systemmonitor-colors.js
     mode: "0644"
     onChange: >-
       export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}";
@@ -81,7 +81,7 @@ files:
       org.kde.PlasmaShell evaluateScript s
       "$(cat ${home}/.config/plasma-workspace/systemmonitor-colors.js)"
   - target: ${localBin}/steam-launcher
-    source: machines/a3/home/.local/bin/steam-launcher
+    source: machines/a3/home/local/bin/steam-launcher
     mode: "0755"
   - source: ${toolsPath}/packages/eat/eat.sh
     target: ${localBin}/eat

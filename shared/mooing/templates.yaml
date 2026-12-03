@@ -14,19 +14,19 @@ templates:
     mode: "0644"
   kitty:
     path: ~/.config/kitty/kitty.conf
-    file: shared/mooing/home/.config/kitty/kitty.conf
+    file: shared/mooing/home/config/kitty/kitty.conf
     mode: "0644"
   env-fish:
     path: ~/.config/env/env.fish
-    file: shared/mooing/home/.config/env/env.fish
+    file: shared/mooing/home/config/env/env.fish
     mode: "0644"
   env-sh:
     path: ~/.config/env/env.sh
-    file: shared/mooing/home/.config/env/env.sh
+    file: shared/mooing/home/config/env/env.sh
     mode: "0644"
   env-nu:
     path: ~/.config/env/env.nu
-    file: shared/mooing/home/.config/env/env.nu
+    file: shared/mooing/home/config/env/env.nu
     mode: "0644"
   mise:
     path: ~/.config/mise/config.toml
@@ -39,12 +39,12 @@ templates:
           - ${home}/Worktrees
   holos-uk:
     path: ${localBin}/holos-uk
-    file: shared/mooing/home/.local/bin/holos-uk
+    file: shared/mooing/home/local/bin/holos-uk
     mode: "0755"
   # Downloads its model on first run (nix-config: supertonicModel activation).
   supertonic-uk:
     path: ${localBin}/supertonic-uk
-    file: shared/mooing/home/.local/bin/supertonic-uk
+    file: shared/mooing/home/local/bin/supertonic-uk
     mode: "0755"
 
   # Mooing identity for GHE repos, GitHub identity (git/common) elsewhere.

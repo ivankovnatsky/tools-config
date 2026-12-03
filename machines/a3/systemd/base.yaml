@@ -1,4 +1,4 @@
-# Not included from machines/a3.yaml: the a3 systemd units go live together
+# Not included from machines/a3/default.yaml: the a3 systemd units go live together
 # once tools linux-root-secrets can fill /etc/credstore. Shape: mappings
 # render to INI sections, a list repeats the key, "" first resets it.
 # Credentials come from /etc/credstore (sops/credstore.yaml,

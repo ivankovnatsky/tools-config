@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  TOOLS_REV: 7c75f57712dc82b5f68a530f3a311f1f2de59571
+  TOOLS_REV: 964c24f58887d5b6ead7b1d33f9217e6408a9531
 
 jobs:
   validate-uv:
@@ -36,7 +36,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: >-
           uvx --from "git+https://github.com/ivankovnatsky/tools@${TOOLS_REV}"
-          tools validate "machines/${{ matrix.machine }}.yaml"
+          tools validate "machines/${{ matrix.machine }}/default.yaml"
           --platform darwin --config-dir .
 
   validate-nix:
@@ -60,5 +60,5 @@ jobs:
           github_access_token: ${{ secrets.TOOLS_GITHUB_TOKEN }}
       - run: >-
           nix run "github:ivankovnatsky/tools/${TOOLS_REV}#tools" --
-          validate "machines/${{ matrix.machine }}.yaml"
+          validate "machines/${{ matrix.machine }}/default.yaml"
           --platform darwin --config-dir .

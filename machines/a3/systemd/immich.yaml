@@ -1,4 +1,4 @@
-# Not included from machines/a3.yaml: the AUR immich packages are built by
+# Not included from machines/a3/default.yaml: the AUR immich packages are built by
 # hand (packages/pacman.yaml) and need systemd/postgresql.yaml.
 systemd:
   system:

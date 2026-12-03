@@ -1,4 +1,4 @@
-# Not included from machines/a3.yaml: /etc files that can lock out network
+# Not included from machines/a3/default.yaml: /etc files that can lock out network
 # or boot and need a person at the console because they have no usable
 # `check:`. Deploy them one at a time by hand, with a console or a second
 # session open, then move them to files/system.yaml.

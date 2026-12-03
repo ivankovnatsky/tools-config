@@ -1,4 +1,4 @@
-# Not included from machines/a3.yaml: goes live with systemd/ollama.yaml.
+# Not included from machines/a3/default.yaml: goes live with systemd/ollama.yaml.
 # Needs the ollama user from ollama-cuda (packages/pacman.yaml), and files
 # still deploy when the pacman install fails; tmpfiles fails on an unknown user.
 files:

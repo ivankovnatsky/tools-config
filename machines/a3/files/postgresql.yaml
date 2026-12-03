@@ -1,4 +1,4 @@
-# Not included from machines/a3.yaml until the hand-built AUR postgresql16
+# Not included from machines/a3/default.yaml until the hand-built AUR postgresql16
 # package (packages/pacman.yaml) has created the postgres user; tmpfiles
 # fails on an unknown user. Then append to files/system.yaml.
 files:
