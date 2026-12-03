@@ -9,7 +9,8 @@ systemd:
         Unit:
           RequiresMountsFor: /storage
         Service:
-          EnvironmentFile: /etc/credstore/open-webui.env
+          # Optional until templates/credstore.yaml renders it.
+          EnvironmentFile: -/etc/credstore/open-webui.env
           Environment:
             - HOME=/storage/data/system/var/lib/private/open-webui
             - DATA_DIR=/storage/data/system/var/lib/private/open-webui/data
