@@ -12,6 +12,7 @@ include:
   - a3/templates/mail.yaml
   - a3/templates/steam.yaml
   - a3/templates/forgejo.yaml
+  - a3/packages/pacman.yaml
   - a3/packages/user.yaml
   - a3/files/fetch.yaml
   - a3/files/home.yaml

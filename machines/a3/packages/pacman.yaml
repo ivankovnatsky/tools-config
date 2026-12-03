@@ -1,7 +1,5 @@
-# Not included from machines/a3.yaml yet; the tools `pacman` section exists,
-# so it can be added to the includes. Repo and AUR names checked against the
-# archlinux.org packages JSON API and AUR RPC v5 on 2026-11-21. Needs
-# [multilib] (files/system.yaml).
+# Repo and AUR names checked against the archlinux.org packages JSON API and
+# AUR RPC v5 on 2026-11-21. Needs [multilib] (files/system.yaml).
 # Source order: official repos, then AUR, then custom builds (caddy).
 pacman:
   packages:

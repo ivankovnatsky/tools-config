@@ -1,6 +1,6 @@
-# Not included from machines/a3.yaml until the ollama package
-# (packages/pacman.yaml) has created the ollama user; tmpfiles fails on an
-# unknown user. Then append to files/system.yaml.
+# Not included from machines/a3.yaml: goes live with systemd/ollama.yaml.
+# Needs the ollama user from ollama-cuda (packages/pacman.yaml), and files
+# still deploy when the pacman install fails; tmpfiles fails on an unknown user.
 files:
   - target: /etc/tmpfiles.d/ollama-a3.conf
     source: machines/a3/system/etc/tmpfiles.d/ollama-a3.conf
