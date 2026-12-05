@@ -14,13 +14,19 @@ deploy:
 diff:
     tools diff --config .
 
-# Validate every Mac machine file with tools validate (read-only, no deploy)
+# Validate every machine file with tools validate (read-only, no deploy)
 check:
     #!/usr/bin/env bash
     set -euo pipefail
     rev=$(sed -n 's/^  TOOLS_REV: //p' .github/workflows/check.yml)
     [ -n "$rev" ] || { echo "TOOLS_REV not found in .github/workflows/check.yml" >&2; exit 1; }
-    uvx --from "git+https://github.com/ivankovnatsky/tools@$rev" tools validate machines/*/default.yaml --platform darwin --config-dir .
+    rc=0
+    for f in machines/*/default.yaml; do
+        platform=darwin
+        [ "$f" = machines/a3/default.yaml ] && platform=linux
+        uvx --from "git+https://github.com/ivankovnatsky/tools@$rev" tools validate "$f" --platform "$platform" --config-dir . || rc=1
+    done
+    exit $rc
 
 # Same check through the tools flake
 check-nix:
@@ -28,4 +34,10 @@ check-nix:
     set -euo pipefail
     rev=$(sed -n 's/^  TOOLS_REV: //p' .github/workflows/check.yml)
     [ -n "$rev" ] || { echo "TOOLS_REV not found in .github/workflows/check.yml" >&2; exit 1; }
-    nix run "github:ivankovnatsky/tools/$rev#tools" -- validate machines/*/default.yaml --platform darwin --config-dir .
+    rc=0
+    for f in machines/*/default.yaml; do
+        platform=darwin
+        [ "$f" = machines/a3/default.yaml ] && platform=linux
+        nix run "github:ivankovnatsky/tools/$rev#tools" -- validate "$f" --platform "$platform" --config-dir . || rc=1
+    done
+    exit $rc
