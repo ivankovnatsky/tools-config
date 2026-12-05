@@ -309,8 +309,6 @@ brew:
       restartUnits: [launchd:com.ivankovnatsky.dnsmasq]
     - name: forgejo
       restartUnits: [launchd:com.ivankovnatsky.forgejo]
-    # backup-home --tar gnutar runs gtar.
-    - gnu-tar
     - name: mailpit
       restartUnits: [launchd:com.ivankovnatsky.mailpit]
     - make
@@ -350,8 +348,6 @@ defaults:
       PreferSampleRateMultiples: false
       com.vincent-neo.LosslessSwitcher-Key-BitDepthDetection: true
       com.vincent-neo.LosslessSwitcher-Key-UserPreferIconStatusBarItem: false
-    org.mozilla.firefox:
-      EnterprisePoliciesEnabled: true
     com.apple.campo:
       NSStatusItem VisibleCC Item-0: false
 

@@ -69,6 +69,8 @@ defaults:
       MJShowMenuIconKey: false
       MJKeepConsoleOnTopKey: false
       HSUploadCrashData: false
+    org.mozilla.firefox:
+      EnterprisePoliciesEnabled: true
   restart:
     com.apple.screencapture: screencaptureui
     com.apple.screencaptureui: screencaptureui

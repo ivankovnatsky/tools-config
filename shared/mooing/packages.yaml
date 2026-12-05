@@ -104,6 +104,7 @@ brew:
     - coconutbattery
     - microsoft-teams
     - session-manager-plugin
+    - signal
   masApps:
     Microsoft Excel: 462058435
     Microsoft Outlook: 985367838

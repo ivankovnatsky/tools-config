@@ -153,6 +153,8 @@ brew:
     - git-extras
     - git-filter-repo
     - gitleaks
+    # backup-home --tar gnutar runs gtar.
+    - gnu-tar
     - gnupg
     - go
     - gofumpt
@@ -169,6 +171,7 @@ brew:
     - magic-wormhole
     - mas
     - mpv
+    # Mirrors nix-darwin's ncurses install; keg-only, unused by tmux.conf.
     - ncurses
     - neovim
     - node
