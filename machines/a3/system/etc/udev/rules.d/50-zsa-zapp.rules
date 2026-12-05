@@ -1,0 +1,3 @@
+# Overrides zsa-zapp's /usr/lib/udev/rules.d/50-zsa-zapp.rules, which makes
+# the keyboard's hidraw nodes world read-write (MODE 0666). 50-zsa.rules
+# grants the seated user the same access through uaccess.

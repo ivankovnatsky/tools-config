@@ -44,6 +44,25 @@ files:
   - target: ${firefoxProfile}/chrome/userContent.css
     source: machines/a3/home/mozilla/firefox/dev-edition-default/chrome/userContent.css
     mode: "0644"
+  - target: ~/.mozilla/firefox/default/user.js
+    source: machines/a3/home/mozilla/firefox/dev-edition-default/user.js
+    mode: "0644"
+  - target: ~/.mozilla/firefox/default/chrome/userContent.css
+    source: machines/a3/home/mozilla/firefox/dev-edition-default/chrome/userContent.css
+    mode: "0644"
+  # Unsigned selecttab extension (Ctrl+1-9 tab switching); Firefox installs
+  # selecttab.xpi into every profile from /etc/firefox/policies/policies.json.
+  # Bump the manifest version on any change: the policy skips same versions.
+  - target: ~/.local/share/firefox-selecttab/manifest.json
+    source: machines/a3/home/local/share/firefox-selecttab/manifest.json
+    mode: "0644"
+    onChange: &selecttab >-
+      cd ${home}/.local/share/firefox-selecttab &&
+      python3 -m zipfile -c selecttab.xpi manifest.json background.js
+  - target: ~/.local/share/firefox-selecttab/background.js
+    source: machines/a3/home/local/share/firefox-selecttab/background.js
+    mode: "0644"
+    onChange: *selecttab
   - target: ~/.mozilla/firefox/profiles.ini
     source: machines/a3/home/mozilla/firefox/profiles.ini
     mode: "0644"

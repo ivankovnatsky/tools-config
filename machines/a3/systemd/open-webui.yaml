@@ -17,6 +17,9 @@ systemd:
             - DEFAULT_MODELS=gemma4:26b
             - ENABLE_WEB_SEARCH=true
             - ENABLE_VERSION_UPDATE_CHECK=false
+            - SCARF_NO_ANALYTICS=true
+            - DO_NOT_TRACK=true
+            - ANONYMIZED_TELEMETRY=false
           WorkingDirectory: /storage/data/system/var/lib/private/open-webui
           ExecStart:
             - ""

@@ -14,3 +14,4 @@ user_pref("sidebar.position_start", true);
 user_pref("sidebar.verticalTabs", true);
 user_pref("signon.rememberSignons", false);
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+user_pref("xpinstall.signatures.required", false);

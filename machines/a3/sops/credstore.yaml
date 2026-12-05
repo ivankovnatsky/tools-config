@@ -1,9 +1,8 @@
-# Not included from machines/a3/default.yaml: needs root-phase sops (tools
-# linux-root-secrets). Entries merge into the `sops` section of
-# sops/user.yaml; a `path`
-# the user cannot write makes them system entries that `sudo tools deploy`
-# decrypts with the same age config and writes root:root 0600 to
-# /etc/credstore, where LoadCredential= finds them by file name
+# Not included from machines/a3/default.yaml yet: goes live with the a3
+# systemd units (systemd/base.yaml). Entries merge into the `sops` section of
+# sops/user.yaml; a `path` the user cannot write makes them system entries
+# that `sudo tools deploy` decrypts with the same age config and writes
+# root:root 0600 to /etc/credstore, where LoadCredential= finds them by file name
 # (systemd/*.yaml). Root templates are in templates/credstore.yaml.
 sops:
   secrets:

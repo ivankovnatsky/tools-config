@@ -1,5 +1,6 @@
 # Not included from machines/a3/default.yaml: LoadCredential= reads /etc/credstore,
-# which root sops fills (sops/credstore.yaml, tools linux-root-secrets).
+# which root sops fills (sops/credstore.yaml); goes live with the other a3
+# units (see systemd/base.yaml).
 systemd:
   system:
     beszel-agent.service:

@@ -18,3 +18,9 @@ fetch:
   "~/.mozilla/firefox/dev-edition-default/extensions/{446900e4-71c2-419f-a6a7-df9c091e268b}.xpi":
     url: https://addons.mozilla.org/firefox/downloads/file/5125667/bitwarden_password_manager-2026.10.0.xpi
     sha256: a25e02e961f4ffcecda12584f32f1993102ad7509e9ca84582e5287109f5bd20
+  ~/.mozilla/firefox/default/extensions/addon@darkreader.org.xpi:
+    url: https://addons.mozilla.org/firefox/downloads/file/5055786/darkreader-4.9.133.xpi
+    sha256: eb06c5096d761616c7f1d954c11524ca4bff4fe7229044dc1fce288a8c0853ab
+  "~/.mozilla/firefox/default/extensions/{446900e4-71c2-419f-a6a7-df9c091e268b}.xpi":
+    url: https://addons.mozilla.org/firefox/downloads/file/5125667/bitwarden_password_manager-2026.10.0.xpi
+    sha256: a25e02e961f4ffcecda12584f32f1993102ad7509e9ca84582e5287109f5bd20

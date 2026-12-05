@@ -2,6 +2,19 @@ files:
   # System files (sudo tools deploy); most apply at the next boot. Files that
   # can lock out sudo, packages or boot carry a `check:` (%s is the staged new
   # file). Ones that need a person at the console are in files/sensitive.yaml.
+  - target: /etc/hostname
+    source: machines/a3/system/etc/hostname
+    mode: "0644"
+  - target: /etc/locale.gen
+    source: machines/a3/system/etc/locale.gen
+    mode: "0644"
+    onChange: locale-gen
+  - target: /etc/locale.conf
+    source: machines/a3/system/etc/locale.conf
+    mode: "0644"
+  - target: /etc/avahi/avahi-daemon.conf
+    source: machines/a3/system/etc/avahi/avahi-daemon.conf
+    mode: "0644"
   - target: /etc/tmpfiles.d/a3.conf
     source: machines/a3/system/etc/tmpfiles.d/a3.conf
     mode: "0644"
@@ -34,6 +47,9 @@ files:
     mode: "0644"
   - target: /etc/xdg/mimeapps.list
     source: machines/a3/system/etc/xdg/mimeapps.list
+    mode: "0644"
+  - target: /etc/firefox/policies/policies.json
+    source: machines/a3/system/etc/firefox/policies/policies.json
     mode: "0644"
   - target: /etc/chromium/policies/managed/a3.json
     source: machines/a3/system/etc/chromium/policies/managed/a3.json
@@ -74,3 +90,10 @@ files:
     source: machines/a3/system/etc/udev/rules.d/90-a3.rules
     mode: "0644"
     check: udevadm verify %s
+  - target: /etc/udev/rules.d/50-zsa.rules
+    source: machines/a3/system/etc/udev/rules.d/50-zsa.rules
+    mode: "0644"
+    check: udevadm verify %s
+  - target: /etc/udev/rules.d/50-zsa-zapp.rules
+    source: machines/a3/system/etc/udev/rules.d/50-zsa-zapp.rules
+    mode: "0644"

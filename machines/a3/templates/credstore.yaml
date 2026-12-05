@@ -1,6 +1,7 @@
-# Not included from machines/a3/default.yaml: needs root-phase templates (tools
-# linux-root-secrets). Entries merge into the `templates` section and render
-# root:root into /etc/credstore from sops/credstore.yaml secrets.
+# Not included from machines/a3/default.yaml yet: goes live with the a3
+# systemd units (systemd/base.yaml). Entries merge into the `templates`
+# section and render root:root into /etc/credstore from sops/credstore.yaml
+# secrets.
 templates:
   stubby.yml:
     path: /etc/credstore/stubby.yml

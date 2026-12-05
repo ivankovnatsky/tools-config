@@ -1,5 +1,5 @@
-# Not included from machines/a3/default.yaml: goes live with the other a3 units after
-# tools linux-root-secrets (see systemd/base.yaml).
+# Not included from machines/a3/default.yaml yet: goes live with the other a3 units
+# (see systemd/base.yaml).
 systemd:
   user:
     syncthing.service:
