@@ -73,6 +73,7 @@ uv:
     settingsctl:
       source: git+file://${toolsPath}#subdirectory=packages/settingsctl
       binary: settings
+      restartUnits: [launchd:com.ivankovnatsky.settings-daemon]
     syncthing-mgmt:
       source: git+file://${toolsPath}#subdirectory=packages/syncthing-mgmt
       binary: syncthing-mgmt

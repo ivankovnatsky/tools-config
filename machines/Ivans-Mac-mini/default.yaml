@@ -121,6 +121,7 @@ uv:
     podservice:
       source: git+https://github.com/ivankovnatsky/podservice.git
       binary: podservice
+      restartUnits: [launchd:com.ivankovnatsky.podservice]
 
 go:
   packages:

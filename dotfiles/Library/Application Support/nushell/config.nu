@@ -30,6 +30,11 @@ if (which carapace | is-not-empty) {
 } else {
   rm -f ($autoload_dir | path join "carapace.nu")
 }
+if (which fzf | is-not-empty) {
+  ^fzf --nushell | save -f ($autoload_dir | path join "fzf.nu")
+} else {
+  rm -f ($autoload_dir | path join "fzf.nu")
+}
 if (which atuin | is-not-empty) {
   ^atuin init nu --disable-up-arrow | save -f ($autoload_dir | path join "atuin.nu")
 } else {

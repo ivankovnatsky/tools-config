@@ -20,6 +20,12 @@ files:
     source: shared/home/gnupg/gpg-agent.conf
     mode: "0600"
     onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
+  - target: ~/.config/kitty/kitty-title-prefix.py
+    source: ${toolsPath}/packages/kitty-title-prefix/kitty-title-prefix.py
+    mode: "0644"
+  - target: ~/.config/fish/functions/wt.fish
+    source: shared/home/config/fish/functions/wt.fish
+    mode: "0644"
   - target: ~/Screenshots
     directory: true
     mode: "0755"
