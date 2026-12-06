@@ -15,8 +15,6 @@ sops:
         - launchd:com.ivankovnatsky.mailpit
     miniserve-username: { key: miniserve/mini/username }
     miniserve-password: { key: miniserve/mini/password }
-    mailpit-ui-username: { key: mailpit/mini/username }
-    mailpit-ui-password: { key: mailpit/mini/password }
     forgejo-user-name: { key: forgejo/users/forgejoUser/name }
     forgejo-token: { key: forgejo/users/forgejoUser/token }
     discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
@@ -93,18 +91,3 @@ sops:
       key: podservice/s3/secretAccessKey
       restartUnits:
         - launchd:com.ivankovnatsky.podservice
-    nextdns-endpoint-mini: { key: nextDNS/Mini/dotHostname }
-    nextdns-server-mini-1: { key: nextDNS/Mini/IPs/0 }
-    nextdns-server-mini-2: { key: nextDNS/Mini/IPs/1 }
-    cloudflare-api-token:
-      key: cloudflareApiToken
-      restartUnits:
-        - launchd:com.ivankovnatsky.caddy
-    lets-encrypt-email:
-      key: letsEncryptEmail
-      restartUnits:
-        - launchd:com.ivankovnatsky.caddy
-    beszel-hub-public-key:
-      key: beszel/hubPublicKey
-      restartUnits:
-        - launchd:com.ivankovnatsky.beszel-agent

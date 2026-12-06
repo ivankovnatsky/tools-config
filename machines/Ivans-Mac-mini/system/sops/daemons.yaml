@@ -1,0 +1,22 @@
+# Secrets only the root launchd daemons read. They render into the user's
+# secretsDir until system/root-secrets.yaml (cutover) moves them to
+# /var/db/tools/secrets.
+sops:
+  secrets:
+    mailpit-ui-username: { key: mailpit/mini/username }
+    mailpit-ui-password: { key: mailpit/mini/password }
+    nextdns-endpoint-mini: { key: nextDNS/Mini/dotHostname }
+    nextdns-server-mini-1: { key: nextDNS/Mini/IPs/0 }
+    nextdns-server-mini-2: { key: nextDNS/Mini/IPs/1 }
+    cloudflare-api-token:
+      key: cloudflareApiToken
+      restartUnits:
+        - launchd:com.ivankovnatsky.caddy
+    lets-encrypt-email:
+      key: letsEncryptEmail
+      restartUnits:
+        - launchd:com.ivankovnatsky.caddy
+    beszel-hub-public-key:
+      key: beszel/hubPublicKey
+      restartUnits:
+        - launchd:com.ivankovnatsky.beszel-agent

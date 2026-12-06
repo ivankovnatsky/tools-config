@@ -1,6 +1,14 @@
+# Configs for the root dns daemons. daemonConfigDir is the user's renderedDir
+# until system/root-secrets.yaml (cutover) points it at
+# /var/db/tools/secrets/rendered;
+# daemonDomainFile is the external domain file caddy and mailpit read.
+vars:
+  daemonConfigDir: ${renderedDir}
+  daemonDomainFile: ${sopsPath:external-domain}
+
 templates:
   stubby.yml:
-    path: ${renderedDir}/stubby.yml
+    path: ${daemonConfigDir}/stubby.yml
     restartUnits:
       - launchd:com.ivankovnatsky.stubby
     content: |
@@ -19,12 +27,12 @@ templates:
         - address_data: ${sops:nextdns-server-mini-2}
           tls_auth_name: ${sops:nextdns-endpoint-mini}
   dnsmasq.conf:
-    path: ${renderedDir}/dnsmasq.conf
+    path: ${daemonConfigDir}/dnsmasq.conf
     restartUnits:
       - launchd:com.ivankovnatsky.dnsmasq
     content: |
       bogus-priv
-      conf-file=${renderedDir}/dnsmasq-domain.conf
+      conf-file=${daemonConfigDir}/dnsmasq-domain.conf
       dns-forward-max=150
       domain-needed
       expand-hosts
@@ -37,7 +45,7 @@ templates:
       server=1.0.0.1
       strict-order
   dnsmasq-domain.conf:
-    path: ${renderedDir}/dnsmasq-domain.conf
+    path: ${daemonConfigDir}/dnsmasq-domain.conf
     restartUnits:
       - launchd:com.ivankovnatsky.dnsmasq
     content: |

@@ -8,7 +8,7 @@ launchd:
       preStart: |
         /bin/chmod 700 /var/lib/mailpit
 
-        DOMAIN=$(cat ${sopsPath:external-domain})
+        DOMAIN=$(cat ${daemonDomainFile})
         WILDCARD_DIR="/var/lib/caddy/certificates/acme-v02.api.letsencrypt.org-directory/wildcard_.$DOMAIN"
 
         /bin/ln -sf "$WILDCARD_DIR/wildcard_.$DOMAIN.crt" /var/lib/mailpit/certs/cert.crt
@@ -17,7 +17,7 @@ launchd:
         /opt/homebrew/bin/mailpit \
         --database /var/lib/mailpit/mailpit.db \
         --listen ${bindAddress}:8025 \
-        --ui-auth-file ${renderedDir}/mailpit-ui-auth \
+        --ui-auth-file ${daemonConfigDir}/mailpit-ui-auth \
         --smtp ${bindAddress}:25 \
         --smtp-tls-cert /var/lib/mailpit/certs/cert.crt \
         --smtp-tls-key /var/lib/mailpit/certs/cert.key

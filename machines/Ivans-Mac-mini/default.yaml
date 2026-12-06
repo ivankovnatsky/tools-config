@@ -2,12 +2,13 @@ include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
   - home/sops/user.yaml
+  - system/sops/daemons.yaml
   - home/templates/agent-sessions.yaml
   - home/templates/battery-monitoring.yaml
   - home/templates/forgejo.yaml
   - home/templates/gatus.yaml
   - home/templates/ghorg.yaml
-  - home/templates/mailpit.yaml
+  - system/templates/mailpit.yaml
   - home/templates/miniserve.yaml
   - home/templates/podservice.yaml
   - home/templates/rabbitmq.yaml
@@ -16,7 +17,7 @@ include:
   - home/templates/stash.yaml
   - home/templates/transmission.yaml
   - home/templates/dotfiles.yaml
-  - home/templates/dns.yaml
+  - system/templates/dns.yaml
   - home/launchd/arch-wiki-sync.yaml
   - home/launchd/auto-poweroff.yaml
   - home/launchd/battery-monitoring.yaml
@@ -73,3 +74,6 @@ include:
   - system/settingsctl/settings.yaml
   - system/users/ivan.yaml
   - home/settings.yaml
+  # Enable with shared/darwin's nixDarwin.takeOver; keep it last so it
+  # overrides the daemon paths above.
+  # - system/root-secrets.yaml

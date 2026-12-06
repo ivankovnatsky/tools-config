@@ -15,13 +15,13 @@ launchd:
       preStart: |
         umask 077
 
-        while [ ! -f "${sopsPath:external-domain}" ] || \
+        while [ ! -f "${daemonDomainFile}" ] || \
               [ ! -f "${sopsPath:lets-encrypt-email}" ] || \
               [ ! -f "${sopsPath:cloudflare-api-token}" ]; do
           sleep 1
         done
 
-        external_domain=$(cat ${sopsPath:external-domain})
+        external_domain=$(cat ${daemonDomainFile})
         lets_encrypt_email=$(cat ${sopsPath:lets-encrypt-email})
         cloudflare_api_token=$(cat ${sopsPath:cloudflare-api-token})
 
