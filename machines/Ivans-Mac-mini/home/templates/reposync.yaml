@@ -35,6 +35,14 @@ templates:
           remote: origin
           remoteUrl: https://github.com/ivankovnatsky/podservice.git
           branch: main
+        - path: ${home}/Sources/github.com/ivankovnatsky/infra
+          remote: origin
+          remoteUrl: https://github.com/ivankovnatsky/infra.git
+          branch: main
+        - path: ${home}/Sources/github.com/ivankovnatsky/username
+          remote: origin
+          remoteUrl: https://github.com/ivankovnatsky/username.git
+          branch: main
         - path: ${home}/Notes
           remote: origin
           remoteUrl: https://forgejo.@domain@/@username@/notes.git
