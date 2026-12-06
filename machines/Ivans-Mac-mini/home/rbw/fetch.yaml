@@ -1,0 +1,9 @@
+fetch:
+  /Volumes/Storage/Data/.local/bin/rbw-fzf:
+    url: https://raw.githubusercontent.com/doy/rbw/1.15.0/bin/rbw-fzf
+    sha256: a0328919dbbdb3c3a2431643a5b64a53914befcf25efb0fc489b33eee46d2f7b
+    mode: "0755"
+  /Volumes/Storage/Data/.local/bin/git-credential-rbw:
+    url: https://raw.githubusercontent.com/doy/rbw/1.15.0/bin/git-credential-rbw
+    sha256: 0207c0da6385d16ec307848bc8e01fc09c497e37700340596e5177a8ca558920
+    mode: "0755"

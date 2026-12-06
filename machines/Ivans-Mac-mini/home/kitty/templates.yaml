@@ -1,0 +1,5 @@
+templates:
+  kitty:
+    path: ~/.config/kitty/kitty.conf
+    file: machines/Ivans-Mac-mini/home/dotfiles/config/kitty/kitty.conf
+    mode: "0644"

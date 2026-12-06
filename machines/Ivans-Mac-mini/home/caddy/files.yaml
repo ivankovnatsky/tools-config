@@ -1,0 +1,10 @@
+files:
+  - target: ${externalStoragePath}/.local/share/caddy/build.env
+    source: machines/Ivans-Mac-mini/home/dotfiles/local/share/caddy/build.env
+    mode: "0644"
+    onChange: >-
+      . ${externalStoragePath}/.local/share/caddy/build.env &&
+      ${goBin}/xcaddy build "$CADDY_VERSION"
+      --with "github.com/caddy-dns/cloudflare@$CADDY_DNS_CLOUDFLARE_VERSION"
+      --output ${externalStoragePath}/.local/bin/caddy
+    restartUnits: [launchd:com.ivankovnatsky.caddy]

@@ -1,0 +1,5 @@
+files:
+  - source: shared/base/system/etc/caddy/Caddyfile.template
+    target: /etc/caddy/Caddyfile.template
+    mode: "0644"
+    backup: true

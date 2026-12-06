@@ -1,0 +1,20 @@
+sops:
+  age:
+    sshKeyPaths: [~/.ssh/id_ed25519]
+    generateSshKey: true
+  secretsDir: ${secretsDir}
+  defaultSopsFile: ${homeWorkPath}/Sources/github.com/ivankovnatsky/tools-config/secrets/default.yaml
+  secrets:
+    email: { key: email }
+    anthropic-api-key: { key: anthropicApiKey }
+    github-token: { key: githubToken }
+    external-domain:
+      key: externalDomain
+      restartUnits:
+        - launchd:com.ivankovnatsky.caddy
+        - launchd:com.ivankovnatsky.mailpit
+    discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
+    discord-webhook-notifications: { key: discord/webhooks/notifications }
+    weather-label: { key: weather/label }
+    weather-id: { key: weather/id }
+    youtube-client-secret: { key: youtube/clientSecret }

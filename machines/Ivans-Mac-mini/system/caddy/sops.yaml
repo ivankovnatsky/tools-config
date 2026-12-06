@@ -1,0 +1,13 @@
+# Secrets only the root launchd daemons read. They render into the user's
+# secretsDir until system/root-secrets.yaml (cutover) moves them to
+# /var/db/tools/secrets.
+sops:
+  secrets:
+    cloudflare-api-token:
+      key: cloudflareApiToken
+      restartUnits:
+        - launchd:com.ivankovnatsky.caddy
+    lets-encrypt-email:
+      key: letsEncryptEmail
+      restartUnits:
+        - launchd:com.ivankovnatsky.caddy

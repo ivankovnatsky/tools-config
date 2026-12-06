@@ -1,0 +1,29 @@
+fetch:
+  # Upstream executables are unsigned; Apple Silicon refuses unsigned arm64 code.
+  /Applications/Prowlarr.app:
+    url: https://github.com/Prowlarr/Prowlarr/releases/download/v2.6.5.5623/Prowlarr.master.2.6.5.5623.osx-app-core-arm64.zip
+    sha256: cd3401b34a11256fcb5e49c26e20382ca4d3f14c1d2c102247a4a46e66a5ab24
+    install: |
+      ditto -x -k "$src" .
+      codesign --force --deep -s - Prowlarr.app
+      mv Prowlarr.app "$out"
+    restartUnits:
+      - launchd:com.ivankovnatsky.prowlarr
+  /Applications/Radarr.app:
+    url: https://github.com/Radarr/Radarr/releases/download/v6.4.4.10685/Radarr.master.6.4.4.10685.osx-app-core-arm64.zip
+    sha256: fda0e0750717cbde378775f60b25e328a8fb8677f6a070b7c84c5f212827ec8b
+    install: |
+      ditto -x -k "$src" .
+      codesign --force --deep -s - Radarr.app
+      mv Radarr.app "$out"
+    restartUnits:
+      - launchd:com.ivankovnatsky.radarr
+  /Applications/Sonarr.app:
+    url: https://github.com/Sonarr/Sonarr/releases/download/v4.0.20.3014/Sonarr.main.4.0.20.3014.osx-arm64-app.zip
+    sha256: cee10454f117605faf8db2e8c6acb938c0cfa4907eb302cc159b7e8cafe564c0
+    install: |
+      ditto -x -k "$src" .
+      codesign --force --deep -s - Sonarr.app
+      mv Sonarr.app "$out"
+    restartUnits:
+      - launchd:com.ivankovnatsky.sonarr

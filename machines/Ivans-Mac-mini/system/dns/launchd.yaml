@@ -1,0 +1,31 @@
+launchd:
+  daemons:
+    dnsmasq:
+      waitForSecrets: true
+      command: /opt/homebrew/sbin/dnsmasq -k -C ${daemonConfigDir}/dnsmasq.conf
+      extraServiceConfig:
+        AbandonProcessGroup: false
+    stubby:
+      waitForSecrets: true
+      command: /opt/homebrew/bin/stubby -C ${daemonConfigDir}/stubby.yml -v 6
+      extraServiceConfig:
+        AbandonProcessGroup: false
+        SoftResourceLimits: { NumberOfFiles: 1024 }
+    dns-ensure:
+      keepAlive: false
+      startInterval: 60
+      programArguments:
+        - /bin/bash
+        - -c
+        - |
+          set -e
+
+          /usr/sbin/networksetup -setdnsservers "AX88179A" 127.0.0.1
+          /usr/sbin/networksetup -setdnsservers "Ethernet" 127.0.0.1
+          /usr/sbin/networksetup -setdnsservers "Thunderbolt Ethernet Slot 1" 127.0.0.1
+          /usr/sbin/networksetup -setdnsservers "Thunderbolt Bridge" 127.0.0.1
+          /usr/sbin/networksetup -setdnsservers "Wi-Fi" 127.0.0.1
+    dns-cache-flush:
+      keepAlive: false
+      command: |-
+        /bin/bash -c 'sleep 2m && /usr/bin/dscacheutil -flushcache && /usr/bin/killall -HUP mDNSResponder'

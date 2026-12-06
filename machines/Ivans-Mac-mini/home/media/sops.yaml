@@ -1,0 +1,18 @@
+sops:
+  secrets:
+    arr-radarr-api-key:
+      key: arr/radarr/apiKey
+      restartUnits:
+        - launchd:com.ivankovnatsky.radarr
+    arr-sonarr-api-key:
+      key: arr/sonarr/apiKey
+      restartUnits:
+        - launchd:com.ivankovnatsky.sonarr
+    arr-prowlarr-api-key:
+      key: arr/prowlarr/apiKey
+      restartUnits:
+        - launchd:com.ivankovnatsky.prowlarr
+    arr-toloka-username: { key: arr/indexers/toloka/username }
+    arr-toloka-password: { key: arr/indexers/toloka/password }
+    transmission-username: { key: transmission/username }
+    transmission-password: { key: transmission/password }

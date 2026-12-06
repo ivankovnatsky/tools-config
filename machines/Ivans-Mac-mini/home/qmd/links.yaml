@@ -1,0 +1,3 @@
+links:
+  - source: ${externalStoragePath}/.cache/qmd
+    target: ~/.cache/qmd

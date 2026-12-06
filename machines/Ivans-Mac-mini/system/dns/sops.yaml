@@ -1,0 +1,8 @@
+# Secrets only the root launchd daemons read. They render into the user's
+# secretsDir until system/root-secrets.yaml (cutover) moves them to
+# /var/db/tools/secrets.
+sops:
+  secrets:
+    nextdns-endpoint-mini: { key: nextDNS/Mini/dotHostname }
+    nextdns-server-mini-1: { key: nextDNS/Mini/IPs/0 }
+    nextdns-server-mini-2: { key: nextDNS/Mini/IPs/1 }

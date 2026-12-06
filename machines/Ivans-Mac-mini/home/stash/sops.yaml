@@ -1,0 +1,7 @@
+sops:
+  secrets:
+    stash-username: { key: stash/username }
+    stash-password:
+      key: stash/password
+      restartUnits:
+        - launchd:com.ivankovnatsky.stash

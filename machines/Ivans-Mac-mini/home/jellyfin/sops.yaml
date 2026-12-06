@@ -1,0 +1,3 @@
+sops:
+  secrets:
+    jellyfin-api-key: { key: jellyfin/apiKey }

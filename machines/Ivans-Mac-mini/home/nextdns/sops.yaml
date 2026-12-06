@@ -1,0 +1,9 @@
+sops:
+  secrets:
+    nextdns-api-key: { key: nextDNS/common/apiKey }
+    nextdns-profile-pro: { key: nextDNS/Pro/profileId }
+    nextdns-profile-air: { key: nextDNS/Air/profileId }
+    nextdns-profile-mini: { key: nextDNS/Mini/profileId }
+    nextdns-profile-phone: { key: nextDNS/Phone/profileId }
+    nextdns-profile-asus: { key: nextDNS/Asus/profileId }
+    nextdns-profile-lgphone: { key: nextDNS/LgPhone/profileId }

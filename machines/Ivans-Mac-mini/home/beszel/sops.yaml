@@ -1,0 +1,5 @@
+sops:
+  secrets:
+    beszel-email: { key: beszel/email }
+    beszel-password: { key: beszel/password }
+    discord-webhook-beszel: { key: discord/webhooks/monitoringBeszel }

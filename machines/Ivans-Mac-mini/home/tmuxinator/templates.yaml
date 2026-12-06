@@ -1,0 +1,5 @@
+templates:
+  tmuxinator-dev:
+    path: ~/.config/tmuxinator/Ivans-Mac-mini-dev.yml
+    file: machines/Ivans-Mac-mini/home/dotfiles/config/tmuxinator/Ivans-Mac-mini-dev.yml
+    mode: "0644"

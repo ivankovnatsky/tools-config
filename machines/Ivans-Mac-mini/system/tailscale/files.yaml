@@ -1,0 +1,5 @@
+files:
+  - source: machines/Ivans-Mac-mini/system/etc/resolver/ts.net
+    target: /etc/resolver/ts.net
+    mode: "0644"
+    backup: true

@@ -1,0 +1,10 @@
+sops:
+  secrets:
+    lastFm-api-key:
+      key: lastFm/apiKey
+      restartUnits:
+        - launchd:com.ivankovnatsky.navidrome
+    lastFm-secret:
+      key: lastFm/secret
+      restartUnits:
+        - launchd:com.ivankovnatsky.navidrome

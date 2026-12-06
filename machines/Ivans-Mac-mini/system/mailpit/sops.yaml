@@ -1,0 +1,7 @@
+# Secrets only the root launchd daemons read. They render into the user's
+# secretsDir until system/root-secrets.yaml (cutover) moves them to
+# /var/db/tools/secrets.
+sops:
+  secrets:
+    mailpit-ui-username: { key: mailpit/mini/username }
+    mailpit-ui-password: { key: mailpit/mini/password }

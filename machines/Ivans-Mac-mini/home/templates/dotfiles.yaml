@@ -7,40 +7,11 @@ templates:
     path: ~/.tofurc
     file: machines/Ivans-Mac-mini/home/dotfiles/tofurc
     mode: "0644"
-  unison-notes:
-    path: ~/.unison/notes.prf
-    file: machines/Ivans-Mac-mini/home/dotfiles/unison/notes.prf
-    mode: "0644"
   bunfig:
     path: ~/.bunfig.toml
     file: machines/Ivans-Mac-mini/home/dotfiles/bunfig.toml
-    mode: "0644"
-  kitty:
-    path: ~/.config/kitty/kitty.conf
-    file: machines/Ivans-Mac-mini/home/dotfiles/config/kitty/kitty.conf
     mode: "0644"
   go-env:
     path: "~/Library/Application Support/go/env"
     file: "machines/Ivans-Mac-mini/home/dotfiles/Library/Application Support/go/env"
     mode: "0644"
-  env-fish:
-    path: ~/.config/env/env.fish
-    file: machines/Ivans-Mac-mini/home/dotfiles/config/env/env.fish
-    mode: "0644"
-  env-nu:
-    path: ~/.config/env/env.nu
-    file: machines/Ivans-Mac-mini/home/dotfiles/config/env/env.nu
-    mode: "0644"
-  tmuxinator-dev:
-    path: ~/.config/tmuxinator/Ivans-Mac-mini-dev.yml
-    file: machines/Ivans-Mac-mini/home/dotfiles/config/tmuxinator/Ivans-Mac-mini-dev.yml
-    mode: "0644"
-  env-sh:
-    path: ~/.config/env/env.sh
-    file: machines/Ivans-Mac-mini/home/dotfiles/config/env/env.sh
-    mode: "0644"
-  hammerspoon:
-    path: ~/.hammerspoon/init.lua
-    file: machines/Ivans-Mac-mini/home/dotfiles/hammerspoon/init.lua
-    mode: "0644"
-    onChange: pkill -x Hammerspoon; for i in 1 2 3 4 5 6 7 8 9 10; do pgrep -xq Hammerspoon || break; sleep 0.5; done; open -g -a Hammerspoon

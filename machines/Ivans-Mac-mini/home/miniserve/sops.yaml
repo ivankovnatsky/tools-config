@@ -1,0 +1,4 @@
+sops:
+  secrets:
+    miniserve-username: { key: miniserve/mini/username }
+    miniserve-password: { key: miniserve/mini/password }

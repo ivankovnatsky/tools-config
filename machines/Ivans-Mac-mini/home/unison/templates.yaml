@@ -1,0 +1,5 @@
+templates:
+  unison-notes:
+    path: ~/.unison/notes.prf
+    file: machines/Ivans-Mac-mini/home/dotfiles/unison/notes.prf
+    mode: "0644"
