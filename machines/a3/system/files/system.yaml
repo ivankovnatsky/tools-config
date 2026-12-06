@@ -57,6 +57,10 @@ files:
   - target: /etc/default/tailscaled
     source: machines/a3/system/etc/default/tailscaled
     mode: "0644"
+  # Ahead of uv's own whisper in ~/.local/bin on PATH.
+  - target: /usr/local/bin/whisper
+    source: machines/a3/system/usr/local/bin/whisper
+    mode: "0755"
   - target: /usr/local/bin/caddy
     source: ${home}/.local/share/caddy/caddy
     mode: "0755"

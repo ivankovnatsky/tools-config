@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${UV_TOOL_DIR:-$HOME/.local/share/uv/tools}/openai-whisper/bin/whisper" --device cuda --model large-v3 "$@"

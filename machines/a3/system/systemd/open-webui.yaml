@@ -9,6 +9,8 @@ systemd:
         Unit:
           RequiresMountsFor: /storage
         Service:
+          User: open-webui
+          Group: open-webui
           # Optional until system/templates/credstore.yaml renders it.
           EnvironmentFile: -/etc/credstore/open-webui.env
           Environment:
