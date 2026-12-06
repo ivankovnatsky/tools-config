@@ -20,6 +20,7 @@ include:
   - system/systemd/open-webui.yaml
   - system/users/ivan.yaml
   - home/mgmt/syncthing.yaml
+  - home/ini/plasma.yaml
 
 vars:
   hostName: a3

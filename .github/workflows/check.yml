@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  TOOLS_REV: a9108a7d5112aab6720d87b97ed6937a0234927f
+  TOOLS_REV: ef19337b891fdde386937f2cf0e9b3d0754aaba5
 
 jobs:
   validate-uv:

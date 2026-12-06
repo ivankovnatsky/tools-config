@@ -1,0 +1,92 @@
+# Plasma settings that are plain rc keys. Panels, their widgets (system
+# monitor, weather, tray, clock, task manager launchers) and the systemmonitor
+# colors need plasmashell's scripting API, not ini. So does the wallpaper:
+# writing its containment before plasmashell's first start leaves a stub that
+# stops the default layout (panels) from loading. kwinrulesrc is a whole file
+# in home/files/home.yaml. Values equal to KDE's default (cursor theme
+# breeze_cursors, NightColor Mode Automatic) are left out: KDE drops such keys
+# on its next save.
+ini:
+  kxkbrc:
+    Layout:
+      Use: true
+      LayoutList: us,ua
+      VariantList: ","
+      DisplayNames: ","
+      # Caps Lock switches layouts; Shift+Caps Lock is still Caps Lock.
+      ResetOldOptions: true
+      Options: grp:caps_toggle
+      SwitchMode: Window
+
+  kglobalshortcutsrc:
+    KDE Keyboard Layout Switcher:
+      # Off so grp:caps_toggle switches. kglobalaccel fills in the default
+      # (second field) on its own, so it is declared as it ends up.
+      Switch to Next Keyboard Layout: none,Meta+Alt+K,
+
+  kcminputrc:
+    Mouse:
+      cursorSize: 24
+    # [Libinput][<vendor id>][<product id>][<name>], ids in decimal.
+    Libinput:
+      "9610":
+        "51":
+          Glorious Model D:
+            PointerAccelerationProfile: 1 # 1 flat, 2 adaptive
+            PointerAcceleration: -0.65
+      "1452":
+        "804":
+          Apple Inc. Magic Trackpad:
+            ScrollFactor: 0.1
+            TapToClick: false
+
+  kwinrc:
+    NightColor:
+      Active: true
+      DayTemperature: 6500
+      NightTemperature: 4500
+    org.kde.kdecoration2:
+      BorderSize: None
+      BorderSizeAuto: false
+
+  # Never sleep on AC; dim at 9 minutes, screen off at 10.
+  powerdevilrc:
+    AC:
+      SuspendAndShutdown:
+        AutoSuspendAction: 0 # nothing
+      Display:
+        TurnOffDisplayIdleTimeoutSec: 600
+        DimDisplayWhenIdle: true
+        DimDisplayIdleTimeoutSec: 540
+      Performance:
+        PowerProfile: balanced
+
+  # kwallet serves org.freedesktop.secrets and lets gpg-agent in unasked.
+  kwalletrc:
+    org.freedesktop.secrets:
+      apiEnabled: true
+    Auto Allow:
+      kdewallet: GPG,gpg-agent
+    Wallet:
+      Default Wallet: kdewallet
+      Enabled: true
+      Launch Manager: false
+      Leave Open: true
+
+  baloofilerc:
+    Basic Settings:
+      Indexing-Enabled: false
+  kded6rc:
+    Module-baloosearchmodule:
+      autoload: false
+
+  krdcrc:
+    MainWindow:
+      StatusBar: Disabled
+    PerformanceSettings:
+      windowedScale: true
+      fullscreenScale: true
+      grabAllKeys: true
+      showLocalCursor: true
+      walletSupport: true
+      quality: 1

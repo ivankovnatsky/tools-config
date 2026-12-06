@@ -5,6 +5,11 @@ files:
     source: machines/a3/home/dotfiles/config/kwinoutputconfig.json
     mode: "0644"
     backup: false
+  # Owned whole so window rules made in System Settings don't survive a deploy.
+  - target: ~/.config/kwinrulesrc
+    source: machines/a3/home/dotfiles/config/kwinrulesrc
+    mode: "0644"
+    backup: false
   - target: ~/.pi/agent/models.json
     source: machines/a3/home/dotfiles/pi/agent/models.json
     mode: "0644"
