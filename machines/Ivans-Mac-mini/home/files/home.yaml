@@ -31,6 +31,7 @@ files:
   - target: ~/.ssh/authorized_keys
     source: machines/Ivans-Mac-mini/home/dotfiles/ssh/authorized_keys
     mode: "0600"
+    backup: true
   - target: ${externalStoragePath}/.local/share/caddy/build.env
     source: machines/Ivans-Mac-mini/home/dotfiles/local/share/caddy/build.env
     mode: "0644"

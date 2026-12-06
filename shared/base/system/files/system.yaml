@@ -2,3 +2,4 @@ files:
   - target: /etc/gitconfig
     source: shared/base/system/etc/gitconfig
     mode: "0644"
+    backup: true
