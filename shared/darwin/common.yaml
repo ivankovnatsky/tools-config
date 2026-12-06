@@ -1,0 +1,9 @@
+vars:
+  a3Ip: 192.168.50.6
+  toolsConfigPath: ${home}/Sources/github.com/ivankovnatsky/tools-config
+  secretsDir: ${home}/.local/state/tools/secrets
+  renderedDir: ${secretsDir}/rendered
+
+paths:
+  uv: /opt/homebrew/bin
+  nodejs: /opt/homebrew/bin

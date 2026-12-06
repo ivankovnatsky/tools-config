@@ -7,7 +7,8 @@ pull in shared configs.
 
 Every layer has the same shape: `machines/<host>/`, `shared/base/` (every
 host), `shared/darwin/` (the Macs) and `shared/mooing/` (the mooing laptops).
-Its `default.yaml` holds `include:`, `vars` and small settings; everything else
+Its `default.yaml` holds only `include:`; `vars`, `paths` and small settings
+sit in `common.yaml` next to it, included last so they win. Everything else
 sits under `home/` (user scope, targets under `~`) or `system/` (root scope,
 targets under `/`). Inside each, section config sits in dirs named after the
 section (`files/`, `packages/`, `templates/`, `sops/`, `launchd/` or
@@ -17,6 +18,9 @@ under `home/`, `users/` under `system/`). Files the layer deploys live in
 names: a file deployed to
 `~/.config/x` lives at `<layer>/home/dotfiles/config/x`, `/etc/y` at
 `<layer>/system/etc/y`, and the `files:` entry names the real target.
+
+One file per section in a dir (`packages/uv.yaml`, `packages/curl-shell.yaml`);
+sections with a single entry share the dir's `common.yaml`.
 
 ## Repo setup
 

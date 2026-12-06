@@ -1,0 +1,33 @@
+vars:
+  hostName: a3
+  miniIp: 192.168.50.4
+  a3Ip: 192.168.50.6
+  a3WifiIp: 192.168.50.11
+  bindAddress: 0.0.0.0
+  localAddress: 127.0.0.1
+  localBin: ${home}/.local/bin
+  uvBin: ${localBin}
+  npmBin: ${home}/.npm/bin
+  goBin: ${home}/.go/bin
+  toolsConfigPath: ${home}/Sources/github.com/ivankovnatsky/tools-config
+  secretsDir: ${home}/.local/state/tools/secrets
+  renderedDir: ${secretsDir}/rendered
+  firefoxProfile: ${home}/.mozilla/firefox/dev-edition-default
+
+paths:
+  uv: /usr/bin
+  uvBin: ${uvBin}
+  uvToolDir: ${home}/.local/share/uv/tools
+  nodejs: /usr/bin
+  npmBin: ${npmBin}
+  goPath: ${home}/.go
+  goBin: ${goBin}
+  cargoHome: ${home}/.cargo
+  # cargo bins go next to uv tools, so .cargo/bin stays off PATH.
+  cargoRoot: ${home}/.local
+
+# Shell env files are the env-* templates; this section only exports into
+# tools' own process.
+env:
+  vars: {}
+  shells: []

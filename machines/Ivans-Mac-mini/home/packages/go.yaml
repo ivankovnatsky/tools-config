@@ -1,0 +1,9 @@
+go:
+  packages:
+    gatus:
+      source: github.com/TwiN/gatus/v5
+      binary: gatus
+      restartUnits: [launchd:com.ivankovnatsky.gatus]
+    xcaddy:
+      source: github.com/caddyserver/xcaddy/cmd/xcaddy
+      binary: xcaddy

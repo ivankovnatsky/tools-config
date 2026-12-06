@@ -1,13 +1,3 @@
-# User-phase packages. Distro packages (CLIs included) are in
-# system/packages/pacman.yaml; these are what Arch and the AUR don't carry, own
-# tools-repo items, and per-user installers.
-npm:
-  packages:
-    "@earendil-works/pi-coding-agent": {}
-    "@bitwarden/cli": {}
-    "@steipete/summarize": {}
-    "@xai-official/grok": {}
-
 uv:
   packages:
     yt-dlp:
@@ -81,55 +71,3 @@ uv:
     youtube:
       source: git+file://${toolsPath}#subdirectory=packages/youtube
       binary: youtube
-
-go:
-  packages:
-    go-grip:
-      source: github.com/chrishrb/go-grip
-      binary: go-grip
-    gwq:
-      source: github.com/d-kuro/gwq/cmd/gwq
-      binary: gwq
-    ggh:
-      source: github.com/byawitz/ggh
-      binary: ggh
-    ghorg:
-      source: github.com/gabrie30/ghorg
-      binary: ghorg
-    q:
-      source: github.com/natesales/q
-      binary: q
-    username:
-      source: github.com/ivankovnatsky/username
-      binary: username
-    xcaddy:
-      source: github.com/caddyserver/xcaddy/cmd/xcaddy
-      binary: xcaddy
-
-cargo:
-  packages:
-    genpass:
-      version: 0.5.1
-
-curlShell:
-  "https://claude.ai/install.sh":
-    shell: bash
-    uninstall: >-
-      for p in ~/.local/bin/claude ~/.local/share/claude ~/.local/state/claude
-      ~/.cache/claude ~/.claude/downloads; do
-      if [ -e "$p" ] || [ -L "$p" ]; then trash "$p"; fi; done
-  "https://antigravity.google/cli/install.sh":
-    shell: bash
-    uninstall: >-
-      for p in ~/.local/bin/agy ~/.cache/antigravity; do
-      if [ -e "$p" ] || [ -L "$p" ]; then trash "$p"; fi; done
-
-ollamaModels:
-  models:
-    - gemma4:26b
-
-flatpak:
-  remotes:
-    flathub: https://dl.flathub.org/repo/flathub.flatpakrepo
-  packages:
-    - com.bitwarden.desktop

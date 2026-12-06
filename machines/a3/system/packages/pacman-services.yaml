@@ -1,0 +1,30 @@
+pacman:
+  packages:
+    # Services.
+    - nftables
+    - avahi
+    - nss-mdns
+    - dnsmasq
+    - stubby
+    - tailscale
+    # Unit, user and dirs only; the binary is xcaddy-built
+    # (machines/a3/home/files/home.yaml).
+    - caddy
+    - ollama-cuda
+    # immich-server needs these; valkey provides redis and redis.service.
+    # Postgres and its extensions come from the AUR list in pacman.yaml.
+    # /usr/bin/pg_dump and psql for immich backups (AUR list note).
+    - postgresql-libs
+    - jellyfin-ffmpeg
+    - libvips
+    - valkey
+    - syncthing
+    - bluez
+    - bluez-utils
+    - pacman-contrib
+    # tools trashes removals with gio (glib2) or trash-put.
+    - trash-cli
+    - git
+    - curl
+    - python
+    - sops

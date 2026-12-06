@@ -2,10 +2,4 @@ include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
   - ../../shared/mooing/default.yaml
-
-vars:
-  hostName: Mooings-MacBook-Air
-
-users:
-  mooing:
-    uid: 501
+  - common.yaml

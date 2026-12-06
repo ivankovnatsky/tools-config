@@ -1,0 +1,14 @@
+# Packages mini and the mooing laptops share. Host files add their own
+# entries: maps merge by key, brew lists append.
+
+cargo:
+  packages:
+    genpass:
+      version: 0.5.1
+
+curlShell:
+  "https://antigravity.google/cli/install.sh":
+    shell: bash
+    uninstall: >-
+      for p in ~/.local/bin/agy ~/.cache/antigravity; do
+      if [ -e "$p" ] || [ -L "$p" ]; then trash "$p"; fi; done

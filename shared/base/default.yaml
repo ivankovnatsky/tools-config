@@ -4,12 +4,7 @@ include:
   - system/files/system.yaml
   - home/gitRepos/repos.yaml
   - home/files/links.yaml
-  - home/packages/user.yaml
+  - home/packages/common.yaml
+  - home/packages/uv.yaml
   - home/templates/home.yaml
-
-stateFile: ~/.local/state/tools/state.json
-
-vars:
-  home: ${env:HOME}
-  homeWorkPath: ${home}
-  toolsPath: ${home}/Sources/github.com/ivankovnatsky/tools
+  - common.yaml

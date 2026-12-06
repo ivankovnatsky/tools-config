@@ -1,17 +1,3 @@
-# Packages for Mooings-MacBook-Air and Mooings-MacBook-Pro, ported from
-# nix-config (machines/.mooing/darwin/homebrew.nix, .mooing/home/*.nix,
-# home/packages*.nix, home/tools.nix). Entries from shared/base/home/packages/ and
-# shared/darwin/home/packages/ merge in as dict keys; brew lists append.
-#
-# helm-secrets, kubectl-images and kubectl-view-secret come from release
-# archives in home/files/fetch.yaml.
-#
-# No pi packages on the laptops.
-
-npm:
-  packages:
-    defuddle: {}
-
 uv:
   packages:
     awscurl: {}
@@ -45,20 +31,3 @@ uv:
     screenshot-ocr:
       source: git+file://${toolsPath}#subdirectory=packages/screenshot-ocr
       binary: screenshot-ocr
-
-go:
-  packages:
-    aws-sso-creds:
-      source: github.com/jaxxstorm/aws-sso-creds/cmd/aws-sso-creds
-      binary: aws-sso-creds
-      # v2.1.1; v2 tags lack the /v2 module path, so @latest resolves to v1.5.0
-      commit: 5b6d99977bff8264801ee9748e2169bfb954d73a
-    eks-node-viewer:
-      source: github.com/awslabs/eks-node-viewer/cmd/eks-node-viewer
-      binary: eks-node-viewer
-    kail:
-      source: github.com/boz/kail/cmd/kail
-      binary: kail
-    kubepug:
-      source: github.com/kubepug/kubepug
-      binary: kubepug

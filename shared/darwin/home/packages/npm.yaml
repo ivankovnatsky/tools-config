@@ -1,0 +1,9 @@
+npm:
+  packages:
+    "@earendil-works/pi-coding-agent": {}
+    "@bitwarden/cli": {}
+    "@steipete/summarize": {}
+    "@xai-official/grok": {}
+    "@tobilu/qmd": {}
+    taskforge-md:
+      binary: taskforge

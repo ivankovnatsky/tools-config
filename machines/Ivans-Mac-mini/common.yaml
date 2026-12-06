@@ -1,0 +1,39 @@
+vars:
+  externalVolume: /Volumes/Storage
+  externalStoragePath: ${externalVolume}/Data
+  hostName: Ivans-Mac-mini
+  miniIp: 192.168.50.4
+  miniWifiIp: 192.168.50.12
+  a3WifiIp: 192.168.50.11
+  bindAddress: 0.0.0.0
+  localAddress: 127.0.0.1
+  uvBin: ${externalStoragePath}/.local/bin
+  npmBin: ${externalStoragePath}/.npm/bin
+  goBin: ${externalStoragePath}/.go/bin
+  forgejoDir: ${externalStoragePath}/.forgejo
+  stashDataDir: ${externalStoragePath}/.stash
+  stashDir: ${externalStoragePath}/Stash
+  mediaDir: ${externalStoragePath}/Media
+  rabbitmqDir: ${externalStoragePath}/.rabbitmq
+  podserviceDir: ${externalStoragePath}/.podservice
+  transmissionDir: ${externalStoragePath}/.transmission
+  agentSessionsDir: ${externalStoragePath}/.local/share/agent-sessions
+
+paths:
+  uvBin: ${externalStoragePath}/.local/bin
+  uvToolDir: ${externalStoragePath}/.local/share/uv/tools
+  npmBin: ${externalStoragePath}/.npm/bin
+  bunBin: ${externalStoragePath}/.bun/bin
+  bun: ${externalStoragePath}/.bun/bin
+  goPath: ${externalStoragePath}/.go
+  goBin: ${externalStoragePath}/.go/bin
+  cargoHome: ${externalStoragePath}/.cargo
+  # cargo bins go next to uv tools, so .cargo/bin stays off PATH.
+  cargoRoot: ${externalStoragePath}/.local
+
+# Shell env files are the env-* templates; this section only exports into
+# tools' own process (uv installs).
+env:
+  vars:
+    UV_PYTHON_INSTALL_DIR: ${externalStoragePath}/.local/share/uv/python
+  shells: []

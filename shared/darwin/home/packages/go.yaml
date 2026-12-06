@@ -1,0 +1,15 @@
+go:
+  packages:
+    go-grip:
+      source: github.com/chrishrb/go-grip
+      binary: go-grip
+    gwq:
+      source: github.com/d-kuro/gwq/cmd/gwq
+      binary: gwq
+    # stc alias in the shared fish config.
+    stc:
+      source: github.com/tenox7/stc
+      binary: stc
+    username:
+      source: github.com/ivankovnatsky/username
+      binary: username

@@ -1,0 +1,7 @@
+npm:
+  packages:
+    "@openai/codex":
+      binary: codex
+
+curlShell:
+  "https://claude.ai/install.sh": bash

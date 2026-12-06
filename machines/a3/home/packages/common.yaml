@@ -1,0 +1,18 @@
+# User-phase packages. Distro packages (CLIs included) are in
+# system/packages/pacman.yaml; these are what Arch and the AUR don't carry, own
+# tools-repo items, and per-user installers.
+
+cargo:
+  packages:
+    genpass:
+      version: 0.5.1
+
+ollamaModels:
+  models:
+    - gemma4:26b
+
+flatpak:
+  remotes:
+    flathub: https://dl.flathub.org/repo/flathub.flatpakrepo
+  packages:
+    - com.bitwarden.desktop

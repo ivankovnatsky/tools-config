@@ -1,0 +1,11 @@
+pi:
+  packages:
+    npm:pi-antigravity: {}
+
+curlShell:
+  "https://claude.ai/install.sh":
+    shell: bash
+    uninstall: >-
+      for p in ~/.local/bin/claude ~/.local/share/claude ~/.local/state/claude
+      ~/.cache/claude ~/.claude/downloads; do
+      if [ -e "$p" ] || [ -L "$p" ]; then trash "$p"; fi; done
