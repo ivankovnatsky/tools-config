@@ -5,6 +5,10 @@ systemd:
     settings-daemon.service:
       enable: true
       unit:
+        Unit:
+          Description: Settings daemon (autovolume, etc.)
+          # autovolume probes pactl, served by pipewire-pulse.
+          After: pipewire.service pipewire-pulse.service
         Service:
           ExecStart: >-
             ${uvBin}/settings daemon run --autovolume
