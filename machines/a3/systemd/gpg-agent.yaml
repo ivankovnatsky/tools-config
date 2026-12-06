@@ -1,5 +1,0 @@
-# Not included from machines/a3/default.yaml yet: goes live with the other a3 units
-# (see systemd/base.yaml).
-systemd:
-  user:
-    gpg-agent-ssh.socket: { enable: true }

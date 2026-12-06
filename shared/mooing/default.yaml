@@ -1,30 +1,31 @@
 # Shared by Mooings-MacBook-Air and Mooings-MacBook-Pro
 # (nix-config: machines/.mooing). Host files set hostName.
 include:
-  - packages/user.yaml
-  - packages/brew.yaml
-  - sops/user.yaml
-  - files/fetch.yaml
-  - files/home.yaml
-  - files/links.yaml
-  - skills/sources.yaml
-  - templates/home.yaml
-  - launchd/battery-charge-limit.yaml
-  - launchd/brctl-download-notes.yaml
-  - launchd/dns-reset.yaml
-  - launchd/nextdns-mgmt-mooing.yaml
-  - launchd/qmd-update.yaml
-  - launchd/quit-mac-mouse-fix.yaml
-  - launchd/reposync.yaml
-  - launchd/settings-daemon.yaml
-  - launchd/sops-secrets.yaml
-  - launchd/syncthing.yaml
-  - launchd/xattr-pin-notes.yaml
-  - mgmt/nextdns.yaml
-  - defaults/settings.yaml
-  - dock/apps.yaml
-  - settingsctl/settings.yaml
-  - users/mooing.yaml
+  - home/packages/user.yaml
+  - home/packages/brew.yaml
+  - home/sops/user.yaml
+  - home/files/fetch.yaml
+  - home/files/home.yaml
+  - home/files/links.yaml
+  - home/skills/sources.yaml
+  - home/templates/home.yaml
+  - home/launchd/battery-charge-limit.yaml
+  - home/launchd/brctl-download-notes.yaml
+  - system/launchd/dns-reset.yaml
+  - home/launchd/nextdns-mgmt-mooing.yaml
+  - home/launchd/qmd-update.yaml
+  - home/launchd/quit-mac-mouse-fix.yaml
+  - home/launchd/reposync.yaml
+  - home/launchd/settings-daemon.yaml
+  - home/launchd/sops-secrets.yaml
+  - home/launchd/syncthing.yaml
+  - home/launchd/xattr-pin-notes.yaml
+  - home/mgmt/nextdns.yaml
+  - home/defaults/settings.yaml
+  - system/defaults/settings.yaml
+  - home/dock/apps.yaml
+  - home/settingsctl/settings.yaml
+  - system/users/mooing.yaml
 
 vars:
   localBin: ${home}/.local/bin

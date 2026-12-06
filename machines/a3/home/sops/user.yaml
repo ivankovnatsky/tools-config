@@ -1,0 +1,31 @@
+# User secrets (recipient &a3-user), decrypted with the user SSH key like the
+# mini. Root-phase secrets (/etc/credstore) are in system/sops/credstore.yaml.
+sops:
+  age:
+    sshKeyPaths: [~/.ssh/id_ed25519]
+    generateSshKey: true
+  secretsDir: ${secretsDir}
+  defaultSopsFile: ${toolsConfigPath}/secrets/default.yaml
+  secrets:
+    email: { key: email }
+    openai-api-key: { key: openaiApiKey }
+    anthropic-api-key: { key: anthropicApiKey }
+    github-token: { key: githubToken }
+    external-domain: { key: externalDomain }
+    bitwarden-session: { key: bitwardenSession }
+    gh-mcp-token: { key: ghMcpToken }
+    miniserve-username: { key: miniserve/mini/username }
+    miniserve-password: { key: miniserve/mini/password }
+    forgejo-user-name: { key: forgejo/users/forgejoUser/name }
+    forgejo-token: { key: forgejo/users/forgejoUser/token }
+    steam-username: { key: steam/username }
+    steam-password: { key: steam/password }
+    discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
+    discord-webhook-notifications: { key: discord/webhooks/notifications }
+    discord-webhook-reposync: { key: discord/webhooks/monitoringRepoSync }
+    weather-label: { key: weather/label }
+    weather-id: { key: weather/id }
+    youtube-client-secret: { key: youtube/clientSecret }
+    mail-icloud-address: { key: mail/iCloud/address }
+    mail-icloud-app-password: { key: mail/iCloud/appPassword }
+    syncthing-devices: { key: syncthing/devices }

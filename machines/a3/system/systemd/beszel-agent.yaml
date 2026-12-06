@@ -1,0 +1,13 @@
+# Not included from machines/a3/default.yaml: LoadCredential= reads /etc/credstore,
+# which root sops fills (system/sops/credstore.yaml); goes live with the other a3
+# units (see system/systemd/base.yaml).
+systemd:
+  system:
+    beszel-agent.service:
+      enable: true
+      dropIn:
+        Service:
+          LoadCredential: beszel-hub-public-key
+          Environment:
+            - LISTEN=45876
+            - KEY_FILE=%d/beszel-hub-public-key

@@ -4,22 +4,22 @@
 # built yet, or for a person at the console; each one's header says why.
 include:
   - ../../shared/base/default.yaml
-  - sops/user.yaml
-  - templates/dotfiles.yaml
-  - templates/rbw.yaml
-  - templates/ghorg.yaml
-  - templates/reposync.yaml
-  - templates/mail.yaml
-  - templates/steam.yaml
-  - templates/forgejo.yaml
-  - packages/pacman.yaml
-  - packages/user.yaml
-  - files/fetch.yaml
-  - files/home.yaml
-  - files/system.yaml
-  - systemd/open-webui.yaml
-  - users/ivan.yaml
-  - mgmt/syncthing.yaml
+  - home/sops/user.yaml
+  - home/templates/dotfiles.yaml
+  - home/templates/rbw.yaml
+  - home/templates/ghorg.yaml
+  - home/templates/reposync.yaml
+  - home/templates/mail.yaml
+  - home/templates/steam.yaml
+  - home/templates/forgejo.yaml
+  - system/packages/pacman.yaml
+  - home/packages/user.yaml
+  - home/files/fetch.yaml
+  - home/files/home.yaml
+  - system/files/system.yaml
+  - system/systemd/open-webui.yaml
+  - system/users/ivan.yaml
+  - home/mgmt/syncthing.yaml
 
 vars:
   hostName: a3

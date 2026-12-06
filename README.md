@@ -7,12 +7,16 @@ pull in shared configs.
 
 Every layer has the same shape: `machines/<host>/`, `shared/base/` (every
 host), `shared/darwin/` (the Macs) and `shared/mooing/` (the mooing laptops).
-Its `default.yaml` holds `include:`, `vars` and small settings; section config
-sits in dirs named after the section (`files/`, `packages/`, `templates/`,
-`sops/`, `launchd/` or `systemd/`, `mgmt/`, `users/`, `defaults/`, ...). The
-files a layer deploys live under its `home/` (targets under `~`) and `system/`
-(targets under `/`), with no dot names: a file deployed to `~/.config/x` lives
-at `<layer>/home/config/x`, and the `files:` entry names the real target.
+Its `default.yaml` holds `include:`, `vars` and small settings; everything else
+sits under `home/` (user scope, targets under `~`) or `system/` (root scope,
+targets under `/`). Inside each, section config sits in dirs named after the
+section (`files/`, `packages/`, `templates/`, `sops/`, `launchd/` or
+`systemd/`, `defaults/`, ...; brew and `mgmt/` run as the user so they sit
+under `home/`, `users/` under `system/`). Files the layer deploys live in
+`home/dotfiles/` (mirrors `~`) and `system/etc/` (mirrors `/etc`), with no dot
+names: a file deployed to
+`~/.config/x` lives at `<layer>/home/dotfiles/config/x`, `/etc/y` at
+`<layer>/system/etc/y`, and the `files:` entry names the real target.
 
 ## Repo setup
 

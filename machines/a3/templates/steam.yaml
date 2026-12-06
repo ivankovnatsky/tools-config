@@ -1,6 +1,0 @@
-templates:
-  # Opens Big Picture when started without arguments.
-  steam-desktop:
-    path: ~/.local/share/applications/steam.desktop
-    file: machines/a3/home/local/share/applications/steam.desktop
-    mode: "0644"

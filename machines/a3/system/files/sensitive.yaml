@@ -1,0 +1,21 @@
+# Not included from machines/a3/default.yaml: /etc files that can lock out network
+# or boot and need a person at the console because they have no usable
+# `check:`. Deploy them one at a time by hand, with a console or a second
+# session open, then move them to system/files/system.yaml.
+files:
+  # Manual: no validator.
+  # Network: NetworkManager device handling and ARP/forwarding sysctls.
+  - target: /etc/NetworkManager/conf.d/a3.conf
+    source: machines/a3/system/etc/NetworkManager/conf.d/a3.conf
+    mode: "0644"
+  - target: /etc/sysctl.d/90-a3.conf
+    source: machines/a3/system/etc/sysctl.d/90-a3.conf
+    mode: "0644"
+  # Name resolution for every program (mDNS before resolved).
+  - target: /etc/nsswitch.conf
+    source: machines/a3/system/etc/nsswitch.conf
+    mode: "0644"
+  # Kernel modules loaded at boot.
+  - target: /etc/modules-load.d/a3.conf
+    source: machines/a3/system/etc/modules-load.d/a3.conf
+    mode: "0644"

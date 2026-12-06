@@ -1,0 +1,16 @@
+# System macOS defaults shared by Mooings-MacBook-Air and Mooings-MacBook-Pro.
+
+defaults:
+  system:
+    # Wi-Fi > Ask to join hotspots: Automatic.
+    /Library/Preferences/SystemConfiguration/com.apple.airport.preferences:
+      AutoHotspotMode: Automatic
+    # Firefox Developer Edition policies: Teams web opens msteams: links
+    # without the "Allow" prompt.
+    /Library/Preferences/org.mozilla.firefoxdeveloperedition:
+      EnterprisePoliciesEnabled: true
+      AutoLaunchProtocolsFromOrigins:
+        - protocol: msteams
+          allowed_origins:
+            - https://teams.microsoft.com
+            - https://teams.cloud.microsoft

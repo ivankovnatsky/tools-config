@@ -1,0 +1,20 @@
+# Not included from machines/a3/default.yaml: stubby.yml and dnsmasq-domain.conf come
+# from root templates (system/templates/credstore.yaml), and /etc/dnsmasq.conf waits
+# in system/files/dns.yaml.
+systemd:
+  system:
+    stubby.service:
+      enable: true
+      dropIn:
+        Service:
+          LoadCredential: stubby.yml
+          ExecStart: ["", "/usr/bin/stubby -C %d/stubby.yml"]
+    # No After=stubby: dnsmasq is Before=network-online.target and stubby
+    # After= it, so that would be an ordering cycle. strict-order falls back
+    # to 1.1.1.1 until stubby answers.
+    dnsmasq.service:
+      enable: true
+      restartOn: [/etc/dnsmasq.conf]
+      dropIn:
+        Unit:
+          Wants: stubby.service

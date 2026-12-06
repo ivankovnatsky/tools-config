@@ -1,0 +1,27 @@
+# macOS user and /etc files mini and the mooing laptops share, on top of
+# shared/base/. Host files append their own entries.
+
+files:
+  - target: ~/.grok/config.toml
+    source: shared/base/home/dotfiles/grok/config.toml
+    mode: "0644"
+  - target: ~/.config/amethyst/amethyst.yml
+    source: shared/darwin/home/dotfiles/config/amethyst/amethyst.yml
+    mode: "0644"
+    onChange: >-
+      pkill -x Amethyst; for i in 1 2 3 4 5 6 7 8 9 10; do
+      pgrep -xq Amethyst || break; sleep 0.5; done;
+      open -g -b com.amethyst.Amethyst
+  - target: ~/.gnupg/gpg-agent.conf
+    source: shared/darwin/home/dotfiles/gnupg/gpg-agent.conf
+    mode: "0600"
+    onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
+  - target: ~/.config/kitty/kitty-title-prefix.py
+    source: ${toolsPath}/packages/kitty-title-prefix/kitty-title-prefix.py
+    mode: "0644"
+  - target: ~/.config/fish/functions/wt.fish
+    source: shared/darwin/home/dotfiles/config/fish/functions/wt.fish
+    mode: "0644"
+  - target: ~/Screenshots
+    directory: true
+    mode: "0755"

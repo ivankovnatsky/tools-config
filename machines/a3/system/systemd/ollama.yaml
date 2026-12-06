@@ -1,0 +1,17 @@
+# Not included from machines/a3/default.yaml yet: goes live with the other a3 units
+# (see system/systemd/base.yaml).
+systemd:
+  system:
+    # Same home as nix-config; the package default is /var/lib/ollama.
+    ollama.service:
+      enable: true
+      dropIn:
+        Unit:
+          RequiresMountsFor: /storage
+        Service:
+          WorkingDirectory: /storage/data/system/var/lib/private/ollama
+          Environment:
+            - HOME=/storage/data/system/var/lib/private/ollama
+            - OLLAMA_MODELS=/storage/data/system/var/lib/private/ollama/models
+            - OLLAMA_HOST=0.0.0.0:11434
+            - OLLAMA_CONTEXT_LENGTH=211920

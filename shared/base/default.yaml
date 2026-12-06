@@ -1,11 +1,11 @@
 include:
-  - files/fetch.yaml
-  - files/home.yaml
-  - files/system.yaml
-  - gitRepos/repos.yaml
-  - files/links.yaml
-  - packages/user.yaml
-  - templates/home.yaml
+  - home/files/fetch.yaml
+  - home/files/home.yaml
+  - system/files/system.yaml
+  - home/gitRepos/repos.yaml
+  - home/files/links.yaml
+  - home/packages/user.yaml
+  - home/templates/home.yaml
 
 stateFile: ~/.local/state/tools/state.json
 

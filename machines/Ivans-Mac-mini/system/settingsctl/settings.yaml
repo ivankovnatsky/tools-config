@@ -1,0 +1,6 @@
+settingsctl:
+  sleep:
+    computer: never
+    display: 10
+    disk: never
+  remoteLogin: true

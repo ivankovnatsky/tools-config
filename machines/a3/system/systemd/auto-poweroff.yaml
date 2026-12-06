@@ -1,0 +1,34 @@
+# Not included from machines/a3/default.yaml yet: goes live with the other a3 units
+# (see system/systemd/base.yaml).
+systemd:
+  system:
+    auto-poweroff-notify.service:
+      unit:
+        Unit: { Description: Auto power-off notification }
+        Service:
+          Type: oneshot
+          User: ivan
+          ExecStart: ${uvBin}/homelab auto-notify
+    auto-poweroff-notify.timer:
+      enable: false
+      unit:
+        Unit: { Description: Daily auto power-off notification at 22:10 }
+        Timer: { OnCalendar: "*-*-* 22:10:00", Persistent: false }
+        Install: { WantedBy: timers.target }
+    # Root never runs ${uvBin}/homelab (user-writable). This is homelab
+    # auto-shutdown's skip-file logic with root-owned binaries.
+    auto-poweroff.service:
+      unit:
+        Unit: { Description: Auto power-off }
+        Service:
+          Type: oneshot
+          ExecStart: >-
+            /bin/sh -c 'if [ -e /tmp/skip-auto-shutdown ];
+            then /usr/bin/rm -f /tmp/skip-auto-shutdown;
+            else /usr/bin/systemctl poweroff; fi'
+    auto-poweroff.timer:
+      enable: false
+      unit:
+        Unit: { Description: Daily auto power-off at 22:20 }
+        Timer: { OnCalendar: "*-*-* 22:20:00", Persistent: false }
+        Install: { WantedBy: timers.target }

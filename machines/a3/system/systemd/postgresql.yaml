@@ -1,0 +1,34 @@
+# Not included from machines/a3/default.yaml: the AUR postgresql16 build is manual
+# (system/packages/pacman.yaml) and its config waits in system/files/postgresql.yaml.
+systemd:
+  system:
+    # AUR postgresql16 ships postgresql16.service with a fixed data dir; the
+    # AUR immich unit Requires=postgresql.service, so run it under that name.
+    # The data dir is shared with NixOS, whose postgresql.conf there is a
+    # /nix/store symlink, so the config comes from /etc/postgresql16.
+    postgresql.service:
+      enable: true
+      unit:
+        Unit:
+          Description: PostgreSQL 16
+          After: network.target
+          RequiresMountsFor: /storage
+        Service:
+          Type: notify
+          User: postgres
+          Group: postgres
+          TimeoutSec: 120
+          RuntimeDirectory: postgresql
+          RuntimeDirectoryMode: "755"
+          ExecStartPre: /opt/postgresql16/bin/postgresql-check-db-dir /storage/data/system/var/lib/postgresql/16
+          ExecStart: /opt/postgresql16/bin/postgres -D /storage/data/system/var/lib/postgresql/16 -c config_file=/etc/postgresql16/postgresql.conf
+          ExecReload: /bin/kill -HUP $MAINPID
+          KillMode: mixed
+          KillSignal: SIGINT
+          OOMScoreAdjust: -200
+          PrivateTmp: true
+          ProtectHome: true
+          ProtectSystem: full
+          NoNewPrivileges: true
+        Install:
+          WantedBy: multi-user.target

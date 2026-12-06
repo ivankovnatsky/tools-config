@@ -1,17 +1,18 @@
 # macOS config mini and the mooing laptops share; host files add the rest.
 include:
-  - packages/user.yaml
-  - packages/brew.yaml
-  - files/fetch.yaml
-  - files/home.yaml
-  - files/system.yaml
-  - gitRepos/repos.yaml
-  - skills/qmd.yaml
-  - defaults/settings.yaml
-  - dock/others.yaml
-  - settingsctl/settings.yaml
-  - plist/mac-mouse-fix.yaml
-  - launchd/label-prefix.yaml
+  - home/packages/user.yaml
+  - home/packages/brew.yaml
+  - home/files/fetch.yaml
+  - home/files/home.yaml
+  - system/files/system.yaml
+  - home/gitRepos/repos.yaml
+  - home/skills/qmd.yaml
+  - home/defaults/settings.yaml
+  - home/dock/others.yaml
+  - home/settingsctl/settings.yaml
+  - system/settingsctl/settings.yaml
+  - home/plist/mac-mouse-fix.yaml
+  - home/launchd/label-prefix.yaml
 
 vars:
   a3Ip: 192.168.50.6

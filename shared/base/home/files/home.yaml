@@ -1,0 +1,101 @@
+# User and /etc files every machine shares (Macs and a3). Host and platform
+# files append their own entries.
+files:
+  - dir: shared/base/home/dotfiles/config/atuin
+    target: ~/.config/atuin
+  - dir: shared/base/home/dotfiles/config/bat
+    target: ~/.config/bat
+  - dir: shared/base/home/dotfiles/config/btop
+    target: ~/.config/btop
+  - dir: shared/base/home/dotfiles/config/direnv
+    target: ~/.config/direnv
+  - dir: shared/base/home/dotfiles/config/fish
+    target: ~/.config/fish
+  - dir: shared/base/home/dotfiles/config/gh
+    target: ~/.config/gh
+  - dir: shared/base/home/dotfiles/config/git
+    target: ~/.config/git
+  - dir: shared/base/home/dotfiles/config/lsd
+    target: ~/.config/lsd
+  - dir: shared/base/home/dotfiles/config/mpv
+    target: ~/.config/mpv
+  - dir: shared/base/home/dotfiles/config/nvim
+    target: ~/.config/nvim
+  - dir: shared/base/home/dotfiles/config/ranger
+    target: ~/.config/ranger
+  - dir: shared/base/home/dotfiles/config/shell
+    target: ~/.config/shell
+  - dir: shared/base/home/dotfiles/config/tmux
+    target: ~/.config/tmux
+  - dir: shared/base/home/dotfiles/config/yazi
+    target: ~/.config/yazi
+  - target: ~/.config/starship.toml
+    source: shared/base/home/dotfiles/config/starship.toml
+  - dir: shared/base/home/dotfiles/ssh
+    target: ~/.ssh
+  - dir: shared/base/home/dotfiles/parallel
+    target: ~/.parallel
+  - dir: shared/base/home/dotfiles/summarize
+    target: ~/.summarize
+  - dir: shared/base/home/dotfiles/Library
+    target: ~/Library
+  - target: ~/.bash_profile
+    source: shared/base/home/dotfiles/bash_profile
+  - target: ~/.bashrc
+    source: shared/base/home/dotfiles/bashrc
+  - target: ~/.profile
+    source: shared/base/home/dotfiles/profile
+  - target: ~/.zprofile
+    source: shared/base/home/dotfiles/zprofile
+  - target: ~/.zshenv
+    source: shared/base/home/dotfiles/zshenv
+  - target: ~/.zshrc
+    source: shared/base/home/dotfiles/zshrc
+  - target: ~/.config/bat/config
+    source: shared/base/home/dotfiles/config/bat/config
+    onChange: if command -v bat >/dev/null; then bat cache --build; fi
+  - target: ~/.config/nvim/lua/config/pack.lua
+    source: shared/base/home/dotfiles/config/nvim/lua/config/pack.lua
+    onChange: nvim --headless +qa
+    onUpdate: nvim --headless "+lua vim.pack.update(nil, { force = true })" +qa
+  - target: ~/.ssh/config
+    source: shared/base/home/dotfiles/ssh/config
+    mode: "0600"
+  - target: ~/.config/btop/btop.conf
+    source: shared/base/home/dotfiles/config/btop/btop.conf
+    mode: "0644"
+    backup: false
+  - target: ~/.config/gh/config.yml
+    source: shared/base/home/dotfiles/config/gh/config.yml
+    mode: "0644"
+    backup: false
+  - target: ~/.gnupg
+    directory: true
+    mode: "0700"
+  - target: ~/.gnupg/gpg.conf
+    source: shared/base/home/dotfiles/gnupg/gpg.conf
+    mode: "0600"
+  - target: ~/.local/bin/diff-deep
+    source: shared/base/home/dotfiles/local/bin/diff-deep
+    mode: "0755"
+  - target: ~/.config/kitty/quick-access-terminal.conf
+    source: shared/base/home/dotfiles/config/kitty/quick-access-terminal.conf
+    mode: "0644"
+  - target: ~/.config/kitty/dark-theme.auto.conf
+    source: shared/base/home/dotfiles/config/kitty/dark-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/light-theme.auto.conf
+    source: shared/base/home/dotfiles/config/kitty/light-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/no-preference-theme.auto.conf
+    source: shared/base/home/dotfiles/config/kitty/no-preference-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/default.conf
+    source: shared/base/home/dotfiles/config/kitty/themes/default.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/GitHub_Light.conf
+    source: shared/base/home/dotfiles/config/kitty/themes/GitHub_Light.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/Tokyo_Night_Moon.conf
+    source: shared/base/home/dotfiles/config/kitty/themes/Tokyo_Night_Moon.conf
+    mode: "0644"

@@ -1,0 +1,14 @@
+# Not included from machines/a3/default.yaml yet: goes live with the other a3 units
+# (see system/systemd/base.yaml).
+systemd:
+  user:
+    notifications-digest.service:
+      unit:
+        Service:
+          Type: oneshot
+          ExecStart: ${uvBin}/notifications digest-flush
+    notifications-digest.timer:
+      enable: true
+      unit:
+        Timer: { OnCalendar: "*-*-* 21:00:00", Persistent: true }
+        Install: { WantedBy: timers.target }

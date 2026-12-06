@@ -1,0 +1,19 @@
+# Not included from machines/a3/default.yaml yet: the a3 systemd units go live
+# together. Shape: mappings render to INI sections, a list repeats the key, "" first resets it.
+# Credentials come from /etc/credstore (system/sops/credstore.yaml,
+# system/templates/credstore.yaml) via LoadCredential=, readable as
+# $CREDENTIALS_DIRECTORY or %d.
+systemd:
+  system:
+    sshd.service: { enable: true }
+    NetworkManager.service: { enable: true }
+    systemd-resolved.service: { enable: true }
+    # Sensitive: enable only once /etc/nftables.conf passed `nft -c`.
+    nftables.service: { enable: true }
+    avahi-daemon.service: { enable: true }
+    bluetooth.service: { enable: true }
+    sddm.service: { enable: true }
+    sleep.target: { mask: true }
+    suspend.target: { mask: true }
+    hibernate.target: { mask: true }
+    hybrid-sleep.target: { mask: true }

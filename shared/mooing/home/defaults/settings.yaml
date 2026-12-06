@@ -1,0 +1,22 @@
+# User macOS defaults shared by Mooings-MacBook-Air and
+# Mooings-MacBook-Pro (nix-config: darwin/, machines/.mooing).
+
+defaults:
+  user:
+    # Not the -currentHost (<domain>.<UUID>) file: nix-darwin writes this path.
+    ~/Library/Preferences/ByHost/com.apple.controlcenter:
+      BatteryShowPercentage: true
+    com.apple.Siri:
+      StatusMenuVisible: false
+    # Basic follows the system light/dark appearance. Font, shell exit and
+    # Option-as-Meta live inside the profile: terminal-app-profile (home/files/home.yaml).
+    com.apple.Terminal:
+      Default Window Settings: Basic
+      Startup Window Settings: Basic
+    # Stop Outlook adding its "Get Outlook for Mac" signature by default.
+    com.microsoft.Outlook:
+      DisableDefaultAppSignature: true
+    # Keep the pinned 2.1.4 (home/files/fetch.yaml): tools replaces a self-updated app.
+    io.nextdns.NextDNSMac:
+      SUEnableAutomaticChecks: false
+      SUAutomaticallyUpdate: false

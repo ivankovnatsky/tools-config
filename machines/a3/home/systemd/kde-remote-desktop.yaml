@@ -1,0 +1,20 @@
+# Not included from machines/a3/default.yaml yet: goes live with the other a3 units
+# (see system/systemd/base.yaml).
+systemd:
+  user:
+    # The permission persists: removing the unit does not revoke it.
+    kde-remote-desktop-authorize.service:
+      enable: true
+      unit:
+        Unit:
+          Description: Authorize XWayland apps for the KDE RemoteDesktop portal
+          After: xdg-desktop-portal.service
+        Service:
+          Type: oneshot
+          ExecStart: >-
+            /usr/bin/busctl --user call
+            org.freedesktop.impl.portal.PermissionStore
+            /org/freedesktop/impl/portal/PermissionStore
+            org.freedesktop.impl.portal.PermissionStore
+            SetPermission sbssas kde-authorized true remote-desktop "" 1 yes
+        Install: { WantedBy: graphical-session.target }

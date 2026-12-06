@@ -1,0 +1,4 @@
+settingsctl:
+  hostName: ${hostName}
+  localHostName: ${hostName}
+  timeZone: Etc/UTC
