@@ -29,8 +29,8 @@ files:
   - source: ${toolsPath}/packages/path-copy/path-copy.sh
     target: /Volumes/Storage/Data/.local/bin/path-copy
     mode: "0755"
-  - source: ${toolsPath}/packages/reboot/reboot.sh
-    target: /Volumes/Storage/Data/.local/bin/reboot-host
+  - source: ${toolsPath}/packages/restart/restart.sh
+    target: /Volumes/Storage/Data/.local/bin/restart
     mode: "0755"
   - source: ${toolsPath}/packages/tac/tac.sh
     target: /Volumes/Storage/Data/.local/bin/tac

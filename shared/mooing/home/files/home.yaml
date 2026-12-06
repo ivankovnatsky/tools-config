@@ -80,8 +80,8 @@ files:
   - source: ${toolsPath}/packages/path-copy/path-copy.sh
     target: ${localBin}/path-copy
     mode: "0755"
-  - source: ${toolsPath}/packages/reboot/reboot.sh
-    target: ${localBin}/reboot-host
+  - source: ${toolsPath}/packages/restart/restart.sh
+    target: ${localBin}/restart
     mode: "0755"
   - source: ${toolsPath}/packages/tac/tac.sh
     target: ${localBin}/tac
