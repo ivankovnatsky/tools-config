@@ -7,4 +7,4 @@ include:
   - home/packages/common.yaml
   - home/packages/uv.yaml
   - home/templates/home.yaml
-  - common.yaml
+  - home/settings.yaml

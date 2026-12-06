@@ -72,4 +72,4 @@ include:
   - home/settingsctl/settings.yaml
   - system/settingsctl/settings.yaml
   - system/users/ivan.yaml
-  - common.yaml
+  - home/settings.yaml

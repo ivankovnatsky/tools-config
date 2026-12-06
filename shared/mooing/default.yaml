@@ -27,4 +27,4 @@ include:
   - home/dock/apps.yaml
   - home/settingsctl/settings.yaml
   - system/users/mooing.yaml
-  - common.yaml
+  - home/settings.yaml

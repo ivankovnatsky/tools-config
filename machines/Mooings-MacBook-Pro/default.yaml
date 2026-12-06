@@ -2,4 +2,5 @@ include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
   - ../../shared/mooing/default.yaml
-  - common.yaml
+  - system/users/mooing.yaml
+  - home/settings.yaml

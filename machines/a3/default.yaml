@@ -13,10 +13,6 @@ include:
   - home/templates/steam.yaml
   - home/templates/forgejo.yaml
   - system/packages/pacman.yaml
-  - system/packages/pacman-services.yaml
-  - system/packages/pacman-desktop.yaml
-  - system/packages/pacman-monitoring.yaml
-  - system/packages/pacman-cli.yaml
   - home/packages/common.yaml
   - home/packages/npm.yaml
   - home/packages/uv.yaml
@@ -29,4 +25,4 @@ include:
   - system/users/ivan.yaml
   - home/mgmt/syncthing.yaml
   - home/ini/plasma.yaml
-  - common.yaml
+  - home/settings.yaml

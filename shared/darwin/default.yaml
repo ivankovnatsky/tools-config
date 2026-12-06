@@ -17,7 +17,7 @@ include:
   - home/plist/mac-mouse-fix.yaml
   - home/launchd/label-prefix.yaml
   - home/launchd/xattr-pin-notes.yaml
-  - common.yaml
+  - home/settings.yaml
 
 # Cutover from nix-darwin (tools' nixDarwin section): boots out
 # launchd jobs that run from /nix/store, trashes /etc links into /etc/static

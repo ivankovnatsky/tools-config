@@ -1,6 +1,2 @@
 vars:
   hostName: Mooings-MacBook-Pro
-
-users:
-  mooing:
-    uid: 502
