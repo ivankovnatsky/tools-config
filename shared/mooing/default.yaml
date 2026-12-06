@@ -19,7 +19,6 @@ include:
   - home/launchd/settings-daemon.yaml
   - home/launchd/sops-secrets.yaml
   - home/launchd/syncthing.yaml
-  - home/launchd/xattr-pin-notes.yaml
   - home/mgmt/nextdns.yaml
   - home/defaults/settings.yaml
   - system/defaults/settings.yaml

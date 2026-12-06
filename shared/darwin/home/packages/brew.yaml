@@ -65,6 +65,7 @@ brew:
     - nixfmt
     - node
     - nushell
+    - opentofu
     - pam-reattach
     - pandoc
     - parallel

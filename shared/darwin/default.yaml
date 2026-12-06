@@ -13,6 +13,7 @@ include:
   - system/settingsctl/settings.yaml
   - home/plist/mac-mouse-fix.yaml
   - home/launchd/label-prefix.yaml
+  - home/launchd/xattr-pin-notes.yaml
 
 vars:
   a3Ip: 192.168.50.6

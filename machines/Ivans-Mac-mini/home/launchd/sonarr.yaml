@@ -18,6 +18,8 @@ launchd:
         fi
       environment:
         DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "1"
+        # fetch.yaml pins and re-signs the app; its own updater would replace it.
+        SONARR__UPDATE__MECHANISM: External
       command: |-
         /Applications/Sonarr.app/Contents/MacOS/Sonarr \
         -nobrowser \

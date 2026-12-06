@@ -1,3 +1,6 @@
 links:
   - source: ${externalStoragePath}/.cache/qmd
     target: ~/.cache/qmd
+  # The live ~/.claude/settings.json (template skipped) calls this path.
+  - source: ${uvBin}/claude-statusline
+    target: ~/.local/bin/claude-statusline

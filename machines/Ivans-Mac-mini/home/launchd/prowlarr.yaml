@@ -18,6 +18,8 @@ launchd:
         fi
       environment:
         DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "1"
+        # fetch.yaml pins and re-signs the app; its own updater would replace it.
+        PROWLARR__UPDATE__MECHANISM: External
         # Indexer definitions need cultures beyond invariant.
         DOTNET_SYSTEM_GLOBALIZATION_PREDEFINED_CULTURES_ONLY: "false"
       command: |-

@@ -24,10 +24,3 @@ launchd:
       command: |-
         /usr/bin/find "${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes" \
         -exec /usr/bin/brctl download {} \;
-
-    xattr-pin-notes:
-      keepAlive: false
-      command: |-
-        /usr/bin/xattr -w "com.apple.fileprovider.pinned#PX" 1 \
-        "${home}/Library/Mobile Documents/iCloud~md~obsidian" \
-        "${home}/Library/Mobile Documents/com~apple~CloudDocs/Data/Infra"
