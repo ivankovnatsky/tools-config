@@ -10,8 +10,6 @@ mgmt:
       - Ivans-Mac-mini
       - a3
       - Ivans-iPhone
-      - Ivans-MacBook-Pro
-      - Ivans-MacBook-Air
       - Mooings-iPhone
     folders:
       # mini bridges iCloud + Unison into ~/Notes, Syncthing carries the
