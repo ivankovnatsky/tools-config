@@ -8,18 +8,13 @@ sops:
   defaultSopsFile: ${toolsConfigPath}/secrets/default.yaml
   secrets:
     email: { key: email }
-    openai-api-key: { key: openaiApiKey }
     anthropic-api-key: { key: anthropicApiKey }
     github-token: { key: githubToken }
     external-domain: { key: externalDomain }
-    bitwarden-session: { key: bitwardenSession }
-    gh-mcp-token: { key: ghMcpToken }
     miniserve-username: { key: miniserve/mini/username }
     miniserve-password: { key: miniserve/mini/password }
     forgejo-user-name: { key: forgejo/users/forgejoUser/name }
     forgejo-token: { key: forgejo/users/forgejoUser/token }
-    steam-username: { key: steam/username }
-    steam-password: { key: steam/password }
     discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
     discord-webhook-notifications: { key: discord/webhooks/notifications }
     discord-webhook-reposync: { key: discord/webhooks/monitoringRepoSync }

@@ -15,6 +15,7 @@ brew:
     - black
     - btop
     - carapace
+    - cf-terraforming
     - coreutils
     - defaultbrowser
     - delve
@@ -27,6 +28,7 @@ brew:
     - ffmpeg
     - ffmpegthumbnailer
     - fish
+    - flarectl
     - forgit
     - fzf
     - ggh
@@ -87,6 +89,7 @@ brew:
     - staticcheck
     - stylua
     - swiftformat
+    - terraform-docs
     - tinymist
     - tmux
     - tmuxinator
