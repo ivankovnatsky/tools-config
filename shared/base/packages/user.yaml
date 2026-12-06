@@ -1,0 +1,16 @@
+npm:
+  packages:
+    "@openai/codex":
+      binary: codex
+
+uv:
+  packages:
+    tools:
+      source: git+file://${toolsPath}
+      binary: tools
+    claude-statusline:
+      source: git+file://${toolsPath}#subdirectory=packages/claude-statusline
+      binary: claude-statusline
+
+curlShell:
+  "https://claude.ai/install.sh": bash

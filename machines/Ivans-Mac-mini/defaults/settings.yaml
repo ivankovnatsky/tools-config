@@ -1,0 +1,11 @@
+defaults:
+  user:
+    com.apple.CloudSubscriptionFeatures.optIn:
+      auto_opt_in: false
+      device: false
+    com.vincent-neo.LosslessSwitcher:
+      PreferSampleRateMultiples: false
+      com.vincent-neo.LosslessSwitcher-Key-BitDepthDetection: true
+      com.vincent-neo.LosslessSwitcher-Key-UserPreferIconStatusBarItem: false
+    com.apple.campo:
+      NSStatusItem VisibleCC Item-0: false

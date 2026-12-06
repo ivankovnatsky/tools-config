@@ -1,0 +1,31 @@
+templates:
+  # Host kitty.conf files include it and add their own settings.
+  kitty-common:
+    path: ~/.config/kitty/common.conf
+    file: shared/base/home/config/kitty/common.conf
+    mode: "0644"
+  # pi runs a `!`-prefixed key as a command, so the key stays in its sops file.
+  pi-auth:
+    path: ~/.pi/agent/auth.json
+    format: json
+    mode: "0600"
+    content:
+      anthropic:
+        type: api_key
+        key: "!cat ${sopsPath:anthropic-api-key}"
+  claude-settings:
+    path: ~/.claude/settings.json
+    file: shared/base/home/claude/settings.json
+    mode: "0644"
+    backup: false
+    # Disabled: Claude writes sensitive data here (e.g. autoMode), so the live file is edited locally.
+    skip: true
+  gwq:
+    path: ~/.config/gwq/config.toml
+    file: shared/base/home/config/gwq/config.toml
+    mode: "0644"
+  # nix-config: tools packages/turnoff (exec settings turnoff).
+  turnoff:
+    path: ~/.local/bin/turnoff
+    file: shared/base/home/local/bin/turnoff
+    mode: "0755"

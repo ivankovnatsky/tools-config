@@ -1,0 +1,47 @@
+brew:
+  taps:
+    - openclaw/homebrew-tap
+    - raine/homebrew-workmux
+  trust:
+    taps:
+      - openclaw/tap
+      - raine/workmux
+  brews:
+    - argocd
+    - aws-cdk
+    - aws-sso-cli
+    - awscli
+    - bun
+    - curlie
+    - displayplacer
+    - dockutil
+    - doggo
+    - gcx
+    - hadolint
+    - helm
+    - hyperfine
+    - jira-cli
+    - k9s
+    - krew
+    - kubecolor
+    - kubectx
+    - kubernetes-cli
+    - kustomize
+    - ldns
+    - mise
+    - openclaw/tap/peekaboo
+    - raine/workmux/workmux
+    - python-yq
+    - syncthing
+    - vals
+    - wireguard-tools
+  casks:
+    - coconutbattery
+    - microsoft-teams
+    - session-manager-plugin
+    - signal
+  masApps:
+    Microsoft Excel: 462058435
+    Microsoft Outlook: 985367838
+    Microsoft Word: 462054704
+    WireGuard: 1451685025

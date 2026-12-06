@@ -1,0 +1,4 @@
+users:
+  ivan:
+    uid: 502
+    shell: /opt/homebrew/bin/fish

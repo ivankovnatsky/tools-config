@@ -1,0 +1,7 @@
+files:
+  - target: /etc/shells
+    source: shared/darwin/system/etc/shells
+    mode: "0644"
+  - target: /etc/pam.d/sudo_local
+    source: shared/darwin/system/etc/pam.d/sudo_local
+    mode: "0444"

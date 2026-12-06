@@ -1,0 +1,8 @@
+skills:
+  sources:
+    qmd:
+      url: https://github.com/tobi/qmd
+      subdir: skills
+  targets: [~/.agents/skills]
+  enable:
+    - qmd/qmd

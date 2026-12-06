@@ -1,0 +1,4 @@
+links:
+  # Claude Code doesn't read ~/.agents/skills.
+  - source: ~/.agents/skills
+    target: ~/.claude/skills

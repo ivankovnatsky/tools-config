@@ -5,12 +5,14 @@ Per-host declarative config consumed by
 `machines/<host>/default.yaml` is a host's entry point and uses `include:` to
 pull in shared configs.
 
-Source files keep no dot names (only the repo-root git files do): a file
-deployed to `~/.config/x` lives at `<scope>/home/config/x`, and the `files:`
-entry names the real target. Host-only files sit under `machines/<host>/home/`
-and `machines/<host>/system/`; shared ones under `shared/home/`,
-`shared/system/` and `shared/<group>/home/`. `dotfiles/` is the tree every
-machine gets.
+Every layer has the same shape: `machines/<host>/`, `shared/base/` (every
+host), `shared/darwin/` (the Macs) and `shared/mooing/` (the mooing laptops).
+Its `default.yaml` holds `include:`, `vars` and small settings; section config
+sits in dirs named after the section (`files/`, `packages/`, `templates/`,
+`sops/`, `launchd/` or `systemd/`, `mgmt/`, `users/`, `defaults/`, ...). The
+files a layer deploys live under its `home/` (targets under `~`) and `system/`
+(targets under `/`), with no dot names: a file deployed to `~/.config/x` lives
+at `<layer>/home/config/x`, and the `files:` entry names the real target.
 
 ## Repo setup
 
@@ -56,7 +58,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 # Put ~/.local/bin on PATH in this shell (or open a new one)
 source "$HOME/.local/bin/env"
 
-# Clone tools where shared/base.yaml installs its packages from (toolsPath)
+# Clone tools where shared/base/default.yaml installs its packages from (toolsPath)
 git clone git@github.com:ivankovnatsky/tools.git ~/Sources/github.com/ivankovnatsky/tools
 
 # Install tools CLI into an isolated venv

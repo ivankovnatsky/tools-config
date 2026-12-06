@@ -1,0 +1,43 @@
+files:
+  - source: ${toolsPath}/packages/eat/eat.sh
+    target: /Volumes/Storage/Data/.local/bin/eat
+    mode: "0755"
+  - source: ${toolsPath}/packages/find-grep/find-grep.sh
+    target: /Volumes/Storage/Data/.local/bin/find-grep
+    mode: "0755"
+  - source: ${toolsPath}/packages/ghq-cd/ghq-cd.sh
+    target: /Volumes/Storage/Data/.local/bin/ghq-cd
+    mode: "0755"
+  - source: ${toolsPath}/packages/go-lint-wrapper/go-lint-wrapper.sh
+    target: /Volumes/Storage/Data/.local/bin/go-lint-wrapper
+    mode: "0755"
+  - source: ${toolsPath}/packages/gpg-edit/gpg-edit.sh
+    target: /Volumes/Storage/Data/.local/bin/gpg-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/gwq-merge/gwq-merge.sh
+    target: /Volumes/Storage/Data/.local/bin/gwq-merge
+    mode: "0755"
+  - source: ${toolsPath}/packages/image-meta/image-meta.sh
+    target: /Volumes/Storage/Data/.local/bin/image-meta
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-edit-staged/nvim-edit-staged.sh
+    target: /Volumes/Storage/Data/.local/bin/nvim-edit-staged
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-find-edit/nvim-find-edit.sh
+    target: /Volumes/Storage/Data/.local/bin/nvim-find-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/path-copy/path-copy.sh
+    target: /Volumes/Storage/Data/.local/bin/path-copy
+    mode: "0755"
+  - source: ${toolsPath}/packages/reboot/reboot.sh
+    target: /Volumes/Storage/Data/.local/bin/reboot
+    mode: "0755"
+  - source: ${toolsPath}/packages/tac/tac.sh
+    target: /Volumes/Storage/Data/.local/bin/tac
+    mode: "0755"
+  - source: ${toolsPath}/packages/tmux-attach/tmux-attach.sh
+    target: /Volumes/Storage/Data/.local/bin/tmux-attach
+    mode: "0755"
+  - source: ${toolsPath}/packages/torrent-dl/torrent-dl.fish
+    target: /Volumes/Storage/Data/.local/bin/torrent-dl
+    mode: "0755"

@@ -1,0 +1,4 @@
+# No uid: Air's mooing is 501, Pro's 502.
+users:
+  mooing:
+    shell: /opt/homebrew/bin/fish

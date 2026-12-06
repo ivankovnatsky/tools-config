@@ -1,0 +1,122 @@
+# Not ported: mkpasswd (brew whois does not build it).
+brew:
+  environment:
+    HOMEBREW_NO_ENV_HINTS: "1"
+  onActivation:
+    autoUpdate: false
+    cleanup: zap
+  brews:
+    - age
+    - aria2
+    - atuin
+    - bash
+    - bash-preexec
+    - bat
+    - black
+    - btop
+    - carapace
+    - coreutils
+    - defaultbrowser
+    - delve
+    - direnv
+    - duf
+    - dust
+    - erdtree
+    - exiftool
+    - fd
+    - ffmpeg
+    - ffmpegthumbnailer
+    - fish
+    - forgit
+    - fzf
+    - ggh
+    - gh
+    - ghorg
+    - ghq
+    - git
+    - git-crypt
+    - git-delta
+    - git-extras
+    - git-filter-repo
+    - gitleaks
+    # backup-home --tar gnutar runs gtar.
+    - gnu-tar
+    - gnupg
+    - go
+    - gofumpt
+    - golangci-lint
+    - gopls
+    - grc
+    - grip
+    - imagemagick
+    - jq
+    - just
+    - lsd
+    - lua-language-server
+    - macmon
+    - magic-wormhole
+    - mas
+    - mpv
+    # Mirrors nix-darwin's ncurses install; keg-only, unused by tmux.conf.
+    - ncurses
+    - neovim
+    - node
+    - nushell
+    - pam-reattach
+    - pandoc
+    - parallel
+    - pigz
+    - pinentry
+    - poppler
+    - pre-commit
+    - prettier
+    - pv
+    - pyright
+    - ranger
+    - rbw
+    - rclone
+    - ripgrep
+    - ruff
+    - rumdl
+    - rust
+    - rust-analyzer
+    - shellcheck
+    - shfmt
+    - sops
+    - starship
+    - staticcheck
+    - stylua
+    - swiftformat
+    - tinymist
+    - tmux
+    - tmuxinator
+    - tree
+    # nvim-treesitter compiles parsers with it.
+    - tree-sitter-cli
+    - treefmt
+    - typos-cli
+    - typst
+    - typstyle
+    - uv
+    - watchman
+    - wget
+    - yazi
+    - z.lua
+    - zapp
+    - zoxide
+    - zsh
+    - zsh-autosuggestions
+    - zsh-history-substring-search
+    - zsh-syntax-highlighting
+  casks:
+    - amethyst
+    - bitwarden
+    - firefox@developer-edition
+    - font-hack-nerd-font
+    - hammerspoon
+    - kitty
+    - mac-mouse-fix
+    - obsidian
+    - whatsapp
+  masApps:
+    TaskForge - Obsidian Tasks: 6744716215

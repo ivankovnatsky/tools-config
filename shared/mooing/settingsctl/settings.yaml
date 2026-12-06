@@ -1,0 +1,11 @@
+settingsctl:
+  fullDiskAccess:
+    - sshd-keygen-wrapper
+  accessibility:
+    - bash
+  loginItems:
+    - Amethyst
+    - Bitwarden
+    - NextDNS
+  # Every deploy, as nix-config's activation; skips when already at the model's mode.
+  scalingInit: true

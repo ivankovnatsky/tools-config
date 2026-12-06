@@ -4,7 +4,7 @@ mgmt:
   nextdns:
     profiles:
       pro: &nextdnsProfile
-        profileFile: templates/nextdns-profile.json
+        profileFile: machines/Ivans-Mac-mini/mgmt/nextdns-profile.json
         apiKeyFile: ${sopsPath:nextdns-api-key}
         profileIdFile: ${sopsPath:nextdns-profile-pro}
         vars:
@@ -31,7 +31,7 @@ mgmt:
         <<: *nextdnsProfile
         profileIdFile: ${sopsPath:nextdns-profile-lgphone}
       a3:
-        profileFile: templates/nextdns-profile.json
+        profileFile: machines/Ivans-Mac-mini/mgmt/nextdns-profile.json
         apiKeyFile: ${sopsPath:nextdns-api-key}
         vars:
           miniIp: ${miniIp}

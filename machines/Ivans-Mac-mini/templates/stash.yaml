@@ -4,4 +4,4 @@ templates:
     path: ${renderedDir}/stash-config.yml
     restartUnits:
       - launchd:com.ivankovnatsky.stash
-    file: templates/stash-config.yml
+    file: machines/Ivans-Mac-mini/home/local/state/tools/secrets/rendered/stash-config.yml

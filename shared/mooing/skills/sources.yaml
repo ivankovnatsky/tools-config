@@ -1,0 +1,27 @@
+skills:
+  sources:
+    pulumi:
+      url: https://github.com/pulumi/agent-skills
+      subdir: pulumi/skills
+    pulumi-maintenance:
+      url: https://github.com/pulumi/agent-skills
+      subdir: package-maintenance/skills
+    gcx:
+      url: https://github.com/grafana/gcx
+      subdir: claude-plugin/skills
+    peekaboo:
+      url: https://github.com/openclaw/Peekaboo
+      subdir: skills
+    obsidian:
+      url: https://github.com/kepano/obsidian-skills
+      subdir: skills
+  enable:
+    - pulumi/*
+    - pulumi-maintenance/pulumi-upgrade-provider
+    - gcx/gcx
+    - peekaboo/peekaboo
+    - obsidian/obsidian-markdown
+    - obsidian/obsidian-bases
+    - obsidian/json-canvas
+    - obsidian/obsidian-cli
+    - obsidian/defuddle

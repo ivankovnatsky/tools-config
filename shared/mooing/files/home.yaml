@@ -1,0 +1,94 @@
+# User files for Mooings-MacBook-Air and Mooings-MacBook-Pro
+# (nix-config: machines/.mooing/home plus the shared home/ modules).
+
+files:
+  - target: ~/.config/fish/conf.d/mooing.fish
+    source: shared/mooing/home/config/fish/conf.d/mooing.fish
+    mode: "0644"
+  - target: ~/.config/shell/mooing.sh
+    source: shared/mooing/home/config/shell/mooing.sh
+    mode: "0644"
+  - target: ~/.config/uv/uv.toml
+    source: shared/mooing/home/config/uv/uv.toml
+    mode: "0644"
+  - target: ~/.config/direnv/lib/mise.sh
+    source: shared/mooing/home/config/direnv/lib/mise.sh
+    mode: "0644"
+  - target: ~/.config/workmux/config.yaml
+    source: shared/mooing/home/config/workmux/config.yaml
+    mode: "0644"
+  - target: ~/.pi/agent/settings.json
+    source: shared/mooing/home/pi/agent/settings.json
+    mode: "0644"
+    backup: false
+  - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
+    source: "shared/mooing/home/Library/Application Support/Firefox/Profiles/default/user.js"
+    mode: "0644"
+  - target: "~/Library/Application Support/Firefox/profiles.ini"
+    source: "shared/darwin/home/Library/Application Support/Firefox/profiles.ini"
+    mode: "0644"
+    backup: false
+  - target: ~/.hammerspoon/init.lua
+    source: shared/mooing/home/hammerspoon/init.lua
+    mode: "0644"
+    onChange: >-
+      pkill -x Hammerspoon; for i in 1 2 3 4 5 6 7 8 9 10; do
+      pgrep -xq Hammerspoon || break; sleep 0.5; done;
+      open -g -a Hammerspoon
+  # Own scripts
+  - target: ${localBin}/terminal-app-profile
+    source: shared/mooing/home/local/bin/terminal-app-profile
+    mode: "0755"
+    onChange: ${localBin}/terminal-app-profile
+  # Voice download as nix-config's piperVoices activation; piper-tts via uv.
+  - target: ${localBin}/piper-uk
+    source: shared/mooing/home/local/bin/piper-uk
+    mode: "0755"
+  - source: ${toolsPath}/packages/aws-profile/aws-profile.sh
+    target: ${localBin}/aws-profile
+    mode: "0755"
+  - source: ${toolsPath}/packages/eat/eat.sh
+    target: ${localBin}/eat
+    mode: "0755"
+  - source: ${toolsPath}/packages/find-grep/find-grep.sh
+    target: ${localBin}/find-grep
+    mode: "0755"
+  - source: ${toolsPath}/packages/ghq-cd/ghq-cd.sh
+    target: ${localBin}/ghq-cd
+    mode: "0755"
+  - source: ${toolsPath}/packages/go-lint-wrapper/go-lint-wrapper.sh
+    target: ${localBin}/go-lint-wrapper
+    mode: "0755"
+  - source: ${toolsPath}/packages/gpg-edit/gpg-edit.sh
+    target: ${localBin}/gpg-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/gwq-merge/gwq-merge.sh
+    target: ${localBin}/gwq-merge
+    mode: "0755"
+  - source: ${toolsPath}/packages/image-meta/image-meta.sh
+    target: ${localBin}/image-meta
+    mode: "0755"
+  - source: ${toolsPath}/packages/kitty-copy/kitty-copy.sh
+    target: ${localBin}/kitty-copy
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-edit-staged/nvim-edit-staged.sh
+    target: ${localBin}/nvim-edit-staged
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-find-edit/nvim-find-edit.sh
+    target: ${localBin}/nvim-find-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/path-copy/path-copy.sh
+    target: ${localBin}/path-copy
+    mode: "0755"
+  - source: ${toolsPath}/packages/reboot/reboot.sh
+    target: ${localBin}/reboot
+    mode: "0755"
+  - source: ${toolsPath}/packages/tac/tac.sh
+    target: ${localBin}/tac
+    mode: "0755"
+  - source: ${toolsPath}/packages/tmux-attach/tmux-attach.sh
+    target: ${localBin}/tmux-attach
+    mode: "0755"
+  - source: ${toolsPath}/packages/torrent-dl/torrent-dl.fish
+    target: ${localBin}/torrent-dl
+    mode: "0755"

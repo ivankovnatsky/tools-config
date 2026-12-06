@@ -2,7 +2,7 @@
 command = "prettier"
 options = ["--write"]
 includes = ["*.yaml", "*.yml"]
-excludes = ["secrets/*", ".sops.yaml", "shared/home/config/amethyst/amethyst.yml"]
+excludes = ["secrets/*", ".sops.yaml", "shared/darwin/home/config/amethyst/amethyst.yml"]
 
 [formatter.rumdl]
 command = "rumdl"

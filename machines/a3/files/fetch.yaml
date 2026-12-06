@@ -1,4 +1,4 @@
-# Downloads for a3; shared/base/fetch.yaml has the ones every machine shares.
+# Downloads for a3; shared/base/files/fetch.yaml has the ones every machine shares.
 # Keys are literal paths: ${vars} are not substituted in them.
 fetch:
   ~/.local/bin/treefmt:

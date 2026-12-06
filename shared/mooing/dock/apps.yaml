@@ -1,0 +1,26 @@
+dock:
+  apps:
+    - /System/Applications/Apps.app
+    - /Applications/Safari.app
+    - /System/Applications/Messages.app
+    - /System/Applications/Calendar.app
+    - /System/Applications/Contacts.app
+    - /System/Applications/iPhone Mirroring.app
+    - /System/Applications/App Store.app
+    - /System/Applications/System Settings.app
+    - spacer
+    - /System/Applications/Utilities/Terminal.app
+    - /System/Applications/Utilities/Activity Monitor.app
+    - /System/Applications/Passwords.app
+    - spacer
+    - /Applications/kitty.app
+    - /Applications/Firefox Developer Edition.app
+    - /Applications/Bitwarden.app
+    - /Applications/Obsidian.app
+    - /Applications/TaskForge.app
+    - /Applications/WhatsApp.app
+    - /Applications/Signal.app
+    - /Applications/Microsoft Teams.app
+    - /Applications/Microsoft Outlook.app
+    - /Applications/Microsoft Excel.app
+    - /Applications/Microsoft Word.app

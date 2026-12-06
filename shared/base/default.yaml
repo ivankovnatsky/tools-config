@@ -1,0 +1,15 @@
+include:
+  - files/fetch.yaml
+  - files/home.yaml
+  - files/system.yaml
+  - gitRepos/repos.yaml
+  - files/links.yaml
+  - packages/user.yaml
+  - templates/home.yaml
+
+stateFile: ~/.local/state/tools/state.json
+
+vars:
+  home: ${env:HOME}
+  homeWorkPath: ${home}
+  toolsPath: ${home}/Sources/github.com/ivankovnatsky/tools

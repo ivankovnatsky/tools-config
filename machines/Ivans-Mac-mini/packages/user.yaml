@@ -1,0 +1,45 @@
+uv:
+  packages:
+    yt-dlp:
+      source: yt-dlp[default,curl-cffi]
+    mlx-whisper: {}
+    # ranger scope.sh xlsx preview.
+    xlsx2csv: {}
+    battery-monitoring:
+      source: git+file://${toolsPath}#subdirectory=packages/battery-monitoring
+      binary: battery-monitoring
+      restartUnits:
+        - launchd:com.ivankovnatsky.battery-monitoring-serve
+        - launchd:com.ivankovnatsky.battery-monitoring-check
+    notifications:
+      source: git+file://${toolsPath}#subdirectory=packages/notifications
+      binary: notifications
+    subs:
+      source: git+file://${toolsPath}#subdirectory=packages/subs
+      binary: subs
+    podservice:
+      source: git+https://github.com/ivankovnatsky/podservice.git
+      binary: podservice
+      restartUnits: [launchd:com.ivankovnatsky.podservice]
+
+go:
+  packages:
+    gatus:
+      source: github.com/TwiN/gatus/v5
+      binary: gatus
+      restartUnits: [launchd:com.ivankovnatsky.gatus]
+    xcaddy:
+      source: github.com/caddyserver/xcaddy/cmd/xcaddy
+      binary: xcaddy
+
+pi:
+  packages:
+    npm:pi-antigravity: {}
+
+curlShell:
+  "https://claude.ai/install.sh":
+    shell: bash
+    uninstall: >-
+      for p in ~/.local/bin/claude ~/.local/share/claude ~/.local/state/claude
+      ~/.cache/claude ~/.claude/downloads; do
+      if [ -e "$p" ] || [ -L "$p" ]; then trash "$p"; fi; done

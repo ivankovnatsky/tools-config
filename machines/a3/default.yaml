@@ -3,7 +3,7 @@
 # Files in machines/a3/ that are not listed below wait for tools sections not
 # built yet, or for a person at the console; each one's header says why.
 include:
-  - ../../shared/base.yaml
+  - ../../shared/base/default.yaml
   - sops/user.yaml
   - templates/dotfiles.yaml
   - templates/rbw.yaml

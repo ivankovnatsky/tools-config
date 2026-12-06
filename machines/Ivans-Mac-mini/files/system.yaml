@@ -1,0 +1,7 @@
+files:
+  - source: shared/base/system/etc/caddy/Caddyfile.template
+    target: /etc/caddy/Caddyfile.template
+    mode: "0644"
+  - source: machines/Ivans-Mac-mini/system/etc/resolver/ts.net
+    target: /etc/resolver/ts.net
+    mode: "0644"

@@ -1,0 +1,42 @@
+files:
+  # launchd jobs and GUI apps read this, not the shell-only UV_* vars.
+  - target: ~/.config/uv/uv.toml
+    source: machines/Ivans-Mac-mini/home/config/uv/uv.toml
+    mode: "0644"
+  - target: ${externalStoragePath}/.local/bin/arch-wiki-sync
+    source: machines/Ivans-Mac-mini/home/local/bin/arch-wiki-sync
+    mode: "0755"
+  # nix-config home/git/default.nix activation.ghAuth (laptops get gh auth
+  # from sops). Failed runs retry next deploy.
+  - target: ~/.local/bin/gh-auth-login
+    source: machines/Ivans-Mac-mini/home/local/bin/gh-auth-login
+    mode: "0755"
+    onChange: ~/.local/bin/gh-auth-login
+  - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
+    source: "machines/Ivans-Mac-mini/home/Library/Application Support/Firefox/Profiles/default/user.js"
+    mode: "0644"
+  - target: "~/Library/Application Support/Firefox/profiles.ini"
+    source: "shared/darwin/home/Library/Application Support/Firefox/profiles.ini"
+    mode: "0644"
+    backup: false
+  - target: ~/.pi/agent/settings.json
+    source: machines/Ivans-Mac-mini/home/pi/agent/settings.json
+    mode: "0644"
+    backup: false
+  - target: ~/.pi/agent/models.json
+    source: machines/Ivans-Mac-mini/home/pi/agent/models.json
+    mode: "0644"
+  - target: ${externalStoragePath}/.opentofu/plugin-cache
+    directory: true
+  - target: ~/.ssh/authorized_keys
+    source: machines/Ivans-Mac-mini/home/ssh/authorized_keys
+    mode: "0600"
+  - target: ${externalStoragePath}/.local/share/caddy/build.env
+    source: machines/Ivans-Mac-mini/home/local/share/caddy/build.env
+    mode: "0644"
+    onChange: >-
+      . ${externalStoragePath}/.local/share/caddy/build.env &&
+      ${goBin}/xcaddy build "$CADDY_VERSION"
+      --with "github.com/caddy-dns/cloudflare@$CADDY_DNS_CLOUDFLARE_VERSION"
+      --output ${externalStoragePath}/.local/bin/caddy
+    restartUnits: [launchd:com.ivankovnatsky.caddy]

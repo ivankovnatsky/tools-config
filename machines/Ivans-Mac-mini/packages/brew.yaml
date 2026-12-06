@@ -1,0 +1,36 @@
+brew:
+  brews:
+    - autossh
+    - name: dnsmasq
+      restartUnits: [launchd:com.ivankovnatsky.dnsmasq]
+    - name: forgejo
+      restartUnits: [launchd:com.ivankovnatsky.forgejo]
+    - name: mailpit
+      restartUnits: [launchd:com.ivankovnatsky.mailpit]
+    - make
+    - name: miniserve
+      restartUnits: [launchd:com.ivankovnatsky.miniserve]
+    - name: navidrome
+      restartUnits: [launchd:com.ivankovnatsky.navidrome]
+    # ranger scope.sh previews: odt2txt, 7zz (sevenzip), gstat (coreutils).
+    - odt2txt
+    - name: rabbitmq
+      restartUnits: [launchd:com.ivankovnatsky.rabbitmq]
+    - sevenzip
+    - name: stubby
+      restartUnits: [launchd:com.ivankovnatsky.stubby]
+    - name: syncthing
+      restartUnits: [launchd:com.ivankovnatsky.syncthing]
+    - name: tailscale
+      restartUnits: [launchd:com.tailscale.tailscaled]
+    - name: transmission-cli
+      restartUnits: [launchd:com.ivankovnatsky.transmission]
+    - unison
+    # arch-wiki-sync: bsdtar runs zstd for .pkg.tar.zst.
+    - zstd
+  casks:
+    - name: jellyfin
+      restartUnits: [launchd:com.ivankovnatsky.jellyfin]
+    - losslessswitcher
+    - mullvad-vpn
+    - silicon-labs-vcp-driver

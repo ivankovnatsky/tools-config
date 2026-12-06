@@ -9,7 +9,7 @@ files:
     source: machines/a3/home/pi/agent/models.json
     mode: "0644"
   - target: ~/.grok/config.toml
-    source: shared/home/grok/config.toml
+    source: shared/base/home/grok/config.toml
     mode: "0644"
   - target: ~/.gnupg/gpg-agent.conf
     source: machines/a3/home/gnupg/gpg-agent.conf
@@ -20,7 +20,7 @@ files:
     mode: "0644"
   # dotfiles puts config.nu where macOS nushell reads it.
   - target: ~/.config/nushell/config.nu
-    source: dotfiles/Library/Application Support/nushell/config.nu
+    source: shared/base/home/Library/Application Support/nushell/config.nu
     mode: "0644"
   - target: ~/.ssh/authorized_keys
     source: machines/a3/home/ssh/authorized_keys

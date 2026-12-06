@@ -1,0 +1,43 @@
+# Shared by Mooings-MacBook-Air and Mooings-MacBook-Pro
+# (nix-config: machines/.mooing). Host files set hostName.
+include:
+  - packages/user.yaml
+  - packages/brew.yaml
+  - sops/user.yaml
+  - files/fetch.yaml
+  - files/home.yaml
+  - files/links.yaml
+  - skills/sources.yaml
+  - templates/home.yaml
+  - launchd/battery-charge-limit.yaml
+  - launchd/brctl-download-notes.yaml
+  - launchd/dns-reset.yaml
+  - launchd/nextdns-mgmt-mooing.yaml
+  - launchd/qmd-update.yaml
+  - launchd/quit-mac-mouse-fix.yaml
+  - launchd/reposync.yaml
+  - launchd/settings-daemon.yaml
+  - launchd/sops-secrets.yaml
+  - launchd/syncthing.yaml
+  - launchd/xattr-pin-notes.yaml
+  - mgmt/nextdns.yaml
+  - defaults/settings.yaml
+  - dock/apps.yaml
+  - settingsctl/settings.yaml
+  - users/mooing.yaml
+
+vars:
+  localBin: ${home}/.local/bin
+  uvBin: ${localBin}
+  npmBin: ${home}/.npm/bin
+  goBin: ${home}/.go/bin
+
+paths:
+  uvBin: ${uvBin}
+  uvToolDir: ${home}/.local/share/uv/tools
+  npmBin: ${npmBin}
+  goPath: ${home}/.go
+  goBin: ${goBin}
+  cargoHome: ${home}/.cargo
+  # cargo bins go next to uv tools, so .cargo/bin stays off PATH.
+  cargoRoot: ${home}/.local

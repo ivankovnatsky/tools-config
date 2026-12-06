@@ -1,7 +1,7 @@
 templates:
   forgejo-credential-helper:
     path: ~/.local/bin/forgejo-credential-helper
-    file: templates/forgejo-credential-helper.sh
+    file: shared/base/home/local/bin/forgejo-credential-helper
     mode: "0755"
   # Optional include of ~/.config/git/config; git ignores it when absent.
   forgejo-git-credential:
