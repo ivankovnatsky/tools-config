@@ -1,0 +1,4 @@
+npm:
+  packages:
+    hunkdiff:
+      binary: hunk

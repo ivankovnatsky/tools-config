@@ -1,0 +1,4 @@
+files:
+  - target: ~/.config/hunk/config.toml
+    source: shared/darwin/home/dotfiles/config/hunk/config.toml
+    mode: "0644"
