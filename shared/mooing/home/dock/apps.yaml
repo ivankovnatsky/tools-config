@@ -3,6 +3,7 @@ dock:
     - /System/Applications/Apps.app
     - /Applications/Safari.app
     - /System/Applications/Messages.app
+    - /System/Applications/Mail.app
     - /System/Applications/Calendar.app
     - /System/Applications/Contacts.app
     - /System/Applications/iPhone Mirroring.app
