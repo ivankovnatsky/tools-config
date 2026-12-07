@@ -29,6 +29,7 @@ brew:
     # arch-wiki-sync: bsdtar runs zstd for .pkg.tar.zst.
     - zstd
   casks:
+    - google-chrome
     - name: jellyfin
       restartUnits: [launchd:com.ivankovnatsky.jellyfin]
     - losslessswitcher

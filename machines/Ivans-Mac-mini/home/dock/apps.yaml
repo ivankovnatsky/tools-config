@@ -20,6 +20,7 @@ dock:
     - spacer
     - /Applications/kitty.app
     - /Applications/Firefox Developer Edition.app
+    - /Applications/Google Chrome.app
     - /Applications/Bitwarden.app
     - /Applications/Obsidian.app
     - /Applications/TaskForge.app
