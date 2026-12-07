@@ -31,6 +31,9 @@ brew:
     - mise
     - openclaw/tap/peekaboo
     - raine/workmux/workmux
+    # A new major comes in as a dependency, left unlinked behind the old one.
+    - name: python
+      link: overwrite
     - python-yq
     - syncthing
     - vals
