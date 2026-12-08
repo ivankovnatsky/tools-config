@@ -1,0 +1,10 @@
+templates:
+  mise:
+    path: ~/.config/mise/config.toml
+    format: toml
+    mode: "0644"
+    content:
+      settings:
+        trusted_config_paths:
+          - ${home}/Sources
+          - ${home}/Worktrees

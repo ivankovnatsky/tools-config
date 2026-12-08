@@ -1,0 +1,13 @@
+templates:
+  rbw-config:
+    path: ~/Library/Application Support/rbw/config.json
+    format: json
+    mode: "0600"
+    content:
+      email: ${sops:rbw-email}
+      # rbw derives /api, /identity and /notifications from base_url.
+      base_url: https://vault.${sops:rbw-server}
+      ui_url: https://vault.${sops:rbw-server}
+      lock_timeout: 2419200
+      sync_interval: 3600
+      pinentry: /opt/homebrew/bin/pinentry-tty

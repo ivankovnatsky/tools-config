@@ -1,0 +1,26 @@
+templates:
+  reposync-config:
+    path: ~/.config/reposync/config.json
+    format: json
+    content:
+      alertRepeatSeconds: 10800
+      repositories:
+        - path: ${home}/Sources/github.com/ivankovnatsky/nix-config
+          remote: origin
+          remoteUrl: https://github.com/ivankovnatsky/nix-config.git
+          branch: main
+        - path: ${home}/Sources/github.com/ivankovnatsky/tools
+          remote: origin
+          remoteUrl: https://github.com/ivankovnatsky/tools.git
+          branch: main
+        - path: ${home}/Sources/github.com/ivankovnatsky/tools-config
+          remote: origin
+          remoteUrl: https://github.com/ivankovnatsky/tools-config.git
+          branch: main
+        # Shared between the laptops through a git bundle on iCloud Drive.
+        # Nothing is tracked until force-added.
+        - path: ${home}
+          remote: icloud
+          branch: main
+          bundleFile: ${home}/Library/Mobile Documents/com~apple~CloudDocs/Data/GitSync/home/home.bundle
+          gitignore: ["*"]

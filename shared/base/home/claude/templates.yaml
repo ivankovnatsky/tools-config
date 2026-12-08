@@ -1,0 +1,8 @@
+templates:
+  claude-settings:
+    path: ~/.claude/settings.json
+    file: shared/base/home/dotfiles/claude/settings.json
+    mode: "0644"
+    backup: false
+    # Disabled: Claude writes sensitive data here (e.g. autoMode), so the live file is edited locally.
+    skip: true

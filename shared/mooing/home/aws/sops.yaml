@@ -1,0 +1,9 @@
+sops:
+  secrets:
+    aws-sso-id: { key: aws/ssoId }
+    aws-region: { key: aws/region }
+    aws-role: { key: aws/role }
+    aws-account1: { key: aws/account1 }
+    aws-account2: { key: aws/account2 }
+    aws-profile1: { key: aws/profile1 }
+    aws-profile2: { key: aws/profile2 }

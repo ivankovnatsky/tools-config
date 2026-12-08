@@ -1,0 +1,5 @@
+sops:
+  secrets:
+    git-name: { key: git/name }
+    git-email: { key: git/email }
+    gh-host: { key: gh/host }

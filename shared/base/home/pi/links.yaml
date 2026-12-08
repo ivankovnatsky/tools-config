@@ -1,4 +1,3 @@
-# Links every machine shares.
 links:
   - source: ~/.codex/AGENTS.md
     target: ~/.pi/agent/AGENTS.md

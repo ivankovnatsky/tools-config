@@ -1,0 +1,10 @@
+# Mooing secrets (separate identity; see the secrets/mooing.yaml rule in
+# .sops.yaml). Decrypted with the user SSH key.
+sops:
+  age:
+    sshKeyPaths: [~/.ssh/id_ed25519]
+    generateSshKey: true
+  secretsDir: ${secretsDir}
+  defaultSopsFile: ${toolsConfigPath}/secrets/mooing.yaml
+  secrets:
+    anthropic-api-key: { key: anthropicApiKey }

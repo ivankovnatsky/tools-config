@@ -1,0 +1,5 @@
+templates:
+  gwq:
+    path: ~/.config/gwq/config.toml
+    file: shared/base/home/dotfiles/config/gwq/config.toml
+    mode: "0644"

@@ -1,0 +1,4 @@
+sops:
+  secrets:
+    rbw-email: { key: rbw/email }
+    rbw-server: { key: rbw/server }

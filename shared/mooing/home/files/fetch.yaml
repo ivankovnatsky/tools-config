@@ -1,12 +1,4 @@
 fetch:
-  ~/.local/bin/rbw-fzf:
-    url: https://raw.githubusercontent.com/doy/rbw/1.15.0/bin/rbw-fzf
-    sha256: a0328919dbbdb3c3a2431643a5b64a53914befcf25efb0fc489b33eee46d2f7b
-    mode: "0755"
-  ~/.local/bin/git-credential-rbw:
-    url: https://raw.githubusercontent.com/doy/rbw/1.15.0/bin/git-credential-rbw
-    sha256: 0207c0da6385d16ec307848bc8e01fc09c497e37700340596e5177a8ca558920
-    mode: "0755"
   "~/Library/Application Support/Firefox/Profiles/default/extensions/{446900e4-71c2-419f-a6a7-df9c091e268b}.xpi":
     url: https://addons.mozilla.org/firefox/downloads/file/5125667/bitwarden_password_manager-2026.10.0.xpi
     sha256: a25e02e961f4ffcecda12584f32f1993102ad7509e9ca84582e5287109f5bd20
@@ -32,11 +24,3 @@ fetch:
     install: |
       tar -xzf "$src"
       mv secrets "$out"
-  # nix-config overlays/nextdns-app pins 2.1.4; the cask auto-updates.
-  /Applications/NextDNS.app:
-    url: https://storage.googleapis.com/nextdns_macos/NextDNS-2.1.4.dmg
-    sha256: ae70a9e39ece8a699e8d1546c814caecb7856c1b0d98b0343101c2889204f6c4
-    install: |
-      hdiutil attach -nobrowse -readonly -mountpoint "$tmp/mnt" "$src"
-      trap 'hdiutil detach "$tmp/mnt" >/dev/null' EXIT
-      ditto "$tmp/mnt/NextDNS.app" "$out"

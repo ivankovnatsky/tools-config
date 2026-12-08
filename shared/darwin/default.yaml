@@ -14,9 +14,9 @@ include:
   - home/dock/others.yaml
   - home/settingsctl/settings.yaml
   - system/settingsctl/settings.yaml
-  - home/plist/mac-mouse-fix.yaml
+  - home/mac-mouse-fix/plist.yaml
   - home/launchd/label-prefix.yaml
-  - home/launchd/xattr-pin-notes.yaml
+  - home/icloud/launchd.yaml
   - home/settings.yaml
 
 # Cutover from nix-darwin (tools' nixDarwin section): boots out

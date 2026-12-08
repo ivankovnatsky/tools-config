@@ -1,0 +1,4 @@
+sops:
+  secrets:
+    nextdns-api-key: { key: nextDNS/apiKey }
+    nextdns-profile-mooing: { key: nextDNS/profileId }

@@ -1,0 +1,22 @@
+files:
+  - target: ~/.config/kitty/quick-access-terminal.conf
+    source: shared/base/home/dotfiles/config/kitty/quick-access-terminal.conf
+    mode: "0644"
+  - target: ~/.config/kitty/dark-theme.auto.conf
+    source: shared/base/home/dotfiles/config/kitty/dark-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/light-theme.auto.conf
+    source: shared/base/home/dotfiles/config/kitty/light-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/no-preference-theme.auto.conf
+    source: shared/base/home/dotfiles/config/kitty/no-preference-theme.auto.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/default.conf
+    source: shared/base/home/dotfiles/config/kitty/themes/default.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/GitHub_Light.conf
+    source: shared/base/home/dotfiles/config/kitty/themes/GitHub_Light.conf
+    mode: "0644"
+  - target: ~/.config/kitty/themes/Tokyo_Night_Moon.conf
+    source: shared/base/home/dotfiles/config/kitty/themes/Tokyo_Night_Moon.conf
+    mode: "0644"

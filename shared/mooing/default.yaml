@@ -1,27 +1,42 @@
 # Shared by Mooings-MacBook-Air and Mooings-MacBook-Pro
 # (nix-config: machines/.mooing). Host files set hostName.
 include:
+  - home/sops/sops.yaml
+  - home/sops/launchd.yaml
+  - home/agent-sessions/templates.yaml
+  - home/aws/sops.yaml
+  - home/aws/templates.yaml
+  - home/battery/launchd.yaml
+  - system/dns/launchd.yaml
+  - home/env/templates.yaml
+  - home/ghorg/templates.yaml
+  - home/git/sops.yaml
+  - home/git/templates.yaml
+  - home/icloud/launchd.yaml
+  - home/kitty/templates.yaml
+  - home/mac-mouse-fix/launchd.yaml
+  - home/mise/templates.yaml
+  - home/nextdns/sops.yaml
+  - home/nextdns/fetch.yaml
+  - home/nextdns/launchd.yaml
+  - home/nextdns/mgmt.yaml
+  - home/qmd/launchd.yaml
+  - home/rbw/sops.yaml
+  - home/rbw/fetch.yaml
+  - home/rbw/templates.yaml
+  - home/reposync/templates.yaml
+  - home/reposync/launchd.yaml
+  - home/settings-daemon/launchd.yaml
+  - home/syncthing/launchd.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml
   - home/packages/go.yaml
   - home/packages/brew.yaml
-  - home/sops/user.yaml
   - home/files/fetch.yaml
   - home/files/home.yaml
   - home/files/links.yaml
   - home/skills/sources.yaml
   - home/templates/home.yaml
-  - home/launchd/battery-charge-limit.yaml
-  - home/launchd/brctl-download-notes.yaml
-  - system/launchd/dns-reset.yaml
-  - home/launchd/nextdns-mgmt-mooing.yaml
-  - home/launchd/qmd-update.yaml
-  - home/launchd/quit-mac-mouse-fix.yaml
-  - home/launchd/reposync.yaml
-  - home/launchd/settings-daemon.yaml
-  - home/launchd/sops-secrets.yaml
-  - home/launchd/syncthing.yaml
-  - home/mgmt/nextdns.yaml
   - home/defaults/settings.yaml
   - system/defaults/settings.yaml
   - home/dock/apps.yaml

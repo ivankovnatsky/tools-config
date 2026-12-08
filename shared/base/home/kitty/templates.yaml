@@ -1,0 +1,6 @@
+templates:
+  # Host kitty.conf files include it and add their own settings.
+  kitty-common:
+    path: ~/.config/kitty/common.conf
+    file: shared/base/home/dotfiles/config/kitty/common.conf
+    mode: "0644"

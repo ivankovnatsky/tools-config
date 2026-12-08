@@ -16,7 +16,7 @@ defaults:
     # Stop Outlook adding its "Get Outlook for Mac" signature by default.
     com.microsoft.Outlook:
       DisableDefaultAppSignature: true
-    # Keep the pinned 2.1.4 (home/files/fetch.yaml): tools replaces a self-updated app.
+    # Keep the pinned 2.1.4 (home/nextdns/fetch.yaml): tools replaces a self-updated app.
     io.nextdns.NextDNSMac:
       SUEnableAutomaticChecks: false
       SUAutomaticallyUpdate: false

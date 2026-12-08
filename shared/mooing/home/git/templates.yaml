@@ -1,0 +1,20 @@
+templates:
+  # Mooing identity for GHE repos, GitHub identity (git/common) elsewhere.
+  git-identity:
+    path: ${renderedDir}/git-identity
+    mode: "0400"
+    content: |
+      [user]
+        name = ${sops:git-name}
+        email = ${sops:git-email}
+        signingKey = ${sops:git-email}
+  # Read after ~/.config/git/config; the GHE host is a secret.
+  gitconfig:
+    path: ~/.gitconfig
+    mode: "0600"
+    content: |
+      [credential "https://${sops:gh-host}"]
+        helper =
+        helper = /opt/homebrew/bin/gh auth git-credential
+      [includeIf "gitdir:~/Sources/${sops:gh-host}/"]
+        path = ${renderedDir}/git-identity

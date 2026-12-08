@@ -1,9 +1,14 @@
 include:
   - home/files/fetch.yaml
   - home/files/home.yaml
+  - home/kitty/files.yaml
+  - home/kitty/templates.yaml
   - system/files/system.yaml
   - home/gitRepos/repos.yaml
-  - home/files/links.yaml
+  - home/pi/links.yaml
+  - home/pi/templates.yaml
+  - home/claude/templates.yaml
+  - home/gwq/templates.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml
   - home/templates/home.yaml

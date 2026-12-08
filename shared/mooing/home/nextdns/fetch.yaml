@@ -1,0 +1,9 @@
+fetch:
+  # nix-config overlays/nextdns-app pins 2.1.4; the cask auto-updates.
+  /Applications/NextDNS.app:
+    url: https://storage.googleapis.com/nextdns_macos/NextDNS-2.1.4.dmg
+    sha256: ae70a9e39ece8a699e8d1546c814caecb7856c1b0d98b0343101c2889204f6c4
+    install: |
+      hdiutil attach -nobrowse -readonly -mountpoint "$tmp/mnt" "$src"
+      trap 'hdiutil detach "$tmp/mnt" >/dev/null' EXIT
+      ditto "$tmp/mnt/NextDNS.app" "$out"
