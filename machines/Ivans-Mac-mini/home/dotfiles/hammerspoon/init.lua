@@ -195,15 +195,13 @@ local function cpuPct()
   return pct((busy - prev.busy) / (all - prev.all) * 100)
 end
 
--- Activity Monitor's Cached Files, Swap Used.
+-- Activity Monitor's Swap Used.
 local function memStats()
-  local v = hs.host.vmStat()
   local function gb(bytes)
     return string.format("%.1fGB", bytes / 2^30)
   end
-  local cached = (v.fileBackedPages + v.pagesPurgeable) * v.pageSize
   local swap = tonumber(hs.execute("/usr/sbin/sysctl -n vm.swapusage"):match("used = ([%d.]+)M"))
-  return table.concat({ gb(cached), swap and gb(swap * 2^20) or "–" }, ", ")
+  return swap and gb(swap * 2^20) or "–"
 end
 
 local function netRates()
