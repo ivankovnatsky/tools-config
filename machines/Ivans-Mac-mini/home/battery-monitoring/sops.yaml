@@ -3,8 +3,3 @@ sops:
     battery-monitoring-email: { key: anker/email }
     battery-monitoring-password: { key: anker/password }
     battery-monitoring-country: { key: anker/country }
-    battery-monitoring-discord-webhook:
-      key: discord/webhooks/notifications
-      restartUnits:
-        - launchd:com.ivankovnatsky.battery-monitoring-serve
-        - launchd:com.ivankovnatsky.battery-monitoring-check

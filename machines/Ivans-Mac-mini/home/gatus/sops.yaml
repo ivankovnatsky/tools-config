@@ -1,3 +1,0 @@
-sops:
-  secrets:
-    discord-webhook-gatus: { key: discord/webhooks/notifications }

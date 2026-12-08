@@ -27,7 +27,6 @@ include:
   - home/forgejo/templates.yaml
   - home/forgejo/launchd.yaml
   - home/forgejo/mgmt.yaml
-  - home/gatus/sops.yaml
   - home/gatus/templates.yaml
   - home/gatus/launchd.yaml
   - home/ghorg/templates.yaml

@@ -14,7 +14,9 @@ sops:
         - launchd:com.ivankovnatsky.caddy
         - launchd:com.ivankovnatsky.mailpit
     discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
-    discord-webhook-notifications: { key: discord/webhooks/notifications }
-    weather-label: { key: weather/label }
-    weather-id: { key: weather/id }
+    discord-webhook-notifications:
+      key: discord/webhooks/notifications
+      restartUnits:
+        - launchd:com.ivankovnatsky.battery-monitoring-serve
+        - launchd:com.ivankovnatsky.battery-monitoring-check
     youtube-client-secret: { key: youtube/clientSecret }

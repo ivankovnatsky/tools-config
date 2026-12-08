@@ -18,7 +18,7 @@ templates:
         default-sort-by: group
       alerting:
         discord:
-          webhook-url: ${sops:discord-webhook-gatus}
+          webhook-url: ${sops:discord-webhook-notifications}
           default-alert:
             enabled: true
             failure-threshold: 3
