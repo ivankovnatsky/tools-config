@@ -59,15 +59,19 @@ defaults:
       ShowStandaloneTabBar: true
     com.apple.Safari.SandboxBroker:
       AlwaysPromptForDownloadFolder: true
-    # Unmanaged Macs may ignore some policies (force-install too); check chrome://policy.
+    # User-domain prefs are recommended-level policy; without MDM Chrome drops sensitive ones; check chrome://policy.
     com.google.Chrome:
       BrowserSignin: 0
+      DefaultBrowserSettingEnabled: false
       DefaultNotificationsSetting: 2
-      # Claude (Anthropic).
+      # Claude (Anthropic), Bitwarden.
       ExtensionInstallForcelist:
         - fcoeoabgfenejglbffodgkkbkcdhcgfn;https://clients2.google.com/service/update2/crx
+        - nngceckbapebfimnlniiiahkandclblb;https://clients2.google.com/service/update2/crx
       HardwareAccelerationModeEnabled: true
+      MetricsReportingEnabled: false
       PasswordManagerEnabled: false
+      PromotionsEnabled: false
       RestoreOnStartup: 1
       SearchSuggestEnabled: false
       SpellcheckEnabled: true

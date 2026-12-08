@@ -25,3 +25,17 @@ files:
   - target: ~/Screenshots
     directory: true
     mode: "0755"
+  # Sentinel skips the first-run dialog (default browser, usage stats); policies can't without MDM.
+  - target: "~/Library/Application Support/Google/Chrome/First Run"
+    source: "shared/darwin/home/dotfiles/Library/Application Support/Google/Chrome/First Run"
+    mode: "0644"
+    once: true
+  # Forcelist is ignored without MDM; external extensions install after one prompt in Chrome.
+  # Claude (Anthropic).
+  - target: "~/Library/Application Support/Google/Chrome/External Extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json"
+    source: "shared/darwin/home/dotfiles/Library/Application Support/Google/Chrome/External Extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json"
+    mode: "0644"
+  # Bitwarden.
+  - target: "~/Library/Application Support/Google/Chrome/External Extensions/nngceckbapebfimnlniiiahkandclblb.json"
+    source: "shared/darwin/home/dotfiles/Library/Application Support/Google/Chrome/External Extensions/nngceckbapebfimnlniiiahkandclblb.json"
+    mode: "0644"
