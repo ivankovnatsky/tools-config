@@ -1,0 +1,13 @@
+templates:
+  # Optional include of ~/.config/git/config; git ignores it when absent.
+  # Delta stays for blame and `git add -p`: hunk passes those through uncolored.
+  hunk-git-pager:
+    path: ~/.config/git/hunk
+    content: |
+      [core]
+      	pager = "LESS=R ${npmBin}/hunk pager"
+      [pager]
+      	diff = "LESS=R ${npmBin}/hunk pager"
+      	log = "LESS=R ${npmBin}/hunk pager"
+      	show = "LESS=R ${npmBin}/hunk pager"
+    mode: "0644"
