@@ -22,6 +22,7 @@ brew:
     - hyperfine
     - jira-cli
     - k9s
+    - kor
     - krew
     - kubecolor
     - kubectx
