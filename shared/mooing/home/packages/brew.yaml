@@ -40,6 +40,7 @@ brew:
     - wireguard-tools
   casks:
     - coconutbattery
+    - google-chrome
     - microsoft-teams
     - session-manager-plugin
     - signal
