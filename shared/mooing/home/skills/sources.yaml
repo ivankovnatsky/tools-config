@@ -15,6 +15,39 @@ skills:
     obsidian:
       url: https://github.com/kepano/obsidian-skills
       subdir: skills
+    aws-core:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: plugins/aws-core/skills
+    aws-analytics:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/analytics-skills
+    aws-billing:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/aws-billing-and-cost-management-skills
+    aws-database:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/database-skills
+    aws-ec2:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/ec2-skills
+    aws-end-user-computing:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/end-user-computing-skills
+    aws-networking:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/networking-and-content-delivery-skills
+    aws-operations:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/operations-skills
+    aws-security-identity:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/security-and-identity-skills
+    aws-serverless:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/serverless-skills
+    aws-storage:
+      url: https://github.com/aws/agent-toolkit-for-aws
+      subdir: skills/specialized-skills/storage-skills
   enable:
     - pulumi/*
     - pulumi-maintenance/pulumi-upgrade-provider
@@ -25,3 +58,24 @@ skills:
     - obsidian/json-canvas
     - obsidian/obsidian-cli
     - obsidian/defuddle
+    - aws-core/aws-compute
+    - aws-core/aws-containers
+    - aws-core/aws-database
+    - aws-core/aws-iam
+    - aws-core/aws-investigation
+    - aws-core/aws-security
+    - aws-core/aws-serverless
+    - aws-core/aws-storage
+    - aws-core/aws-well-architected-review
+    - aws-core/launch-with-aws
+    - aws-core/signing-in-to-aws
+    - aws-analytics/*
+    - aws-billing/*
+    - aws-database/*
+    - aws-ec2/*
+    - aws-end-user-computing/*
+    - aws-networking/*
+    - aws-operations/*
+    - aws-security-identity/*
+    - aws-serverless/*
+    - aws-storage/*
