@@ -12,6 +12,3 @@
 
 [pager]
 	blame = "/usr/bin/delta"
-	diff = "/usr/bin/delta"
-	log = "/usr/bin/delta"
-	show = "/usr/bin/delta"

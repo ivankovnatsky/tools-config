@@ -10,9 +10,6 @@ include:
   - system/files/system.yaml
   - home/gitRepos/repos.yaml
   - home/skills/qmd.yaml
-  - home/hunk/npm.yaml
-  - home/hunk/files.yaml
-  - home/hunk/templates.yaml
   - home/defaults/settings.yaml
   - home/dock/others.yaml
   - home/settingsctl/settings.yaml

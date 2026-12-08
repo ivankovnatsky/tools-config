@@ -1,0 +1,4 @@
+files:
+  - target: ~/.config/hunk/config.toml
+    source: shared/base/home/dotfiles/config/hunk/config.toml
+    mode: "0644"

@@ -7,4 +7,7 @@ include:
   - home/packages/common.yaml
   - home/packages/uv.yaml
   - home/templates/home.yaml
+  - home/hunk/npm.yaml
+  - home/hunk/files.yaml
+  - home/hunk/templates.yaml
   - home/settings.yaml
