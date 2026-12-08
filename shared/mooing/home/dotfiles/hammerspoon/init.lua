@@ -16,6 +16,7 @@ hs.fnutils.each({
   { key = "1", app = "Finder" },
   { key = "2", app = "kitty" },
   { key = "3", app = "Firefox Developer Edition" },
+  { key = "4", app = "Google Chrome" },
   { key = "9", app = "System Settings" }
 }, function(object)
   hs.hotkey.bind(mash, object.key, function()
