@@ -14,7 +14,6 @@ sops:
     miniserve-username: { key: miniserve/mini/username }
     miniserve-password: { key: miniserve/mini/password }
     discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
-    discord-webhook-notifications: { key: discord/webhooks/notifications }
     weather-label: { key: weather/label }
     weather-id: { key: weather/id }
     youtube-client-secret: { key: youtube/clientSecret }
