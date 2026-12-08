@@ -1,7 +1,5 @@
-# Not included from machines/a3/default.yaml yet: goes live with the a3
-# systemd units (system/systemd/base.yaml). Entries merge into the `templates`
-# section and render root:root into /etc/credstore from system/sops/credstore.yaml
-# secrets.
+# Not included from machines/a3/default.yaml yet: root credstore entries, live
+# with system/credstore/sops.yaml (see its header).
 templates:
   stubby.yml:
     path: /etc/credstore/stubby.yml
@@ -34,11 +32,3 @@ templates:
       dhcp-option=option:domain-search,${sops:credstore-external-domain}
       address=/${sops:credstore-external-domain}/${a3Ip}
       mx-host=${sops:credstore-external-domain},${sops:credstore-external-domain},10
-  open-webui.env:
-    path: /etc/credstore/open-webui.env
-    mode: "0600"
-    restartUnits: [systemd:open-webui.service]
-    content: |
-      WEBUI_URL=https://openwebui.${sops:credstore-external-domain}
-      # Here, not in Environment=: it must override /etc/open-webui/environment.
-      OLLAMA_BASE_URL=http://127.0.0.1:11434

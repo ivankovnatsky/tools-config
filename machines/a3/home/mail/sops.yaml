@@ -1,0 +1,4 @@
+sops:
+  secrets:
+    mail-icloud-address: { key: mail/iCloud/address }
+    mail-icloud-app-password: { key: mail/iCloud/appPassword }

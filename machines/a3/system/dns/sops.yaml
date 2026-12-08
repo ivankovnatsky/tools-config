@@ -1,0 +1,19 @@
+# Not included from machines/a3/default.yaml yet: root credstore entries, live
+# with system/credstore/sops.yaml (see its header).
+sops:
+  secrets:
+    nextdns-endpoint-a3:
+      key: nextDNS/a3/dotHostname
+      path: /etc/credstore/nextdns-endpoint-a3
+      mode: "0600"
+      restartUnits: [systemd:stubby.service]
+    nextdns-server-a3-1:
+      key: nextDNS/a3/IPs/0
+      path: /etc/credstore/nextdns-server-a3-1
+      mode: "0600"
+      restartUnits: [systemd:stubby.service]
+    nextdns-server-a3-2:
+      key: nextDNS/a3/IPs/1
+      path: /etc/credstore/nextdns-server-a3-2
+      mode: "0600"
+      restartUnits: [systemd:stubby.service]

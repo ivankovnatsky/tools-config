@@ -1,5 +1,5 @@
 # Not included from machines/a3/default.yaml: the AUR immich packages are built by
-# hand (system/packages/pacman.yaml) and need system/systemd/postgresql.yaml.
+# hand (system/packages/pacman.yaml) and need system/postgresql/systemd.yaml.
 systemd:
   system:
     # Media stays at nix-config's /storage/data/photos.

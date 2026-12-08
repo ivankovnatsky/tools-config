@@ -1,5 +1,5 @@
 # Not included from machines/a3/default.yaml: append to system/files/system.yaml once
-# system/systemd/dns.yaml (dnsmasq, stubby) and system/templates/credstore.yaml
+# system/dns/systemd.yaml (dnsmasq, stubby) and system/dns/templates.yaml
 # (dnsmasq-domain.conf, stubby.yml) are live. Earlier, resolved would point
 # at a dnsmasq that is not running, and dnsmasq exits without its included
 # file: no DNS after boot.

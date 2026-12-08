@@ -1,6 +1,6 @@
 # Not included from machines/a3/default.yaml: stubby.yml and dnsmasq-domain.conf come
-# from root templates (system/templates/credstore.yaml), and /etc/dnsmasq.conf waits
-# in system/files/dns.yaml.
+# from root templates (system/dns/templates.yaml), and /etc/dnsmasq.conf waits
+# in system/dns/files.yaml.
 systemd:
   system:
     stubby.service:

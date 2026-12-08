@@ -1,7 +1,7 @@
 # Not included from machines/a3/default.yaml yet: the a3 systemd units go live
 # together. Shape: mappings render to INI sections, a list repeats the key, "" first resets it.
-# Credentials come from /etc/credstore (system/sops/credstore.yaml,
-# system/templates/credstore.yaml) via LoadCredential=, readable as
+# Credentials come from /etc/credstore (system/credstore/sops.yaml,
+# system/*/templates.yaml) via LoadCredential=, readable as
 # $CREDENTIALS_DIRECTORY or %d.
 systemd:
   system:

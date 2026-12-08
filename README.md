@@ -14,10 +14,10 @@ targets under `/`). The layer's tools settings (`vars`, `paths`, `env`,
 each, section config sits in dirs named after the section (`files/`,
 `packages/`, `templates/`, `sops/`, `launchd/` or `systemd/`, `defaults/`, ...;
 brew and `mgmt/` run as the user so they sit under `home/`, `users/` under
-`system/`). `shared/` and `machines/Ivans-Mac-mini` use the tool layout: a
-dir per tool or topic holding one file per section it needs (`system/caddy/`
-has `files.yaml`, `launchd.yaml`, `sops.yaml`; `home/media/` the arr apps and
-transmission), like nix-config modules. A tool with both scopes gets
+`system/`). `shared/`, `machines/Ivans-Mac-mini` and `machines/a3` use the tool
+layout: a dir per tool or topic holding one file per section it needs
+(`system/caddy/` has `files.yaml`, `launchd.yaml`, `sops.yaml`; `home/media/`
+the arr apps and transmission), like nix-config modules. A tool with both scopes gets
 `home/<tool>/` and `system/<tool>/`. Plain lists and one-offs stay in section
 dirs (`home/packages/`, `home/files/`, `home/defaults/`, ...).
 Files the layer deploys live in `home/dotfiles/` (mirrors `~`) and

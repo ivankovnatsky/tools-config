@@ -4,14 +4,24 @@
 # built yet, or for a person at the console; each one's header says why.
 include:
   - ../../shared/base/default.yaml
-  - home/sops/user.yaml
+  - home/sops/sops.yaml
+  - home/env/templates.yaml
+  - home/firefox/fetch.yaml
+  - home/forgejo/sops.yaml
+  - home/forgejo/templates.yaml
+  - home/ghorg/templates.yaml
+  - home/kitty/templates.yaml
+  - home/mail/sops.yaml
+  - home/mail/templates.yaml
+  - system/open-webui/systemd.yaml
+  - home/plasma/ini.yaml
+  - home/rbw/templates.yaml
+  - home/reposync/sops.yaml
+  - home/reposync/templates.yaml
+  - home/steam/templates.yaml
+  - home/syncthing/sops.yaml
+  - home/syncthing/mgmt.yaml
   - home/templates/dotfiles.yaml
-  - home/templates/rbw.yaml
-  - home/templates/ghorg.yaml
-  - home/templates/reposync.yaml
-  - home/templates/mail.yaml
-  - home/templates/steam.yaml
-  - home/templates/forgejo.yaml
   - system/packages/pacman.yaml
   - home/packages/common.yaml
   - home/packages/npm.yaml
@@ -21,8 +31,5 @@ include:
   - home/files/fetch.yaml
   - home/files/home.yaml
   - system/files/system.yaml
-  - system/systemd/open-webui.yaml
   - system/users/ivan.yaml
-  - home/mgmt/syncthing.yaml
-  - home/ini/plasma.yaml
   - home/settings.yaml

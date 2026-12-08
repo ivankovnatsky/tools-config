@@ -1,0 +1,14 @@
+# Not included from machines/a3/default.yaml yet: root credstore entries, live
+# with system/credstore/sops.yaml (see its header).
+sops:
+  secrets:
+    lets-encrypt-email:
+      key: letsEncryptEmail
+      path: /etc/credstore/lets-encrypt-email
+      mode: "0600"
+      restartUnits: [systemd:caddy.service]
+    cloudflare-api-token:
+      key: cloudflareApiToken
+      path: /etc/credstore/cloudflare-api-token
+      mode: "0600"
+      restartUnits: [systemd:caddy.service]

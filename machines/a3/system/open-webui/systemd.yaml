@@ -11,7 +11,7 @@ systemd:
         Service:
           User: open-webui
           Group: open-webui
-          # Optional until system/templates/credstore.yaml renders it.
+          # Optional until system/open-webui/templates.yaml renders it.
           EnvironmentFile: -/etc/credstore/open-webui.env
           Environment:
             - HOME=/storage/data/system/var/lib/private/open-webui

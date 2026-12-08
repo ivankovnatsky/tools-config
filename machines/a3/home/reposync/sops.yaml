@@ -1,0 +1,3 @@
+sops:
+  secrets:
+    discord-webhook-reposync: { key: discord/webhooks/monitoringRepoSync }

@@ -1,0 +1,11 @@
+# Not included from machines/a3/default.yaml yet: root credstore entries, live
+# with system/credstore/sops.yaml (see its header).
+templates:
+  open-webui.env:
+    path: /etc/credstore/open-webui.env
+    mode: "0600"
+    restartUnits: [systemd:open-webui.service]
+    content: |
+      WEBUI_URL=https://openwebui.${sops:credstore-external-domain}
+      # Here, not in Environment=: it must override /etc/open-webui/environment.
+      OLLAMA_BASE_URL=http://127.0.0.1:11434

@@ -1,0 +1,9 @@
+# Not included from machines/a3/default.yaml yet: root credstore entries, live
+# with system/credstore/sops.yaml (see its header).
+sops:
+  secrets:
+    beszel-hub-public-key:
+      key: beszel/hubPublicKey
+      path: /etc/credstore/beszel-hub-public-key
+      mode: "0600"
+      restartUnits: [systemd:beszel-agent.service]

@@ -1,0 +1,19 @@
+# Not included from machines/a3/default.yaml yet: goes live with the a3
+# systemd units (system/systemd/base.yaml). Entries merge into the `sops` section of
+# home/sops/sops.yaml; a `path` the user cannot write makes them system entries
+# that `sudo tools deploy` decrypts with the same age config and writes
+# root:root 0600 to /etc/credstore, where LoadCredential= finds them by file name
+# (system/*/systemd.yaml). Per-tool credstore secrets and root templates are in
+# system/<tool>/sops.yaml and system/<tool>/templates.yaml.
+sops:
+  secrets:
+    credstore-external-domain:
+      key: externalDomain
+      path: /etc/credstore/external-domain
+      mode: "0600"
+      restartUnits:
+        [
+          systemd:caddy.service,
+          systemd:dnsmasq.service,
+          systemd:open-webui.service,
+        ]
