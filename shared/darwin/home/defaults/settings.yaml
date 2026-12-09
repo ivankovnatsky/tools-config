@@ -69,6 +69,7 @@ defaults:
         - fcoeoabgfenejglbffodgkkbkcdhcgfn;https://clients2.google.com/service/update2/crx
         - nngceckbapebfimnlniiiahkandclblb;https://clients2.google.com/service/update2/crx
       HardwareAccelerationModeEnabled: true
+      HighEfficiencyModeEnabled: true
       MetricsReportingEnabled: false
       PasswordManagerEnabled: false
       PromotionsEnabled: false
