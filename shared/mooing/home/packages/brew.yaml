@@ -40,8 +40,6 @@ brew:
     - vals
     - wireguard-tools
   casks:
-    - chatgpt
-    - claude
     - coconutbattery
     - google-chrome
     - microsoft-teams

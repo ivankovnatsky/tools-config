@@ -18,8 +18,6 @@ dock:
     - /Applications/Firefox Developer Edition.app
     - /Applications/Google Chrome.app
     - /Applications/Bitwarden.app
-    - /Applications/Claude.app
-    - /Applications/ChatGPT.app
     - /Applications/Obsidian.app
     - /Applications/TaskForge.app
     - /Applications/WhatsApp.app
