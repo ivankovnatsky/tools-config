@@ -6,3 +6,6 @@ uv:
     claude-statusline:
       source: git+file://${toolsPath}#subdirectory=packages/claude-statusline
       binary: claude-statusline
+    codex-statusline:
+      source: git+file://${toolsPath}#subdirectory=packages/codex-statusline
+      binary: codex-statusline
