@@ -6,28 +6,29 @@ uv:
     supertonic:
       binary: supertonic
     yt-dlp: {}
+    # Off: nix-config installs them.
     # nix-config had it in a python3 env with the cli extra.
-    jira:
-      source: jira[cli]
-      binary: jirashell
-    aws-console:
-      source: git+file://${toolsPath}#subdirectory=packages/aws-console
-      binary: aws-console
-    confluence:
-      source: git+file://${toolsPath}#subdirectory=packages/confluence
-      binary: confluence
-    git-worktree-init:
-      source: git+file://${toolsPath}#subdirectory=packages/git-worktree-init
-      binary: git-worktree-init
-    jira-custom:
-      source: git+file://${toolsPath}#subdirectory=packages/jira-custom
-      binary: jira-custom
-    k8s-context:
-      source: git+file://${toolsPath}#subdirectory=packages/k8s-context
-      binary: k8s-context
-    pblock:
-      source: git+file://${toolsPath}#subdirectory=packages/pblock
-      binary: pblock
-    screenshot-ocr:
-      source: git+file://${toolsPath}#subdirectory=packages/screenshot-ocr
-      binary: screenshot-ocr
+    # jira:
+    #   source: jira[cli]
+    #   binary: jirashell
+    # aws-console:
+    #   source: git+file://${toolsPath}#subdirectory=packages/aws-console
+    #   binary: aws-console
+    # confluence:
+    #   source: git+file://${toolsPath}#subdirectory=packages/confluence
+    #   binary: confluence
+    # git-worktree-init:
+    #   source: git+file://${toolsPath}#subdirectory=packages/git-worktree-init
+    #   binary: git-worktree-init
+    # jira-custom:
+    #   source: git+file://${toolsPath}#subdirectory=packages/jira-custom
+    #   binary: jira-custom
+    # k8s-context:
+    #   source: git+file://${toolsPath}#subdirectory=packages/k8s-context
+    #   binary: k8s-context
+    # pblock:
+    #   source: git+file://${toolsPath}#subdirectory=packages/pblock
+    #   binary: pblock
+    # screenshot-ocr:
+    #   source: git+file://${toolsPath}#subdirectory=packages/screenshot-ocr
+    #   binary: screenshot-ocr

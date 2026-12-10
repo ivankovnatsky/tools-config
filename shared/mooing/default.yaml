@@ -1,45 +1,47 @@
 # Shared by Mooings-MacBook-Air and Mooings-MacBook-Pro
 # (nix-config: machines/.mooing). Host files set hostName.
+# Commented includes: nix-config still manages them. Active ones carry only
+# what nix-config's local.tools handed to tools.
 include:
-  - home/sops/sops.yaml
-  - home/sops/launchd.yaml
-  - home/agent-sessions/templates.yaml
-  - home/aws/sops.yaml
-  - home/aws/templates.yaml
-  - home/battery/launchd.yaml
-  - system/dns/launchd.yaml
-  - home/env/templates.yaml
-  - home/ghorg/templates.yaml
-  - home/git/sops.yaml
-  - home/git/templates.yaml
-  - home/icloud/launchd.yaml
-  - home/kitty/templates.yaml
-  - home/mac-mouse-fix/launchd.yaml
-  - home/mise/templates.yaml
-  - home/nextdns/sops.yaml
-  - home/nextdns/fetch.yaml
-  - home/nextdns/launchd.yaml
-  - home/nextdns/mgmt.yaml
-  - home/qmd/launchd.yaml
-  - home/rbw/sops.yaml
-  - home/rbw/fetch.yaml
-  - home/rbw/templates.yaml
-  - home/reposync/templates.yaml
-  - home/reposync/launchd.yaml
-  - home/settings-daemon/launchd.yaml
-  - home/syncthing/launchd.yaml
+  # - home/sops/sops.yaml
+  # - home/sops/launchd.yaml
+  # - home/agent-sessions/templates.yaml
+  # - home/aws/sops.yaml
+  # - home/aws/templates.yaml
+  # - home/battery/launchd.yaml
+  # - system/dns/launchd.yaml
+  # - home/env/templates.yaml
+  # - home/ghorg/templates.yaml
+  # - home/git/sops.yaml
+  # - home/git/templates.yaml
+  # - home/icloud/launchd.yaml
+  # - home/kitty/templates.yaml
+  # - home/mac-mouse-fix/launchd.yaml
+  # - home/mise/templates.yaml
+  # - home/nextdns/sops.yaml
+  # - home/nextdns/fetch.yaml
+  # - home/nextdns/launchd.yaml
+  # - home/nextdns/mgmt.yaml
+  # - home/qmd/launchd.yaml
+  # - home/rbw/sops.yaml
+  # - home/rbw/fetch.yaml
+  # - home/rbw/templates.yaml
+  # - home/reposync/templates.yaml
+  # - home/reposync/launchd.yaml
+  # - home/settings-daemon/launchd.yaml
+  # - home/syncthing/launchd.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml
-  - home/packages/go.yaml
+  # - home/packages/go.yaml
   - home/packages/brew.yaml
-  - home/files/fetch.yaml
+  # - home/files/fetch.yaml
   - home/files/home.yaml
   - home/files/links.yaml
   - home/skills/sources.yaml
-  - home/templates/home.yaml
-  - home/defaults/settings.yaml
-  - system/defaults/settings.yaml
-  - home/dock/apps.yaml
+  # - home/templates/home.yaml
+  # - home/defaults/settings.yaml
+  # - system/defaults/settings.yaml
+  # - home/dock/apps.yaml
   - home/settingsctl/settings.yaml
-  - system/users/mooing.yaml
+  # - system/users/mooing.yaml
   - home/settings.yaml

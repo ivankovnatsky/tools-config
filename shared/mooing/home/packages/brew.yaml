@@ -1,3 +1,4 @@
+# Commented entries: nix-config installs them.
 brew:
   taps:
     - openclaw/homebrew-tap
@@ -14,11 +15,11 @@ brew:
     - bun
     - curlie
     - displayplacer
-    - dockutil
+    # - dockutil
     - doggo
     - gcx
     - hadolint
-    - helm
+    # - helm
     - hyperfine
     - jira-cli
     - k9s
@@ -29,14 +30,15 @@ brew:
     - kubernetes-cli
     - kustomize
     - ldns
-    - mise
+    # - mise
     - openclaw/tap/peekaboo
     - raine/workmux/workmux
     # A new major comes in as a dependency, left unlinked behind the old one.
     - name: python
       link: overwrite
     - python-yq
-    - syncthing
+    - rust
+    # - syncthing
     - vals
     - wireguard-tools
   casks:
