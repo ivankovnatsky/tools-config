@@ -78,6 +78,9 @@ git clone git@github.com:ivankovnatsky/tools.git ~/Sources/github.com/ivankovnat
 
 # Install tools CLI into an isolated venv
 uv tool install "git+file://$HOME/Sources/github.com/ivankovnatsky/tools"
+# Or skip the install and run it from the checkout (not uvx: it caches a
+# stale build); the first deploy then installs tools itself:
+#   uv run --project ~/Sources/github.com/ivankovnatsky/tools tools deploy --config .
 
 # Clone this repo
 git clone git@github.com:ivankovnatsky/tools-config.git ~/Sources/github.com/ivankovnatsky/tools-config
