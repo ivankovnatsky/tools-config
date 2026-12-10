@@ -1,35 +1,36 @@
-# a3 on Arch Linux (exploration). Not for a3 while it runs NixOS:
-# home-manager's local.tools shares ~/.local/state/tools/state.json there.
-# Files in machines/a3/ that are not listed below wait for tools sections not
-# built yet, or for a person at the console; each one's header says why.
+# a3. While it runs NixOS this carries what nix-config's local.tools used to
+# deploy; the commented includes are the Arch Linux exploration, which nix-config
+# owns on NixOS. Files in machines/a3/ that are not listed below wait for tools
+# sections not built yet, or for a person at the console; each one's header
+# says why.
 include:
   - ../../shared/base/default.yaml
-  - home/sops/sops.yaml
-  - home/env/templates.yaml
-  - home/firefox/fetch.yaml
-  - home/forgejo/sops.yaml
-  - home/forgejo/templates.yaml
-  - home/ghorg/templates.yaml
-  - home/kitty/templates.yaml
-  - home/mail/sops.yaml
-  - home/mail/templates.yaml
-  - system/open-webui/systemd.yaml
-  - home/plasma/ini.yaml
-  - home/rbw/templates.yaml
-  - home/reposync/sops.yaml
-  - home/reposync/templates.yaml
-  - home/steam/templates.yaml
-  - home/syncthing/sops.yaml
-  - home/syncthing/mgmt.yaml
-  - home/templates/dotfiles.yaml
-  - system/packages/pacman.yaml
+  # - home/sops/sops.yaml
+  # - home/env/templates.yaml
+  # - home/firefox/fetch.yaml
+  # - home/forgejo/sops.yaml
+  # - home/forgejo/templates.yaml
+  # - home/ghorg/templates.yaml
+  # - home/kitty/templates.yaml
+  # - home/mail/sops.yaml
+  # - home/mail/templates.yaml
+  # - system/open-webui/systemd.yaml
+  # - home/plasma/ini.yaml
+  # - home/rbw/templates.yaml
+  # - home/reposync/sops.yaml
+  # - home/reposync/templates.yaml
+  # - home/steam/templates.yaml
+  # - home/syncthing/sops.yaml
+  # - home/syncthing/mgmt.yaml
+  # - home/templates/dotfiles.yaml
+  # - system/packages/pacman.yaml
   - home/packages/common.yaml
   - home/packages/npm.yaml
   - home/packages/uv.yaml
-  - home/packages/go.yaml
+  # - home/packages/go.yaml
   - home/packages/curl-shell.yaml
-  - home/files/fetch.yaml
+  # - home/files/fetch.yaml
   - home/files/home.yaml
-  - system/files/system.yaml
-  - system/users/ivan.yaml
+  # - system/files/system.yaml
+  # - system/users/ivan.yaml
   - home/settings.yaml

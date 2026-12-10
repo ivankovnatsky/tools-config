@@ -2,14 +2,15 @@
 # system/packages/pacman.yaml; these are what Arch and the AUR don't carry, own
 # tools-repo items, and per-user installers.
 
-cargo:
-  packages:
-    genpass:
-      version: 0.5.1
-
-ollamaModels:
-  models:
-    - gemma4:26b
+# Off: nix-config installs them.
+# cargo:
+#   packages:
+#     genpass:
+#       version: 0.5.1
+#
+# ollamaModels:
+#   models:
+#     - gemma4:26b
 
 flatpak:
   remotes:

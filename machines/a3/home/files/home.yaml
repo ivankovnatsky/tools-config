@@ -1,154 +1,155 @@
 # User files for a3; shared/base/ has the ones every machine
 # shares. System files are in system/files/system.yaml, downloads in home/files/fetch.yaml.
+# Commented entries: nix-config manages them.
 files:
   - target: ~/.config/kwinoutputconfig.json
     source: machines/a3/home/dotfiles/config/kwinoutputconfig.json
     mode: "0644"
     backup: false
   # Owned whole so window rules made in System Settings don't survive a deploy.
-  - target: ~/.config/kwinrulesrc
-    source: machines/a3/home/dotfiles/config/kwinrulesrc
-    mode: "0644"
-    backup: false
+  # - target: ~/.config/kwinrulesrc
+  #   source: machines/a3/home/dotfiles/config/kwinrulesrc
+  #   mode: "0644"
+  #   backup: false
   - target: ~/.pi/agent/models.json
     source: machines/a3/home/dotfiles/pi/agent/models.json
     mode: "0644"
   - target: ~/.grok/config.toml
     source: shared/base/home/dotfiles/grok/config.toml
     mode: "0644"
-  - target: ~/.gnupg/gpg-agent.conf
-    source: machines/a3/home/dotfiles/gnupg/gpg-agent.conf
-    mode: "0600"
-    onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
-  - target: ~/.gitconfig
-    source: machines/a3/home/dotfiles/gitconfig
-    mode: "0644"
+  # - target: ~/.gnupg/gpg-agent.conf
+  #   source: machines/a3/home/dotfiles/gnupg/gpg-agent.conf
+  #   mode: "0600"
+  #   onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
+  # - target: ~/.gitconfig
+  #   source: machines/a3/home/dotfiles/gitconfig
+  #   mode: "0644"
   # dotfiles puts config.nu where macOS nushell reads it.
-  - target: ~/.config/nushell/config.nu
-    source: shared/base/home/dotfiles/Library/Application Support/nushell/config.nu
-    mode: "0644"
-  - target: ~/.ssh/authorized_keys
-    source: machines/a3/home/dotfiles/ssh/authorized_keys
-    mode: "0600"
-  - target: ~/Mail/iCloud
-    directory: true
-    mode: "0700"
+  # - target: ~/.config/nushell/config.nu
+  #   source: shared/base/home/dotfiles/Library/Application Support/nushell/config.nu
+  #   mode: "0644"
+  # - target: ~/.ssh/authorized_keys
+  #   source: machines/a3/home/dotfiles/ssh/authorized_keys
+  #   mode: "0600"
+  # - target: ~/Mail/iCloud
+  #   directory: true
+  #   mode: "0700"
   # caddy with caddy-dns/cloudflare, built like on the Macs; the root entry in
   # system/files/system.yaml installs it as /usr/local/bin/caddy for the repo caddy unit.
-  - target: ~/.local/share/caddy/build.env
-    source: machines/a3/home/dotfiles/local/share/caddy/build.env
-    mode: "0644"
-    onChange: >-
-      . ${home}/.local/share/caddy/build.env &&
-      ${goBin}/xcaddy build "$CADDY_VERSION"
-      --with "github.com/caddy-dns/cloudflare@$CADDY_DNS_CLOUDFLARE_VERSION"
-      --output ${home}/.local/share/caddy/caddy
-  - target: ${firefoxProfile}/user.js
-    source: machines/a3/home/dotfiles/mozilla/firefox/dev-edition-default/user.js
-    mode: "0644"
-  - target: ${firefoxProfile}/chrome/userContent.css
-    source: machines/a3/home/dotfiles/mozilla/firefox/dev-edition-default/chrome/userContent.css
-    mode: "0644"
-  - target: ~/.mozilla/firefox/default/user.js
-    source: machines/a3/home/dotfiles/mozilla/firefox/dev-edition-default/user.js
-    mode: "0644"
-  - target: ~/.mozilla/firefox/default/chrome/userContent.css
-    source: machines/a3/home/dotfiles/mozilla/firefox/dev-edition-default/chrome/userContent.css
-    mode: "0644"
+  # - target: ~/.local/share/caddy/build.env
+  #   source: machines/a3/home/dotfiles/local/share/caddy/build.env
+  #   mode: "0644"
+  #   onChange: >-
+  #     . ${home}/.local/share/caddy/build.env &&
+  #     ${goBin}/xcaddy build "$CADDY_VERSION"
+  #     --with "github.com/caddy-dns/cloudflare@$CADDY_DNS_CLOUDFLARE_VERSION"
+  #     --output ${home}/.local/share/caddy/caddy
+  # - target: ${firefoxProfile}/user.js
+  #   source: machines/a3/home/dotfiles/mozilla/firefox/dev-edition-default/user.js
+  #   mode: "0644"
+  # - target: ${firefoxProfile}/chrome/userContent.css
+  #   source: machines/a3/home/dotfiles/mozilla/firefox/dev-edition-default/chrome/userContent.css
+  #   mode: "0644"
+  # - target: ~/.mozilla/firefox/default/user.js
+  #   source: machines/a3/home/dotfiles/mozilla/firefox/dev-edition-default/user.js
+  #   mode: "0644"
+  # - target: ~/.mozilla/firefox/default/chrome/userContent.css
+  #   source: machines/a3/home/dotfiles/mozilla/firefox/dev-edition-default/chrome/userContent.css
+  #   mode: "0644"
   # Unsigned selecttab extension (Ctrl+1-9 tab switching); Firefox installs
   # selecttab.xpi into every profile from /etc/firefox/policies/policies.json.
   # Bump the manifest version on any change: the policy skips same versions.
-  - target: ~/.local/share/firefox-selecttab/manifest.json
-    source: machines/a3/home/dotfiles/local/share/firefox-selecttab/manifest.json
-    mode: "0644"
-    onChange: &selecttab >-
-      cd ${home}/.local/share/firefox-selecttab &&
-      python3 -m zipfile -c selecttab.xpi manifest.json background.js
-  - target: ~/.local/share/firefox-selecttab/background.js
-    source: machines/a3/home/dotfiles/local/share/firefox-selecttab/background.js
-    mode: "0644"
-    onChange: *selecttab
-  - target: ~/.mozilla/firefox/profiles.ini
-    source: machines/a3/home/dotfiles/mozilla/firefox/profiles.ini
-    mode: "0644"
-    backup: false
-  - target: ~/.config/plasma-workspace/env/10-import-systemd-env.sh
-    source: machines/a3/home/dotfiles/config/plasma-workspace/env/10-import-systemd-env.sh
-    mode: "0644"
-  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
-    source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
-    mode: "0644"
-  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
-    source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
-    mode: "0644"
-  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
-    source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
-    mode: "0644"
-  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
-    source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
-    mode: "0644"
-  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
-    source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
-    mode: "0644"
-  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
-    source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
-    mode: "0644"
-  - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
-    source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
-    mode: "0644"
-  - target: ~/.config/plasma-workspace/systemmonitor-colors.js
-    source: machines/a3/home/dotfiles/config/plasma-workspace/systemmonitor-colors.js
-    mode: "0644"
-    onChange: >-
-      export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}";
-      busctl --user call org.kde.plasmashell /PlasmaShell
-      org.kde.PlasmaShell evaluateScript s
-      "$(cat ${home}/.config/plasma-workspace/systemmonitor-colors.js)"
-  - target: ${localBin}/steam-launcher
-    source: machines/a3/home/dotfiles/local/bin/steam-launcher
-    mode: "0755"
-  - source: ${toolsPath}/packages/eat/eat.sh
-    target: ${localBin}/eat
-    mode: "0755"
-  - source: ${toolsPath}/packages/find-grep/find-grep.sh
-    target: ${localBin}/find-grep
-    mode: "0755"
-  - source: ${toolsPath}/packages/ghq-cd/ghq-cd.sh
-    target: ${localBin}/ghq-cd
-    mode: "0755"
-  - source: ${toolsPath}/packages/go-lint-wrapper/go-lint-wrapper.sh
-    target: ${localBin}/go-lint-wrapper
-    mode: "0755"
-  - source: ${toolsPath}/packages/gpg-edit/gpg-edit.sh
-    target: ${localBin}/gpg-edit
-    mode: "0755"
-  - source: ${toolsPath}/packages/gwq-merge/gwq-merge.sh
-    target: ${localBin}/gwq-merge
-    mode: "0755"
-  - source: ${toolsPath}/packages/image-meta/image-meta.sh
-    target: ${localBin}/image-meta
-    mode: "0755"
-  - source: ${toolsPath}/packages/nvim-edit-staged/nvim-edit-staged.sh
-    target: ${localBin}/nvim-edit-staged
-    mode: "0755"
-  - source: ${toolsPath}/packages/nvim-find-edit/nvim-find-edit.sh
-    target: ${localBin}/nvim-find-edit
-    mode: "0755"
-  - source: ${toolsPath}/packages/path-copy/path-copy.sh
-    target: ${localBin}/path-copy
-    mode: "0755"
-  - source: ${toolsPath}/packages/restart/restart.sh
-    target: ${localBin}/restart
-    mode: "0755"
-  - source: ${toolsPath}/packages/tac/tac.sh
-    target: ${localBin}/tac
-    mode: "0755"
-  - source: ${toolsPath}/packages/tmux-attach/tmux-attach.sh
-    target: ${localBin}/tmux-attach
-    mode: "0755"
-  - source: ${toolsPath}/packages/torrent-dl/torrent-dl.fish
-    target: ${localBin}/torrent-dl
-    mode: "0755"
-  - source: ${toolsPath}/packages/backup-system/backup-system.sh
-    target: ${localBin}/backup-system
-    mode: "0755"
+  # - target: ~/.local/share/firefox-selecttab/manifest.json
+  #   source: machines/a3/home/dotfiles/local/share/firefox-selecttab/manifest.json
+  #   mode: "0644"
+  #   onChange: &selecttab >-
+  #     cd ${home}/.local/share/firefox-selecttab &&
+  #     python3 -m zipfile -c selecttab.xpi manifest.json background.js
+  # - target: ~/.local/share/firefox-selecttab/background.js
+  #   source: machines/a3/home/dotfiles/local/share/firefox-selecttab/background.js
+  #   mode: "0644"
+  #   onChange: *selecttab
+  # - target: ~/.mozilla/firefox/profiles.ini
+  #   source: machines/a3/home/dotfiles/mozilla/firefox/profiles.ini
+  #   mode: "0644"
+  #   backup: false
+  # - target: ~/.config/plasma-workspace/env/10-import-systemd-env.sh
+  #   source: machines/a3/home/dotfiles/config/plasma-workspace/env/10-import-systemd-env.sh
+  #   mode: "0644"
+  # - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
+  #   source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/metadata.json
+  #   mode: "0644"
+  # - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
+  #   source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/faceproperties
+  #   mode: "0644"
+  # - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
+  #   source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/config/main.xml
+  #   mode: "0644"
+  # - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
+  #   source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/CompactRepresentation.qml
+  #   mode: "0644"
+  # - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
+  #   source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/Config.qml
+  #   mode: "0644"
+  # - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
+  #   source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/FullRepresentation.qml
+  #   mode: "0644"
+  # - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
+  #   source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
+  #   mode: "0644"
+  # - target: ~/.config/plasma-workspace/systemmonitor-colors.js
+  #   source: machines/a3/home/dotfiles/config/plasma-workspace/systemmonitor-colors.js
+  #   mode: "0644"
+  #   onChange: >-
+  #     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}";
+  #     busctl --user call org.kde.plasmashell /PlasmaShell
+  #     org.kde.PlasmaShell evaluateScript s
+  #     "$(cat ${home}/.config/plasma-workspace/systemmonitor-colors.js)"
+  # - target: ${localBin}/steam-launcher
+  #   source: machines/a3/home/dotfiles/local/bin/steam-launcher
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/eat/eat.sh
+  #   target: ${localBin}/eat
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/find-grep/find-grep.sh
+  #   target: ${localBin}/find-grep
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/ghq-cd/ghq-cd.sh
+  #   target: ${localBin}/ghq-cd
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/go-lint-wrapper/go-lint-wrapper.sh
+  #   target: ${localBin}/go-lint-wrapper
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/gpg-edit/gpg-edit.sh
+  #   target: ${localBin}/gpg-edit
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/gwq-merge/gwq-merge.sh
+  #   target: ${localBin}/gwq-merge
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/image-meta/image-meta.sh
+  #   target: ${localBin}/image-meta
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/nvim-edit-staged/nvim-edit-staged.sh
+  #   target: ${localBin}/nvim-edit-staged
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/nvim-find-edit/nvim-find-edit.sh
+  #   target: ${localBin}/nvim-find-edit
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/path-copy/path-copy.sh
+  #   target: ${localBin}/path-copy
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/restart/restart.sh
+  #   target: ${localBin}/restart
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/tac/tac.sh
+  #   target: ${localBin}/tac
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/tmux-attach/tmux-attach.sh
+  #   target: ${localBin}/tmux-attach
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/torrent-dl/torrent-dl.fish
+  #   target: ${localBin}/torrent-dl
+  #   mode: "0755"
+  # - source: ${toolsPath}/packages/backup-system/backup-system.sh
+  #   target: ${localBin}/backup-system
+  #   mode: "0755"

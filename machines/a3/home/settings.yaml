@@ -15,10 +15,11 @@ vars:
   firefoxProfile: ${home}/.mozilla/firefox/dev-edition-default
 
 paths:
-  uv: /usr/bin
+  # NixOS: home-manager puts uv and nodejs there; Arch: /usr/bin.
+  uv: /etc/profiles/per-user/ivan/bin
   uvBin: ${uvBin}
   uvToolDir: ${home}/.local/share/uv/tools
-  nodejs: /usr/bin
+  nodejs: /etc/profiles/per-user/ivan/bin
   npmBin: ${npmBin}
   goPath: ${home}/.go
   goBin: ${goBin}
