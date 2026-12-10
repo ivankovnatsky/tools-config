@@ -1,6 +1,2 @@
 vars:
   hostName: Mooings-MacBook-Air
-
-# Trial: Chrome as the default browser; drop this to go back to Firefox.
-settingsctl:
-  defaultBrowser: chrome
