@@ -188,8 +188,10 @@ ext.app.syncAmethyst()
 
 ext.cache.sys = {
   cpu = "–",
+  gpu = "–",
   mem = "–",
-  temp = "–",
+  cpuTemp = "–",
+  gpuTemp = "–",
   watt = "–",
   disk = "–",
   net = "–",
@@ -284,11 +286,11 @@ end
 
 local function renderSysStats()
   local s = ext.cache.sys
-  -- Nerd Font: oct-cpu, fa-thermometer_half, fa-bolt, fa-memory, md-harddisk, md-web.
+  -- Nerd Font: oct-cpu, md-expansion_card, fa-bolt, fa-memory, md-harddisk, md-web.
   local items = {
-    { "\u{F4BC}", s.cpu }, { "\u{F2C9}", s.temp }, { "\u{F0E7}", s.watt }, { "\u{EFC5}", s.mem }, { "\u{F02CA}", s.disk },
+    { "\u{F4BC}", s.cpu .. " " .. s.cpuTemp }, { "\u{F08AE}", s.gpu .. " " .. s.gpuTemp }, { "\u{F0E7}", s.watt }, { "\u{EFC5}", s.mem }, { "\u{F02CA}", s.disk },
   }
-  local tips = { "CPU", "Temp (max of CPU/GPU)", "Power (system)", "Memory", "Disk" }
+  local tips = { "CPU (usage, temp)", "GPU (usage, temp)", "Power (system)", "Memory", "Disk" }
   for i, d in ipairs(s.extraDisks) do
     table.insert(items, { d.icon, s.extra[i] or "–" })
     table.insert(tips, d.path)
@@ -311,20 +313,22 @@ local function updateTemp()
   s.tempTask = hs.task.new("/opt/homebrew/bin/macmon", function(code, out)
     local ok, data = pcall(hs.json.decode, out or "")
     local temps = code == 0 and ok and type(data) == "table" and type(data.temp) == "table" and data.temp or {}
-    local t
-    for _, v in ipairs({ temps.cpu_temp_avg, temps.gpu_temp_avg }) do
-      if type(v) == "number" and (not t or v > t) then
-        t = v
-      end
+    local function deg(v)
+      return type(v) == "number" and (math.floor(v + 0.5) .. "°C") or "–"
     end
-    s.temp = t and (math.floor(t + 0.5) .. "°C") or "–"
+    s.cpuTemp = deg(temps.cpu_temp_avg)
+    s.gpuTemp = deg(temps.gpu_temp_avg)
     local w = code == 0 and ok and type(data) == "table" and data.sys_power
     s.watt = type(w) == "number" and (math.floor(w + 0.5) .. "W") or "–"
+    local g = code == 0 and ok and type(data) == "table" and data.gpu_active_ratio
+    s.gpu = type(g) == "number" and pct(g * 100) or "–"
     renderSysStats()
   end, { "pipe", "-s", "1", "-i", "500" })
   if not (s.tempTask and s.tempTask:start()) then
-    s.temp = "–"
+    s.cpuTemp = "–"
+    s.gpuTemp = "–"
     s.watt = "–"
+    s.gpu = "–"
   end
 end
 
