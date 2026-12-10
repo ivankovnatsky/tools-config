@@ -2,5 +2,9 @@ settingsctl:
   fullDiskAccess:
     - bash
     - smbd
+    # nix-config's daemon and sops-nix.
+    - determinate-nixd
+    - sops-install-secrets
+  # Off: nix-config sets it.
   # Only reports when Location Services is off, as nix-config's activation.
-  locationInit: true
+  # locationInit: true

@@ -1,97 +1,99 @@
+# Commented includes: nix-config still manages them. Active ones carry only
+# what nix-config's local.tools handed to tools.
 include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
-  - home/sops/sops.yaml
-  - home/sops/launchd.yaml
+  # - home/sops/sops.yaml
+  # - home/sops/launchd.yaml
   - home/files/home.yaml
-  - home/agent-sessions/templates.yaml
-  - home/arch-wiki/launchd.yaml
-  - home/battery-monitoring/sops.yaml
-  - home/battery-monitoring/templates.yaml
-  - home/battery-monitoring/launchd.yaml
-  - home/beszel/sops.yaml
-  - home/beszel/fetch.yaml
-  - home/beszel/launchd.yaml
-  - home/beszel/mgmt.yaml
-  - system/beszel/sops.yaml
-  - system/beszel/launchd.yaml
-  - home/caddy/files.yaml
-  - system/caddy/sops.yaml
-  - system/caddy/files.yaml
-  - system/caddy/launchd.yaml
-  - system/dns/sops.yaml
-  - system/dns/templates.yaml
-  - system/dns/launchd.yaml
-  - home/env/templates.yaml
-  - home/forgejo/sops.yaml
-  - home/forgejo/templates.yaml
-  - home/forgejo/launchd.yaml
-  - home/forgejo/mgmt.yaml
-  - home/gatus/templates.yaml
-  - home/gatus/launchd.yaml
-  - home/ghorg/templates.yaml
-  - home/hammerspoon/templates.yaml
-  - home/jellyfin/sops.yaml
-  - home/jellyfin/launchd.yaml
-  - home/jellyfin/mgmt.yaml
-  - home/kitty/templates.yaml
-  - home/mac-mouse-fix/launchd.yaml
-  - system/mailpit/sops.yaml
-  - system/mailpit/templates.yaml
-  - system/mailpit/launchd.yaml
-  - home/media/sops.yaml
-  - home/media/fetch.yaml
-  - home/media/templates.yaml
-  - home/media/launchd.yaml
-  - home/media/mgmt.yaml
-  - home/miniserve/sops.yaml
-  - home/miniserve/templates.yaml
-  - home/miniserve/launchd.yaml
-  - home/navidrome/sops.yaml
-  - home/navidrome/launchd.yaml
-  - home/nextdns/sops.yaml
-  - home/nextdns/mgmt.yaml
-  - home/notifications/launchd.yaml
-  - home/podservice/sops.yaml
-  - home/podservice/templates.yaml
-  - home/podservice/launchd.yaml
-  - home/power/launchd.yaml
-  - system/power/launchd.yaml
-  - home/qmd/links.yaml
-  - home/qmd/launchd.yaml
-  - home/rabbitmq/templates.yaml
-  - home/rabbitmq/launchd.yaml
-  - home/rbw/fetch.yaml
-  - home/rbw/templates.yaml
-  - home/reposync/sops.yaml
-  - home/reposync/templates.yaml
-  - home/reposync/launchd.yaml
-  - home/settings-daemon/launchd.yaml
-  - home/stash/sops.yaml
-  - home/stash/fetch.yaml
-  - home/stash/templates.yaml
-  - home/stash/launchd.yaml
-  - home/syncthing/sops.yaml
-  - home/syncthing/launchd.yaml
-  - home/syncthing/mgmt.yaml
-  - system/tailscale/files.yaml
-  - system/tailscale/launchd.yaml
-  - home/tmuxinator/templates.yaml
-  - home/tools/launchd.yaml
-  - home/unison/templates.yaml
-  - home/unison/launchd.yaml
-  - home/files/scripts.yaml
+  # - home/agent-sessions/templates.yaml
+  # - home/arch-wiki/launchd.yaml
+  # - home/battery-monitoring/sops.yaml
+  # - home/battery-monitoring/templates.yaml
+  # - home/battery-monitoring/launchd.yaml
+  # - home/beszel/sops.yaml
+  # - home/beszel/fetch.yaml
+  # - home/beszel/launchd.yaml
+  # - home/beszel/mgmt.yaml
+  # - system/beszel/sops.yaml
+  # - system/beszel/launchd.yaml
+  # - home/caddy/files.yaml
+  # - system/caddy/sops.yaml
+  # - system/caddy/files.yaml
+  # - system/caddy/launchd.yaml
+  # - system/dns/sops.yaml
+  # - system/dns/templates.yaml
+  # - system/dns/launchd.yaml
+  # - home/env/templates.yaml
+  # - home/forgejo/sops.yaml
+  # - home/forgejo/templates.yaml
+  # - home/forgejo/launchd.yaml
+  # - home/forgejo/mgmt.yaml
+  # - home/gatus/templates.yaml
+  # - home/gatus/launchd.yaml
+  # - home/ghorg/templates.yaml
+  # - home/hammerspoon/templates.yaml
+  # - home/jellyfin/sops.yaml
+  # - home/jellyfin/launchd.yaml
+  # - home/jellyfin/mgmt.yaml
+  # - home/kitty/templates.yaml
+  # - home/mac-mouse-fix/launchd.yaml
+  # - system/mailpit/sops.yaml
+  # - system/mailpit/templates.yaml
+  # - system/mailpit/launchd.yaml
+  # - home/media/sops.yaml
+  # - home/media/fetch.yaml
+  # - home/media/templates.yaml
+  # - home/media/launchd.yaml
+  # - home/media/mgmt.yaml
+  # - home/miniserve/sops.yaml
+  # - home/miniserve/templates.yaml
+  # - home/miniserve/launchd.yaml
+  # - home/navidrome/sops.yaml
+  # - home/navidrome/launchd.yaml
+  # - home/nextdns/sops.yaml
+  # - home/nextdns/mgmt.yaml
+  # - home/notifications/launchd.yaml
+  # - home/podservice/sops.yaml
+  # - home/podservice/templates.yaml
+  # - home/podservice/launchd.yaml
+  # - home/power/launchd.yaml
+  # - system/power/launchd.yaml
+  # - home/qmd/links.yaml
+  # - home/qmd/launchd.yaml
+  # - home/rabbitmq/templates.yaml
+  # - home/rabbitmq/launchd.yaml
+  # - home/rbw/fetch.yaml
+  # - home/rbw/templates.yaml
+  # - home/reposync/sops.yaml
+  # - home/reposync/templates.yaml
+  # - home/reposync/launchd.yaml
+  # - home/settings-daemon/launchd.yaml
+  # - home/stash/sops.yaml
+  # - home/stash/fetch.yaml
+  # - home/stash/templates.yaml
+  # - home/stash/launchd.yaml
+  # - home/syncthing/sops.yaml
+  # - home/syncthing/launchd.yaml
+  # - home/syncthing/mgmt.yaml
+  # - system/tailscale/files.yaml
+  # - system/tailscale/launchd.yaml
+  # - home/tmuxinator/templates.yaml
+  # - home/tools/launchd.yaml
+  # - home/unison/templates.yaml
+  # - home/unison/launchd.yaml
+  # - home/files/scripts.yaml
   - home/files/links.yaml
   - home/templates/dotfiles.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml
-  - home/packages/go.yaml
+  # - home/packages/go.yaml
   - home/packages/brew.yaml
-  - home/defaults/settings.yaml
-  - home/dock/apps.yaml
+  # - home/defaults/settings.yaml
+  # - home/dock/apps.yaml
   - home/settingsctl/settings.yaml
-  - system/settingsctl/settings.yaml
-  - system/users/ivan.yaml
+  # - system/settingsctl/settings.yaml
+  # - system/users/ivan.yaml
   - home/settings.yaml
   # Enable with shared/darwin's nixDarwin.takeOver; keep it last so it
   # overrides the daemon paths above.

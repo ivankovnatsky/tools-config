@@ -3,21 +3,23 @@ uv:
     yt-dlp:
       source: yt-dlp[default,curl-cffi]
     mlx-whisper: {}
+    # Off: nix-config never installed it; enable when ranger moves to tools.
     # ranger scope.sh xlsx preview.
-    xlsx2csv: {}
-    battery-monitoring:
-      source: git+file://${toolsPath}#subdirectory=packages/battery-monitoring
-      binary: battery-monitoring
-      restartUnits:
-        - launchd:com.ivankovnatsky.battery-monitoring-serve
-        - launchd:com.ivankovnatsky.battery-monitoring-check
-    notifications:
-      source: git+file://${toolsPath}#subdirectory=packages/notifications
-      binary: notifications
-    subs:
-      source: git+file://${toolsPath}#subdirectory=packages/subs
-      binary: subs
-    podservice:
-      source: git+https://github.com/ivankovnatsky/podservice.git
-      binary: podservice
-      restartUnits: [launchd:com.ivankovnatsky.podservice]
+    # xlsx2csv: {}
+    # Off: nix-config installs them.
+    # battery-monitoring:
+    #   source: git+file://${toolsPath}#subdirectory=packages/battery-monitoring
+    #   binary: battery-monitoring
+    #   restartUnits:
+    #     - launchd:com.ivankovnatsky.battery-monitoring-serve
+    #     - launchd:com.ivankovnatsky.battery-monitoring-check
+    # notifications:
+    #   source: git+file://${toolsPath}#subdirectory=packages/notifications
+    #   binary: notifications
+    # subs:
+    #   source: git+file://${toolsPath}#subdirectory=packages/subs
+    #   binary: subs
+    # podservice:
+    #   source: git+https://github.com/ivankovnatsky/podservice.git
+    #   binary: podservice
+    #   restartUnits: [launchd:com.ivankovnatsky.podservice]

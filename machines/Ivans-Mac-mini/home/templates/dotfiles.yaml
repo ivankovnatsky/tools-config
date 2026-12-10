@@ -1,17 +1,18 @@
+# Commented entries: nix-config manages them.
 templates:
-  npmrc:
-    path: ~/.npmrc
-    file: machines/Ivans-Mac-mini/home/dotfiles/npmrc
-    mode: "0644"
-  tofurc:
-    path: ~/.tofurc
-    file: machines/Ivans-Mac-mini/home/dotfiles/tofurc
-    mode: "0644"
+  # npmrc:
+  #   path: ~/.npmrc
+  #   file: machines/Ivans-Mac-mini/home/dotfiles/npmrc
+  #   mode: "0644"
+  # tofurc:
+  #   path: ~/.tofurc
+  #   file: machines/Ivans-Mac-mini/home/dotfiles/tofurc
+  #   mode: "0644"
   bunfig:
     path: ~/.bunfig.toml
     file: machines/Ivans-Mac-mini/home/dotfiles/bunfig.toml
     mode: "0644"
-  go-env:
-    path: "~/Library/Application Support/go/env"
-    file: "machines/Ivans-Mac-mini/home/dotfiles/Library/Application Support/go/env"
-    mode: "0644"
+  # go-env:
+  #   path: "~/Library/Application Support/go/env"
+  #   file: "machines/Ivans-Mac-mini/home/dotfiles/Library/Application Support/go/env"
+  #   mode: "0644"

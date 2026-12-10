@@ -1,24 +1,25 @@
+# Commented entries: nix-config manages them.
 files:
   # launchd jobs and GUI apps read this, not the shell-only UV_* vars.
   - target: ~/.config/uv/uv.toml
     source: machines/Ivans-Mac-mini/home/dotfiles/config/uv/uv.toml
     mode: "0644"
-  - target: ${externalStoragePath}/.local/bin/arch-wiki-sync
-    source: machines/Ivans-Mac-mini/home/dotfiles/local/bin/arch-wiki-sync
-    mode: "0755"
+  # - target: ${externalStoragePath}/.local/bin/arch-wiki-sync
+  #   source: machines/Ivans-Mac-mini/home/dotfiles/local/bin/arch-wiki-sync
+  #   mode: "0755"
   # nix-config home/git/default.nix activation.ghAuth (laptops get gh auth
   # from sops). Failed runs retry next deploy.
-  - target: ~/.local/bin/gh-auth-login
-    source: machines/Ivans-Mac-mini/home/dotfiles/local/bin/gh-auth-login
-    mode: "0755"
-    onChange: ~/.local/bin/gh-auth-login
-  - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
-    source: "machines/Ivans-Mac-mini/home/dotfiles/Library/Application Support/Firefox/Profiles/default/user.js"
-    mode: "0644"
-  - target: "~/Library/Application Support/Firefox/profiles.ini"
-    source: "shared/darwin/home/dotfiles/Library/Application Support/Firefox/profiles.ini"
-    mode: "0644"
-    backup: false
+  # - target: ~/.local/bin/gh-auth-login
+  #   source: machines/Ivans-Mac-mini/home/dotfiles/local/bin/gh-auth-login
+  #   mode: "0755"
+  #   onChange: ~/.local/bin/gh-auth-login
+  # - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
+  #   source: "machines/Ivans-Mac-mini/home/dotfiles/Library/Application Support/Firefox/Profiles/default/user.js"
+  #   mode: "0644"
+  # - target: "~/Library/Application Support/Firefox/profiles.ini"
+  #   source: "shared/darwin/home/dotfiles/Library/Application Support/Firefox/profiles.ini"
+  #   mode: "0644"
+  #   backup: false
   - target: ~/.pi/agent/settings.json
     source: machines/Ivans-Mac-mini/home/dotfiles/pi/agent/settings.json
     mode: "0644"
@@ -26,9 +27,9 @@ files:
   - target: ~/.pi/agent/models.json
     source: machines/Ivans-Mac-mini/home/dotfiles/pi/agent/models.json
     mode: "0644"
-  - target: ${externalStoragePath}/.opentofu/plugin-cache
-    directory: true
-  - target: ~/.ssh/authorized_keys
-    source: machines/Ivans-Mac-mini/home/dotfiles/ssh/authorized_keys
-    mode: "0600"
-    backup: true
+  # - target: ${externalStoragePath}/.opentofu/plugin-cache
+  #   directory: true
+  # - target: ~/.ssh/authorized_keys
+  #   source: machines/Ivans-Mac-mini/home/dotfiles/ssh/authorized_keys
+  #   mode: "0600"
+  #   backup: true
