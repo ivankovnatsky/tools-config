@@ -1,4 +1,6 @@
 # Not ported: mkpasswd (brew whois does not build it).
+# Commented entries: nix-config installs them, or (fish, forgit, fzf,
+# git-delta, grip, rust) only one host gets them from nix, so its file has them.
 brew:
   environment:
     HOMEBREW_NO_ENV_HINTS: "1"
@@ -8,18 +10,18 @@ brew:
   brews:
     - age
     - aria2
-    - atuin
-    - bash
-    - bash-preexec
+    # - atuin
+    # - bash
+    # - bash-preexec
     - bat
-    - black
+    # - black
     - btop
-    - carapace
+    # - carapace
     - cf-terraforming
-    - coreutils
-    - defaultbrowser
+    # - coreutils
+    # - defaultbrowser
     - delve
-    - direnv
+    # - direnv
     - duf
     - dust
     - erdtree
@@ -27,41 +29,41 @@ brew:
     - fd
     - ffmpeg
     - ffmpegthumbnailer
-    - fish
+    # - fish
     - flarectl
-    - forgit
-    - fzf
+    # - forgit
+    # - fzf
     - ggh
-    - gh
+    # - gh
     - ghorg
     - ghq
     - git
     - git-crypt
-    - git-delta
+    # - git-delta
     - git-extras
     - git-filter-repo
     - gitleaks
     # backup-home --tar gnutar runs gtar.
-    - gnu-tar
-    - gnupg
+    # - gnu-tar
+    # - gnupg
     - go
     - gofumpt
     - golangci-lint
     - gopls
     - grc
-    - grip
+    # - grip
     - imagemagick
     - jq
-    - just
+    # - just
     - lsd
-    - lua-language-server
+    # - lua-language-server
     - macmon
     - magic-wormhole
     - mas
     - mpv
     # Mirrors nix-darwin's ncurses install; keg-only, unused by tmux.conf.
-    - ncurses
-    - neovim
+    # - ncurses
+    # - neovim
     - nixfmt
     - node
     - nushell
@@ -70,35 +72,35 @@ brew:
     - pandoc
     - parallel
     - pigz
-    - pinentry
+    # - pinentry
     - poppler
     - pre-commit
     - prettier
     - pv
-    - pyright
+    # - pyright
     - ranger
-    - rbw
+    # - rbw
     - rclone
     - ripgrep
     - ruff
     - rumdl
-    - rust
+    # - rust
     - rust-analyzer
     - shellcheck
     - shfmt
     - sops
-    - starship
+    # - starship
     - staticcheck
     - statix
     - stylua
     - swiftformat
     - terraform-docs
-    - tinymist
+    # - tinymist
     - tmux
-    - tmuxinator
+    # - tmuxinator
     - tree
     # nvim-treesitter compiles parsers with it.
-    - tree-sitter-cli
+    # - tree-sitter-cli
     - treefmt
     - typos-cli
     - typst
@@ -107,18 +109,18 @@ brew:
     - watchman
     - wget
     - yazi
-    - z.lua
+    # - z.lua
     - zapp
     - zoxide
-    - zsh
-    - zsh-autosuggestions
-    - zsh-history-substring-search
-    - zsh-syntax-highlighting
+    # - zsh
+    # - zsh-autosuggestions
+    # - zsh-history-substring-search
+    # - zsh-syntax-highlighting
   casks:
     - amethyst
     - bitwarden
     - firefox@developer-edition
-    - font-hack-nerd-font
+    # - font-hack-nerd-font
     - hammerspoon
     - kitty
     - mac-mouse-fix

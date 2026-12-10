@@ -1,10 +1,11 @@
 # Packages mini and the mooing laptops share. Host files add their own
 # entries: maps merge by key, brew lists append.
 
-cargo:
-  packages:
-    genpass:
-      version: 0.5.1
+# Off: nix-config installs it.
+# cargo:
+#   packages:
+#     genpass:
+#       version: 0.5.1
 
 curlShell:
   "https://antigravity.google/cli/install.sh":

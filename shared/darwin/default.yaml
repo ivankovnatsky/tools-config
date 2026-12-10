@@ -1,22 +1,26 @@
 # macOS config mini and the mooing laptops share; host files add the rest.
+# Commented includes: nix-config still manages them. Active ones carry only
+# what nix-config's local.tools handed to tools.
 include:
   - home/packages/common.yaml
   - home/packages/npm.yaml
   - home/packages/uv.yaml
-  - home/packages/go.yaml
+  # - home/packages/go.yaml
   - home/packages/brew.yaml
-  - home/files/fetch.yaml
+  # - home/files/fetch.yaml
   - home/files/home.yaml
-  - system/files/system.yaml
-  - home/gitRepos/repos.yaml
+  # - system/files/system.yaml
+  # - home/gitRepos/repos.yaml
+  - ../base/home/pi/links.yaml
+  - ../base/home/pi/templates.yaml
   - home/skills/qmd.yaml
-  - home/defaults/settings.yaml
-  - home/dock/others.yaml
+  # - home/defaults/settings.yaml
+  # - home/dock/others.yaml
   - home/settingsctl/settings.yaml
-  - system/settingsctl/settings.yaml
+  # - system/settingsctl/settings.yaml
   - home/mac-mouse-fix/plist.yaml
-  - home/launchd/label-prefix.yaml
-  - home/icloud/launchd.yaml
+  # - home/launchd/label-prefix.yaml
+  # - home/icloud/launchd.yaml
   - home/settings.yaml
 
 # Cutover from nix-darwin (tools' nixDarwin section): boots out
