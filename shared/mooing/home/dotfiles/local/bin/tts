@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# uv and ffmpeg come from PATH; uv runs the engines that need their own deps.
+exec /opt/homebrew/bin/uv run --quiet --script ${toolsPath}/packages/tts/tts.py "$@"

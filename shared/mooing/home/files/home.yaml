@@ -40,10 +40,6 @@ files:
     source: shared/mooing/home/dotfiles/local/bin/terminal-app-profile
     mode: "0755"
     onChange: ${localBin}/terminal-app-profile
-  # Voice download as nix-config's piperVoices activation; piper-tts via uv.
-  - target: ${localBin}/piper-uk
-    source: shared/mooing/home/dotfiles/local/bin/piper-uk
-    mode: "0755"
   - source: ${toolsPath}/packages/aws-profile/aws-profile.sh
     target: ${localBin}/aws-profile
     mode: "0755"

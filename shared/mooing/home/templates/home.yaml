@@ -12,12 +12,9 @@ templates:
       GO111MODULE=on
       GOPATH=${home}/.go
     mode: "0644"
-  holos-uk:
-    path: ${localBin}/holos-uk
-    file: shared/mooing/home/dotfiles/local/bin/holos-uk
-    mode: "0755"
-  # Downloads its model on first run (nix-config: supertonicModel activation).
-  supertonic-uk:
-    path: ${localBin}/supertonic-uk
-    file: shared/mooing/home/dotfiles/local/bin/supertonic-uk
+  # Fetches engine models and Piper voices on first use (nix-config:
+  # supertonicModel and piperVoices activations).
+  tts:
+    path: ${localBin}/tts
+    file: shared/mooing/home/dotfiles/local/bin/tts
     mode: "0755"
