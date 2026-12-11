@@ -1,0 +1,68 @@
+# tools packages/ that are plain scripts or files, installed into the uv bin
+# dir under the names nix-config expects there. Wrapped deps come from PATH:
+# find-grep (rg, fzf, bat, nvim), ghq-cd (ghq, fzf), gwq-merge (git, gwq, jq),
+# nvim-find-edit (rg), torrent-dl (fish), diff-deep (delta), ranger-scope
+# (gpg, bat, ffmpegthumbnailer, ...).
+files:
+  - source: ${toolsPath}/packages/eat/eat.sh
+    target: ${uvBin}/eat
+    mode: "0755"
+  - source: ${toolsPath}/packages/find-grep/find-grep.sh
+    target: ${uvBin}/find-grep
+    mode: "0755"
+  - source: ${toolsPath}/packages/ghq-cd/ghq-cd.sh
+    target: ${uvBin}/ghq-cd
+    mode: "0755"
+  - source: ${toolsPath}/packages/go-lint-wrapper/go-lint-wrapper.sh
+    target: ${uvBin}/go-lint-wrapper
+    mode: "0755"
+  - source: ${toolsPath}/packages/gpg-edit/gpg-edit.sh
+    target: ${uvBin}/gpg-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/gwq-merge/gwq-merge.sh
+    target: ${uvBin}/gwq-merge
+    mode: "0755"
+  - source: ${toolsPath}/packages/image-meta/image-meta.sh
+    target: ${uvBin}/image-meta
+    mode: "0755"
+  - source: ${toolsPath}/packages/nix-gc/nix-gc.sh
+    target: ${uvBin}/nix-gc
+    mode: "0755"
+  - source: ${toolsPath}/packages/nix-generate-sha/nix-generate-sha.sh
+    target: ${uvBin}/nix-generate-sha
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-edit-staged/nvim-edit-staged.sh
+    target: ${uvBin}/nvim-edit-staged
+    mode: "0755"
+  - source: ${toolsPath}/packages/nvim-find-edit/nvim-find-edit.sh
+    target: ${uvBin}/nvim-find-edit
+    mode: "0755"
+  - source: ${toolsPath}/packages/path-copy/path-copy.sh
+    target: ${uvBin}/path-copy
+    mode: "0755"
+  - source: ${toolsPath}/packages/restart/restart.sh
+    target: ${uvBin}/restart
+    mode: "0755"
+  - source: ${toolsPath}/packages/statix-wrapper/statix-wrapper.sh
+    target: ${uvBin}/statix-wrapper
+    mode: "0755"
+  - source: ${toolsPath}/packages/tac/tac.sh
+    target: ${uvBin}/tac
+    mode: "0755"
+  - source: ${toolsPath}/packages/tmux-attach/tmux-attach.sh
+    target: ${uvBin}/tmux-attach
+    mode: "0755"
+  - source: ${toolsPath}/packages/torrent-dl/torrent-dl.fish
+    target: ${uvBin}/torrent-dl
+    mode: "0755"
+  - source: shared/base/home/dotfiles/local/bin/diff-deep
+    target: ${uvBin}/diff-deep
+    mode: "0755"
+  # kitty watcher (kitty.conf `watcher`), not a command.
+  - source: ${toolsPath}/packages/kitty-title-prefix/kitty-title-prefix.py
+    target: ${uvBin}/kitty-title-prefix.py
+    mode: "0644"
+  # ranger preview_script: ranger's scope.sh with video previews on and a gpg case.
+  - source: shared/base/home/dotfiles/config/ranger/scope.sh
+    target: ${uvBin}/ranger-scope
+    mode: "0755"

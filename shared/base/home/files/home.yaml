@@ -75,6 +75,3 @@ files:
   - target: ~/.gnupg/gpg.conf
     source: shared/base/home/dotfiles/gnupg/gpg.conf
     mode: "0600"
-  - target: ~/.local/bin/diff-deep
-    source: shared/base/home/dotfiles/local/bin/diff-deep
-    mode: "0755"

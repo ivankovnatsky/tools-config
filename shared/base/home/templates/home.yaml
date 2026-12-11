@@ -1,6 +1,6 @@
 templates:
   # nix-config: tools packages/turnoff (exec settings turnoff).
   turnoff:
-    path: ~/.local/bin/turnoff
+    path: ${uvBin}/turnoff
     file: shared/base/home/dotfiles/local/bin/turnoff
     mode: "0755"
