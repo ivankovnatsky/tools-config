@@ -3,6 +3,7 @@
 include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
+  - ../../shared/darwin/home/icloud/launchd.yaml
   - home/sops/sops.yaml
   # - home/sops/launchd.yaml
   - home/files/home.yaml
@@ -46,40 +47,40 @@ include:
   # - home/media/templates.yaml
   # - home/media/launchd.yaml
   # - home/media/mgmt.yaml
-  # - home/miniserve/sops.yaml
-  # - home/miniserve/templates.yaml
-  # - home/miniserve/launchd.yaml
+  - home/miniserve/sops.yaml
+  - home/miniserve/templates.yaml
+  - home/miniserve/launchd.yaml
   # - home/navidrome/sops.yaml
   # - home/navidrome/launchd.yaml
   # - home/nextdns/sops.yaml
   # - home/nextdns/mgmt.yaml
   - home/notifications/launchd.yaml
-  # - home/podservice/sops.yaml
-  # - home/podservice/templates.yaml
-  # - home/podservice/launchd.yaml
+  - home/podservice/sops.yaml
+  - home/podservice/templates.yaml
+  - home/podservice/launchd.yaml
   # - home/power/launchd.yaml
   # - system/power/launchd.yaml
   - home/qmd/links.yaml
   - home/qmd/launchd.yaml
-  # - home/rabbitmq/templates.yaml
-  # - home/rabbitmq/launchd.yaml
+  - home/rabbitmq/templates.yaml
+  - home/rabbitmq/launchd.yaml
   # - home/rbw/fetch.yaml
   # - home/rbw/templates.yaml
-  # - home/reposync/sops.yaml
-  # - home/reposync/templates.yaml
-  # - home/reposync/launchd.yaml
+  - home/reposync/sops.yaml
+  - home/reposync/templates.yaml
+  - home/reposync/launchd.yaml
   - home/settings-daemon/launchd.yaml
   # - home/stash/sops.yaml
   # - home/stash/fetch.yaml
   # - home/stash/templates.yaml
   # - home/stash/launchd.yaml
-  # - home/syncthing/sops.yaml
-  # - home/syncthing/launchd.yaml
-  # - home/syncthing/mgmt.yaml
+  - home/syncthing/sops.yaml
+  - home/syncthing/launchd.yaml
+  - home/syncthing/mgmt.yaml
   # - system/tailscale/files.yaml
   # - system/tailscale/launchd.yaml
   # - home/tmuxinator/templates.yaml
-  # - home/tools/launchd.yaml
+  - home/tools/launchd.yaml
   - home/unison/templates.yaml
   - home/unison/launchd.yaml
   - home/templates/dotfiles.yaml

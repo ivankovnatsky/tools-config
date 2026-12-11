@@ -1,6 +1,6 @@
 sops:
   secrets:
-    forgejo-user-name: { key: forgejo/users/forgejoUser/name }
+    # forgejo-user-name: home/sops/sops.yaml (shared with reposync).
     forgejo-token: { key: forgejo/users/forgejoUser/token }
     forgejo-admin-name: { key: forgejo/users/forgejoAdmin/name }
     forgejo-admin-password: { key: forgejo/users/forgejoAdmin/password }

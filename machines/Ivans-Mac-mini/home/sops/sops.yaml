@@ -10,15 +10,16 @@ sops:
       restartUnits:
         - launchd:com.ivankovnatsky.battery-monitoring-serve
         - launchd:com.ivankovnatsky.battery-monitoring-check
+    external-domain:
+      key: externalDomain
+      restartUnits:
+        - launchd:com.ivankovnatsky.caddy
+        - launchd:com.ivankovnatsky.mailpit
+    forgejo-user-name: { key: forgejo/users/forgejoUser/name }
     # Off: nix-config still owns their consumers; enable with the first tools
     # include that references them.
     # email: { key: email }
     # anthropic-api-key: { key: anthropicApiKey }
     # github-token: { key: githubToken }
-    # external-domain:
-    #   key: externalDomain
-    #   restartUnits:
-    #     - launchd:com.ivankovnatsky.caddy
-    #     - launchd:com.ivankovnatsky.mailpit
     # discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
     # youtube-client-secret: { key: youtube/clientSecret }

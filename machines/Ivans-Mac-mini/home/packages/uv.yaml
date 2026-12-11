@@ -19,8 +19,7 @@ uv:
     subs:
       source: git+file://${toolsPath}#subdirectory=packages/subs
       binary: subs
-    # Off: nix-config installs it.
-    # podservice:
-    #   source: git+https://github.com/ivankovnatsky/podservice.git
-    #   binary: podservice
-    #   restartUnits: [launchd:com.ivankovnatsky.podservice]
+    podservice:
+      source: git+https://github.com/ivankovnatsky/podservice.git
+      binary: podservice
+      restartUnits: [launchd:com.ivankovnatsky.podservice]
