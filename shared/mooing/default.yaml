@@ -28,7 +28,7 @@ include:
   # - home/rbw/templates.yaml
   # - home/reposync/templates.yaml
   # - home/reposync/launchd.yaml
-  # - home/settings-daemon/launchd.yaml
+  - home/settings-daemon/launchd.yaml
   # - home/syncthing/launchd.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml
