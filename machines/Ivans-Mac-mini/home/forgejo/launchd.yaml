@@ -27,4 +27,4 @@ launchd:
         done
       command: |-
         /opt/homebrew/bin/forgejo web \
-        --config ${renderedDir}/forgejo-app.ini
+        --config ${forgejoDir}/app.ini

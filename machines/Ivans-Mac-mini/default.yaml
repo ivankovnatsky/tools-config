@@ -14,10 +14,10 @@ include:
   - home/battery-monitoring/sops.yaml
   - home/battery-monitoring/templates.yaml
   - home/battery-monitoring/launchd.yaml
-  # - home/beszel/sops.yaml
-  # - home/beszel/fetch.yaml
-  # - home/beszel/launchd.yaml
-  # - home/beszel/mgmt.yaml
+  - home/beszel/sops.yaml
+  - home/beszel/fetch.yaml
+  - home/beszel/launchd.yaml
+  - home/beszel/mgmt.yaml
   # - system/beszel/sops.yaml
   # - system/beszel/launchd.yaml
   # - home/caddy/files.yaml
@@ -28,17 +28,17 @@ include:
   # - system/dns/templates.yaml
   # - system/dns/launchd.yaml
   # - home/env/templates.yaml
-  # - home/forgejo/sops.yaml
-  # - home/forgejo/templates.yaml
-  # - home/forgejo/launchd.yaml
-  # - home/forgejo/mgmt.yaml
-  # - home/gatus/templates.yaml
-  # - home/gatus/launchd.yaml
+  - home/forgejo/sops.yaml
+  - home/forgejo/templates.yaml
+  - home/forgejo/launchd.yaml
+  - home/forgejo/mgmt.yaml
+  - home/gatus/templates.yaml
+  - home/gatus/launchd.yaml
   # - home/ghorg/templates.yaml
   - home/hammerspoon/templates.yaml
-  # - home/jellyfin/sops.yaml
-  # - home/jellyfin/launchd.yaml
-  # - home/jellyfin/mgmt.yaml
+  - home/jellyfin/sops.yaml
+  - home/jellyfin/launchd.yaml
+  - home/jellyfin/mgmt.yaml
   # shared/base keeps these off for the other hosts.
   - ../../shared/base/home/kitty/files.yaml
   - ../../shared/base/home/kitty/templates.yaml
@@ -47,16 +47,16 @@ include:
   # - system/mailpit/sops.yaml
   # - system/mailpit/templates.yaml
   # - system/mailpit/launchd.yaml
-  # - home/media/sops.yaml
-  # - home/media/fetch.yaml
-  # - home/media/templates.yaml
-  # - home/media/launchd.yaml
-  # - home/media/mgmt.yaml
+  - home/media/sops.yaml
+  - home/media/fetch.yaml
+  - home/media/templates.yaml
+  - home/media/launchd.yaml
+  - home/media/mgmt.yaml
   - home/miniserve/sops.yaml
   - home/miniserve/templates.yaml
   - home/miniserve/launchd.yaml
-  # - home/navidrome/sops.yaml
-  # - home/navidrome/launchd.yaml
+  - home/navidrome/sops.yaml
+  - home/navidrome/launchd.yaml
   # - home/nextdns/sops.yaml
   # - home/nextdns/mgmt.yaml
   - home/notifications/launchd.yaml
@@ -75,10 +75,10 @@ include:
   - home/reposync/templates.yaml
   - home/reposync/launchd.yaml
   - home/settings-daemon/launchd.yaml
-  # - home/stash/sops.yaml
-  # - home/stash/fetch.yaml
-  # - home/stash/templates.yaml
-  # - home/stash/launchd.yaml
+  - home/stash/sops.yaml
+  - home/stash/fetch.yaml
+  - home/stash/templates.yaml
+  - home/stash/launchd.yaml
   - home/syncthing/sops.yaml
   - home/syncthing/launchd.yaml
   - home/syncthing/mgmt.yaml
@@ -91,7 +91,7 @@ include:
   - home/templates/dotfiles.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml
-  # - home/packages/go.yaml
+  - home/packages/go.yaml
   - home/packages/brew.yaml
   # shared/darwin's defaults and Dock folders, for mini only until the laptops move.
   - ../../shared/darwin/home/defaults/settings.yaml

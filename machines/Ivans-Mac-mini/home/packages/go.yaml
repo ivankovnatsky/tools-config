@@ -3,7 +3,9 @@ go:
     gatus:
       source: github.com/TwiN/gatus/v5
       binary: gatus
+      version: v5.37.0
       restartUnits: [launchd:com.ivankovnatsky.gatus]
-    xcaddy:
-      source: github.com/caddyserver/xcaddy/cmd/xcaddy
-      binary: xcaddy
+    # Off: nix-config still builds caddy; enable with home/caddy/files.yaml.
+    # xcaddy:
+    #   source: github.com/caddyserver/xcaddy/cmd/xcaddy
+    #   binary: xcaddy

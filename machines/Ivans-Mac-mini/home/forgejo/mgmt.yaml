@@ -2,7 +2,7 @@ mgmt:
   forgejo:
     baseUrl: http://${localAddress}:3300
     forgejoBin: /opt/homebrew/bin/forgejo
-    configFile: ${renderedDir}/forgejo-app.ini
+    configFile: ${forgejoDir}/app.ini
     workPath: ${forgejoDir}
     tokenFile: ${forgejoDir}/mgmt-token
     users:

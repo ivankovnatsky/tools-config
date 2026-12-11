@@ -10,7 +10,7 @@ brew:
     - fish
     - forgit
     - name: forgejo
-      # restartUnits: [launchd:com.ivankovnatsky.forgejo]
+      restartUnits: [launchd:com.ivankovnatsky.forgejo]
     - fzf
     - git-delta
     - grip
@@ -20,7 +20,7 @@ brew:
     - name: miniserve
       restartUnits: [launchd:com.ivankovnatsky.miniserve]
     - name: navidrome
-      # restartUnits: [launchd:com.ivankovnatsky.navidrome]
+      restartUnits: [launchd:com.ivankovnatsky.navidrome]
     # gpg-agent.conf and rbw use pinentry-tty.
     - pinentry
     # ranger scope.sh previews: odt2txt, 7zz (sevenzip), gstat (coreutils).
@@ -34,15 +34,15 @@ brew:
       restartUnits: [launchd:com.ivankovnatsky.syncthing]
     - name: tailscale
       # restartUnits: [launchd:com.tailscale.tailscaled]
-    # - name: transmission-cli
-    #   restartUnits: [launchd:com.ivankovnatsky.transmission]
+    - name: transmission-cli
+      restartUnits: [launchd:com.ivankovnatsky.transmission]
     - unison
     # arch-wiki-sync: bsdtar runs zstd for .pkg.tar.zst.
     - zstd
   casks:
     - google-chrome
     - name: jellyfin
-      # restartUnits: [launchd:com.ivankovnatsky.jellyfin]
+      restartUnits: [launchd:com.ivankovnatsky.jellyfin]
     - losslessswitcher
     - mullvad-vpn
     - silicon-labs-vcp-driver
