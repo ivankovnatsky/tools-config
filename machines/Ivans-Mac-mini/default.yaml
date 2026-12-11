@@ -82,7 +82,6 @@ include:
   # - home/tools/launchd.yaml
   # - home/unison/templates.yaml
   # - home/unison/launchd.yaml
-  # - home/files/scripts.yaml
   - home/files/links.yaml
   - home/templates/dotfiles.yaml
   - home/packages/common.yaml
