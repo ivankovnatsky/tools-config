@@ -41,51 +41,10 @@ files:
   #   source: shared/mooing/home/dotfiles/local/bin/terminal-app-profile
   #   mode: "0755"
   #   onChange: ${localBin}/terminal-app-profile
-  # - source: ${toolsPath}/packages/aws-profile/aws-profile.sh
-  #   target: ${localBin}/aws-profile
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/eat/eat.sh
-  #   target: ${localBin}/eat
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/find-grep/find-grep.sh
-  #   target: ${localBin}/find-grep
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/ghq-cd/ghq-cd.sh
-  #   target: ${localBin}/ghq-cd
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/go-lint-wrapper/go-lint-wrapper.sh
-  #   target: ${localBin}/go-lint-wrapper
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/gpg-edit/gpg-edit.sh
-  #   target: ${localBin}/gpg-edit
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/gwq-merge/gwq-merge.sh
-  #   target: ${localBin}/gwq-merge
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/image-meta/image-meta.sh
-  #   target: ${localBin}/image-meta
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/kitty-copy/kitty-copy.sh
-  #   target: ${localBin}/kitty-copy
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/nvim-edit-staged/nvim-edit-staged.sh
-  #   target: ${localBin}/nvim-edit-staged
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/nvim-find-edit/nvim-find-edit.sh
-  #   target: ${localBin}/nvim-find-edit
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/path-copy/path-copy.sh
-  #   target: ${localBin}/path-copy
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/restart/restart.sh
-  #   target: ${localBin}/restart
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/tac/tac.sh
-  #   target: ${localBin}/tac
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/tmux-attach/tmux-attach.sh
-  #   target: ${localBin}/tmux-attach
-  #   mode: "0755"
-  # - source: ${toolsPath}/packages/torrent-dl/torrent-dl.fish
-  #   target: ${localBin}/torrent-dl
-  #   mode: "0755"
+  # tools packages/ scripts.
+  - source: ${toolsPath}/packages/aws-profile/aws-profile.sh
+    target: ${uvBin}/aws-profile
+    mode: "0755"
+  - source: ${toolsPath}/packages/kitty-copy/kitty-copy.sh
+    target: ${uvBin}/kitty-copy
+    mode: "0755"

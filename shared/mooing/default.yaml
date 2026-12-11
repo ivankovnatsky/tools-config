@@ -37,6 +37,7 @@ include:
   # - home/files/fetch.yaml
   - home/files/home.yaml
   - home/files/links.yaml
+  - home/tts/templates.yaml
   - home/skills/sources.yaml
   # - home/templates/home.yaml
   # - home/defaults/settings.yaml

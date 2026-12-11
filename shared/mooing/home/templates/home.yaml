@@ -12,9 +12,3 @@ templates:
       GO111MODULE=on
       GOPATH=${home}/.go
     mode: "0644"
-  # Fetches engine models and Piper voices on first use (nix-config:
-  # supertonicModel and piperVoices activations).
-  tts:
-    path: ${localBin}/tts
-    file: shared/mooing/home/dotfiles/local/bin/tts
-    mode: "0755"
