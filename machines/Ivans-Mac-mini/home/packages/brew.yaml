@@ -21,6 +21,8 @@ brew:
       restartUnits: [launchd:com.ivankovnatsky.miniserve]
     - name: navidrome
       # restartUnits: [launchd:com.ivankovnatsky.navidrome]
+    # gpg-agent.conf and rbw use pinentry-tty.
+    - pinentry
     # ranger scope.sh previews: odt2txt, 7zz (sevenzip), gstat (coreutils).
     # - odt2txt
     - name: rabbitmq

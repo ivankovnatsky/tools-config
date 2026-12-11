@@ -7,6 +7,8 @@ include:
   - home/sops/sops.yaml
   # - home/sops/launchd.yaml
   - home/files/home.yaml
+  # Firefox extensions; shared/darwin keeps it off for the laptops.
+  - ../../shared/darwin/home/files/fetch.yaml
   - home/agent-sessions/templates.yaml
   - home/arch-wiki/launchd.yaml
   - home/battery-monitoring/sops.yaml
@@ -33,11 +35,14 @@ include:
   # - home/gatus/templates.yaml
   # - home/gatus/launchd.yaml
   # - home/ghorg/templates.yaml
-  # - home/hammerspoon/templates.yaml
+  - home/hammerspoon/templates.yaml
   # - home/jellyfin/sops.yaml
   # - home/jellyfin/launchd.yaml
   # - home/jellyfin/mgmt.yaml
-  # - home/kitty/templates.yaml
+  # shared/base keeps these off for the other hosts.
+  - ../../shared/base/home/kitty/files.yaml
+  - ../../shared/base/home/kitty/templates.yaml
+  - home/kitty/templates.yaml
   - home/mac-mouse-fix/launchd.yaml
   # - system/mailpit/sops.yaml
   # - system/mailpit/templates.yaml
@@ -79,7 +84,7 @@ include:
   - home/syncthing/mgmt.yaml
   # - system/tailscale/files.yaml
   # - system/tailscale/launchd.yaml
-  # - home/tmuxinator/templates.yaml
+  - home/tmuxinator/templates.yaml
   - home/tools/launchd.yaml
   - home/unison/templates.yaml
   - home/unison/launchd.yaml

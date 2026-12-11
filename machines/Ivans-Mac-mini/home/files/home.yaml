@@ -17,13 +17,13 @@ files:
   #   source: machines/Ivans-Mac-mini/home/dotfiles/local/bin/gh-auth-login
   #   mode: "0755"
   #   onChange: ~/.local/bin/gh-auth-login
-  # - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
-  #   source: "machines/Ivans-Mac-mini/home/dotfiles/Library/Application Support/Firefox/Profiles/default/user.js"
-  #   mode: "0644"
-  # - target: "~/Library/Application Support/Firefox/profiles.ini"
-  #   source: "shared/darwin/home/dotfiles/Library/Application Support/Firefox/profiles.ini"
-  #   mode: "0644"
-  #   backup: false
+  - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
+    source: "machines/Ivans-Mac-mini/home/dotfiles/Library/Application Support/Firefox/Profiles/default/user.js"
+    mode: "0644"
+  - target: "~/Library/Application Support/Firefox/profiles.ini"
+    source: "shared/darwin/home/dotfiles/Library/Application Support/Firefox/profiles.ini"
+    mode: "0644"
+    backup: false
   - target: ~/.pi/agent/settings.json
     source: machines/Ivans-Mac-mini/home/dotfiles/pi/agent/settings.json
     mode: "0644"
@@ -31,8 +31,8 @@ files:
   - target: ~/.pi/agent/models.json
     source: machines/Ivans-Mac-mini/home/dotfiles/pi/agent/models.json
     mode: "0644"
-  # - target: ${externalStoragePath}/.opentofu/plugin-cache
-  #   directory: true
+  - target: ${externalStoragePath}/.opentofu/plugin-cache
+    directory: true
   # - target: ~/.ssh/authorized_keys
   #   source: machines/Ivans-Mac-mini/home/dotfiles/ssh/authorized_keys
   #   mode: "0600"
@@ -41,3 +41,18 @@ files:
   - source: shared/base/home/dotfiles/config/yazi/scripts/gpg-preview
     target: ${uvBin}/yazi-gpg-preview
     mode: "0755"
+  # shared/darwin's entries for these are off for the laptops.
+  - target: ~/.config/amethyst/amethyst.yml
+    source: shared/darwin/home/dotfiles/config/amethyst/amethyst.yml
+    mode: "0644"
+    onChange: >-
+      pkill -x Amethyst; for i in 1 2 3 4 5 6 7 8 9 10; do
+      pgrep -xq Amethyst || break; sleep 0.5; done;
+      open -g -b com.amethyst.Amethyst
+  - target: ~/.gnupg/gpg-agent.conf
+    source: shared/darwin/home/dotfiles/gnupg/gpg-agent.conf
+    mode: "0600"
+    onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
+  - target: ~/.config/fish/functions/wt.fish
+    source: shared/darwin/home/dotfiles/config/fish/functions/wt.fish
+    mode: "0644"
