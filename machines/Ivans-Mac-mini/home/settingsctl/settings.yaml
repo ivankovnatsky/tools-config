@@ -1,5 +1,8 @@
 settingsctl:
   fullDiskAccess:
+    # tools launchd jobs run /bin/bash; without FDA for /bin/bash they get
+    # EPERM on /Volumes/Storage and iCloud Drive. settingsctl matches by the
+    # shown name, so add /bin/bash once by hand (+, Cmd-Shift-G, /bin/bash).
     - bash
     - smbd
     # nix-config's daemon and sops-nix.

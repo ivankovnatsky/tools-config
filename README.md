@@ -76,14 +76,16 @@ source "$HOME/.local/bin/env"
 # Clone tools where shared/base/default.yaml installs its packages from (toolsPath)
 git clone git@github.com:ivankovnatsky/tools.git ~/Sources/github.com/ivankovnatsky/tools
 
-# Install tools CLI into an isolated venv
-uv tool install "git+file://$HOME/Sources/github.com/ivankovnatsky/tools"
+# Install tools CLI into an isolated venv (--force reinstalls it after the
+# tools repo changes; --managed-python matches how tools installs itself)
+uv tool install --force --managed-python "git+file://$HOME/Sources/github.com/ivankovnatsky/tools"
 # Or skip the install and run it from the checkout (not uvx: it caches a
 # stale build); the first deploy then installs tools itself:
 #   uv run --project ~/Sources/github.com/ivankovnatsky/tools tools deploy --config .
 # Never `sudo uv run`: uv then recreates the checkout's .venv as root.
 # Deploy with the installed tools (below); after changing the tools repo,
-# pick up its new code with:
+# pick up its new code with the uv install above, or upgrade every uv
+# package (slow) with:
 #   sudo "$(command -v tools)" deploy --config . --update --scope uv
 
 # Clone this repo
@@ -97,6 +99,15 @@ cd ~/Sources/github.com/ivankovnatsky/tools-config
 sudo "$(command -v tools)" deploy --config . --machine <machine>
 sudo "$(command -v tools)" deploy --config . --machine <machine>
 ```
+
+macOS permissions: tools launchd jobs run `/bin/bash`, which needs Full Disk
+Access, or jobs that touch an external volume or iCloud Drive fail with
+"Operation not permitted". Add it once by hand: System Settings > Privacy &
+Security > Full Disk Access, +, Cmd-Shift-G, `/bin/bash` (or
+`settings fulldiskaccess open`). settingsctl's `fullDiskAccess` list matches
+entries by their shown name ("bash"), so it can't tell `/bin/bash` from
+another bash yet. Then restart the failed jobs with
+`launchctl kickstart -k gui/$(id -u)/com.ivankovnatsky.<label>`.
 
 ## Usage
 
