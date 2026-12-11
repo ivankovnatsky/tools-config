@@ -88,8 +88,11 @@ include:
   - home/packages/uv.yaml
   # - home/packages/go.yaml
   - home/packages/brew.yaml
-  # - home/defaults/settings.yaml
-  # - home/dock/apps.yaml
+  # shared/darwin's defaults and Dock folders, for mini only until the laptops move.
+  - ../../shared/darwin/home/defaults/settings.yaml
+  - home/defaults/settings.yaml
+  - home/dock/apps.yaml
+  - ../../shared/darwin/home/dock/others.yaml
   - home/settingsctl/settings.yaml
   # - system/settingsctl/settings.yaml
   # - system/users/ivan.yaml

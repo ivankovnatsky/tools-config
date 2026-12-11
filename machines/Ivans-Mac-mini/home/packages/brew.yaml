@@ -3,6 +3,8 @@
 brew:
   brews:
     - autossh
+    # settingsctl defaultBrowser.
+    - defaultbrowser
     # - name: dnsmasq
     #   restartUnits: [launchd:com.ivankovnatsky.dnsmasq]
     - fish

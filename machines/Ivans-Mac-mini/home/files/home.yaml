@@ -1,5 +1,9 @@
 # Commented entries: nix-config manages them.
 files:
+  # screencapture's location (shared/darwin defaults) must exist.
+  - target: ~/Screenshots
+    directory: true
+    mode: "0755"
   # launchd jobs and GUI apps read this, not the shell-only UV_* vars.
   - target: ~/.config/uv/uv.toml
     source: machines/Ivans-Mac-mini/home/dotfiles/config/uv/uv.toml
