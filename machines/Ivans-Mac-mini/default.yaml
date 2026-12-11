@@ -68,7 +68,7 @@ include:
   # - home/reposync/sops.yaml
   # - home/reposync/templates.yaml
   # - home/reposync/launchd.yaml
-  # - home/settings-daemon/launchd.yaml
+  - home/settings-daemon/launchd.yaml
   # - home/stash/sops.yaml
   # - home/stash/fetch.yaml
   # - home/stash/templates.yaml
