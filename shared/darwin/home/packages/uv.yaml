@@ -14,3 +14,8 @@ uv:
     launchd-mgmt:
       source: git+file://${toolsPath}#subdirectory=packages/launchd-mgmt
       binary: launchd-mgmt
+    # a3 gets it from nix-config: it needs dbus-python, which uv can't build there.
+    settingsctl:
+      source: git+file://${toolsPath}#subdirectory=packages/settingsctl
+      binary: settings
+      restartUnits: [launchd:com.ivankovnatsky.settings-daemon]
