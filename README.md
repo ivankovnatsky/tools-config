@@ -81,6 +81,8 @@ uv tool install "git+file://$HOME/Sources/github.com/ivankovnatsky/tools"
 # Or skip the install and run it from the checkout (not uvx: it caches a
 # stale build); the first deploy then installs tools itself:
 #   uv run --project ~/Sources/github.com/ivankovnatsky/tools tools deploy --config .
+# Never under sudo: uv then recreates the checkout's .venv as root. Deploy
+# as root with the installed tools (below).
 
 # Clone this repo
 git clone git@github.com:ivankovnatsky/tools-config.git ~/Sources/github.com/ivankovnatsky/tools-config
