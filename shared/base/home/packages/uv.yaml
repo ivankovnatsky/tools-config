@@ -67,11 +67,6 @@ uv:
     reposync:
       source: git+file://${toolsPath}#subdirectory=packages/reposync
       binary: reposync
-    # Off: nix-config installs it for settings-daemon (a3 needs dbus-python
-    # from nix). On when the daemon's job moves to tools, with restartUnits.
-    # settingsctl:
-    #   source: git+file://${toolsPath}#subdirectory=packages/settingsctl
-    #   binary: settings
     syncthing-mgmt:
       source: git+file://${toolsPath}#subdirectory=packages/syncthing-mgmt
       binary: syncthing-mgmt
