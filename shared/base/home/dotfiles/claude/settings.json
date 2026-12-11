@@ -71,5 +71,17 @@
     "type": "command"
   },
   "theme": "dark",
-  "tui": "default"
+  "tui": "default",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/notes-reminder.py"
+          }
+        ]
+      }
+    ]
+  }
 }
