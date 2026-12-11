@@ -81,8 +81,10 @@ uv tool install "git+file://$HOME/Sources/github.com/ivankovnatsky/tools"
 # Or skip the install and run it from the checkout (not uvx: it caches a
 # stale build); the first deploy then installs tools itself:
 #   uv run --project ~/Sources/github.com/ivankovnatsky/tools tools deploy --config .
-# Never under sudo: uv then recreates the checkout's .venv as root. Deploy
-# as root with the installed tools (below).
+# Never `sudo uv run`: uv then recreates the checkout's .venv as root.
+# Deploy with the installed tools (below); after changing the tools repo,
+# pick up its new code with:
+#   sudo "$(command -v tools)" deploy --config . --update --scope uv
 
 # Clone this repo
 git clone git@github.com:ivankovnatsky/tools-config.git ~/Sources/github.com/ivankovnatsky/tools-config
@@ -102,9 +104,12 @@ sudo "$(command -v tools)" deploy --config . --machine <machine>
 # Deploy config for this host (sudo: daemons, /etc files, system defaults,
 # settingsctl and users need root; tools drops to the user for the rest)
 just deploy
+# Same without just (fish: sudo (command -v tools) deploy --config .)
+sudo "$(command -v tools)" deploy --config .
 
 # Dry-run — show what would change
 just diff
+tools diff --config .
 
 # Format all files
 just format
