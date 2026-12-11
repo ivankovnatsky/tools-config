@@ -3,14 +3,14 @@
 include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
-  # - home/sops/sops.yaml
+  - home/sops/sops.yaml
   # - home/sops/launchd.yaml
   - home/files/home.yaml
   # - home/agent-sessions/templates.yaml
   # - home/arch-wiki/launchd.yaml
-  # - home/battery-monitoring/sops.yaml
-  # - home/battery-monitoring/templates.yaml
-  # - home/battery-monitoring/launchd.yaml
+  - home/battery-monitoring/sops.yaml
+  - home/battery-monitoring/templates.yaml
+  - home/battery-monitoring/launchd.yaml
   # - home/beszel/sops.yaml
   # - home/beszel/fetch.yaml
   # - home/beszel/launchd.yaml

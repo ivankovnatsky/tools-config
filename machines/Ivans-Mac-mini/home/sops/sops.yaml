@@ -5,18 +5,20 @@ sops:
   secretsDir: ${secretsDir}
   defaultSopsFile: ${homeWorkPath}/Sources/github.com/ivankovnatsky/tools-config/secrets/default.yaml
   secrets:
-    email: { key: email }
-    anthropic-api-key: { key: anthropicApiKey }
-    github-token: { key: githubToken }
-    external-domain:
-      key: externalDomain
-      restartUnits:
-        - launchd:com.ivankovnatsky.caddy
-        - launchd:com.ivankovnatsky.mailpit
-    discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
     discord-webhook-notifications:
       key: discord/webhooks/notifications
       restartUnits:
         - launchd:com.ivankovnatsky.battery-monitoring-serve
         - launchd:com.ivankovnatsky.battery-monitoring-check
-    youtube-client-secret: { key: youtube/clientSecret }
+    # Off: nix-config still owns their consumers; enable with the first tools
+    # include that references them.
+    # email: { key: email }
+    # anthropic-api-key: { key: anthropicApiKey }
+    # github-token: { key: githubToken }
+    # external-domain:
+    #   key: externalDomain
+    #   restartUnits:
+    #     - launchd:com.ivankovnatsky.caddy
+    #     - launchd:com.ivankovnatsky.mailpit
+    # discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
+    # youtube-client-secret: { key: youtube/clientSecret }

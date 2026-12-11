@@ -20,5 +20,5 @@ launchd:
         ${uvBin}/battery-monitoring check \
         --url http://127.0.0.1:8787/soc \
         --threshold 25 --debounce 1 --interval 30 \
-        --shutdown --shutdown-cmd '${uvBin}/settings turnoff' \
+        --shutdown --shutdown-cmd ${uvBin}/turnoff \
         --webhook-file ${sopsPath:discord-webhook-notifications}

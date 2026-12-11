@@ -6,14 +6,12 @@ uv:
     # Off: nix-config never installed it; enable when ranger moves to tools.
     # ranger scope.sh xlsx preview.
     # xlsx2csv: {}
-    # Off: nix-config installs it for its launchd jobs. On with
-    # home/battery-monitoring/launchd.yaml (restartUnits only reach tools jobs).
-    # battery-monitoring:
-    #   source: git+file://${toolsPath}#subdirectory=packages/battery-monitoring
-    #   binary: battery-monitoring
-    #   restartUnits:
-    #     - launchd:com.ivankovnatsky.battery-monitoring-serve
-    #     - launchd:com.ivankovnatsky.battery-monitoring-check
+    battery-monitoring:
+      source: git+file://${toolsPath}#subdirectory=packages/battery-monitoring
+      binary: battery-monitoring
+      restartUnits:
+        - launchd:com.ivankovnatsky.battery-monitoring-serve
+        - launchd:com.ivankovnatsky.battery-monitoring-check
     notifications:
       source: git+file://${toolsPath}#subdirectory=packages/notifications
       binary: notifications
