@@ -79,7 +79,7 @@ defaults:
       SpellcheckLanguage:
         - en-US
       SyncDisabled: true
-      TranslateEnabled: true
+      TranslateEnabled: false
     org.gpgtools.pinentry-mac:
       UseKeychain: false
     org.hammerspoon.Hammerspoon:
