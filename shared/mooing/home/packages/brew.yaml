@@ -13,7 +13,6 @@ brew:
     - aws-sso-cli
     - awscli
     - bun
-    - cowsay
     - curlie
     - displayplacer
     # - dockutil
