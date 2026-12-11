@@ -6,8 +6,8 @@ include:
   - home/sops/sops.yaml
   # - home/sops/launchd.yaml
   - home/files/home.yaml
-  # - home/agent-sessions/templates.yaml
-  # - home/arch-wiki/launchd.yaml
+  - home/agent-sessions/templates.yaml
+  - home/arch-wiki/launchd.yaml
   - home/battery-monitoring/sops.yaml
   - home/battery-monitoring/templates.yaml
   - home/battery-monitoring/launchd.yaml
@@ -37,7 +37,7 @@ include:
   # - home/jellyfin/launchd.yaml
   # - home/jellyfin/mgmt.yaml
   # - home/kitty/templates.yaml
-  # - home/mac-mouse-fix/launchd.yaml
+  - home/mac-mouse-fix/launchd.yaml
   # - system/mailpit/sops.yaml
   # - system/mailpit/templates.yaml
   # - system/mailpit/launchd.yaml
@@ -53,14 +53,14 @@ include:
   # - home/navidrome/launchd.yaml
   # - home/nextdns/sops.yaml
   # - home/nextdns/mgmt.yaml
-  # - home/notifications/launchd.yaml
+  - home/notifications/launchd.yaml
   # - home/podservice/sops.yaml
   # - home/podservice/templates.yaml
   # - home/podservice/launchd.yaml
   # - home/power/launchd.yaml
   # - system/power/launchd.yaml
-  # - home/qmd/links.yaml
-  # - home/qmd/launchd.yaml
+  - home/qmd/links.yaml
+  - home/qmd/launchd.yaml
   # - home/rabbitmq/templates.yaml
   # - home/rabbitmq/launchd.yaml
   # - home/rbw/fetch.yaml
@@ -80,8 +80,8 @@ include:
   # - system/tailscale/launchd.yaml
   # - home/tmuxinator/templates.yaml
   # - home/tools/launchd.yaml
-  # - home/unison/templates.yaml
-  # - home/unison/launchd.yaml
+  - home/unison/templates.yaml
+  - home/unison/launchd.yaml
   - home/templates/dotfiles.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml

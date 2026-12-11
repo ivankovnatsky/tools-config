@@ -32,9 +32,9 @@ brew:
       # restartUnits: [launchd:com.tailscale.tailscaled]
     # - name: transmission-cli
     #   restartUnits: [launchd:com.ivankovnatsky.transmission]
-    # - unison
+    - unison
     # arch-wiki-sync: bsdtar runs zstd for .pkg.tar.zst.
-    # - zstd
+    - zstd
   casks:
     - google-chrome
     - name: jellyfin
