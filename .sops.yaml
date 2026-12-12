@@ -8,9 +8,7 @@ keys:
   - &macbook-air-user age13qs0kqn9gnyuv30xehzls8cvshs372j0g02lthfvn36s53erp4tsy2n854
   # Separate Mooing identity: only the Mooing machines can read their secrets,
   # and they are not recipients of the shared secrets/default.yaml.
-  - &mooings-macbook-pro age1rmjy5v2zgh6uqmhc0d05acusfexu6vcg0vqs6u2nv7xdpe8ckfnsms6jmw
   - &mooing 96AD12B9B3F7D65047FDC1095662DFA75DBE66B9
-  - &mooings-macbook-pro-user age1cxxw85gqay2ltggz605hulzv7jk8ejzna54hqcd4ja9pejgpvcgswmekdy
   - &mooings-macbook-air age1h2nc87pmhgy5h40gysa0wv82tfj06vv049y549afx9l08sldfqrsnzpd0a
   - &mooings-macbook-air-user age1ms32wqejsmx5urq5eph0y3khffmjtjllvultk8qjl37n44jjraxqp72dna
 
@@ -21,8 +19,6 @@ creation_rules:
     - pgp:
       - *mooing
       age:
-      - *mooings-macbook-pro
-      - *mooings-macbook-pro-user
       - *mooings-macbook-air
       - *mooings-macbook-air-user
   - path_regex: secrets/.*\.yaml$
