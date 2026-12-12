@@ -11,6 +11,4 @@ settingsctl:
   loginItems:
     - Hammerspoon
     - Mac Mouse Fix
-  # Off: nix-config sets them.
-  # appearanceInit: true
-  # defaultBrowser: firefoxdeveloperedition
+  appearanceInit: true

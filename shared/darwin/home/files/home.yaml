@@ -5,24 +5,24 @@ files:
   - target: ~/.grok/config.toml
     source: shared/base/home/dotfiles/grok/config.toml
     mode: "0644"
-  # Off: nix-config manages them.
-  # - target: ~/.config/amethyst/amethyst.yml
-  #   source: shared/darwin/home/dotfiles/config/amethyst/amethyst.yml
-  #   mode: "0644"
-  #   onChange: >-
-  #     pkill -x Amethyst; for i in 1 2 3 4 5 6 7 8 9 10; do
-  #     pgrep -xq Amethyst || break; sleep 0.5; done;
-  #     open -g -b com.amethyst.Amethyst
-  # - target: ~/.gnupg/gpg-agent.conf
-  #   source: shared/darwin/home/dotfiles/gnupg/gpg-agent.conf
-  #   mode: "0600"
-  #   onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
-  # - target: ~/.config/fish/functions/wt.fish
-  #   source: shared/darwin/home/dotfiles/config/fish/functions/wt.fish
-  #   mode: "0644"
-  # - target: ~/Screenshots
-  #   directory: true
-  #   mode: "0755"
+  - target: ~/.config/amethyst/amethyst.yml
+    source: shared/darwin/home/dotfiles/config/amethyst/amethyst.yml
+    mode: "0644"
+    onChange: >-
+      pkill -x Amethyst; for i in 1 2 3 4 5 6 7 8 9 10; do
+      pgrep -xq Amethyst || break; sleep 0.5; done;
+      open -g -b com.amethyst.Amethyst
+  - target: ~/.gnupg/gpg-agent.conf
+    source: shared/darwin/home/dotfiles/gnupg/gpg-agent.conf
+    mode: "0600"
+    onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
+  - target: ~/.config/fish/functions/wt.fish
+    source: shared/darwin/home/dotfiles/config/fish/functions/wt.fish
+    mode: "0644"
+  # screencapture's location (defaults/settings.yaml) must exist.
+  - target: ~/Screenshots
+    directory: true
+    mode: "0755"
   # Sentinel skips the first-run dialog (default browser, usage stats); policies can't without MDM.
   - target: "~/Library/Application Support/Google/Chrome/First Run"
     source: "shared/darwin/home/dotfiles/Library/Application Support/Google/Chrome/First Run"
@@ -37,3 +37,7 @@ files:
   - target: "~/Library/Application Support/Google/Chrome/External Extensions/nngceckbapebfimnlniiiahkandclblb.json"
     source: "shared/darwin/home/dotfiles/Library/Application Support/Google/Chrome/External Extensions/nngceckbapebfimnlniiiahkandclblb.json"
     mode: "0644"
+  # tools packages/yazi-gpg-preview; gpg and bat from PATH.
+  - source: shared/base/home/dotfiles/config/yazi/scripts/gpg-preview
+    target: ${uvBin}/yazi-gpg-preview
+    mode: "0755"

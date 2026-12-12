@@ -1,6 +1,5 @@
 # Not ported: mkpasswd (brew whois does not build it).
-# Commented entries: nix-config installs them, or (fish, forgit, fzf,
-# git-delta, grip, rust) only one host gets them from nix, so its file has them.
+# Commented entries: nix-config installs them.
 brew:
   environment:
     HOMEBREW_NO_ENV_HINTS: "1"
@@ -10,18 +9,19 @@ brew:
   brews:
     - age
     - aria2
-    # - atuin
+    - atuin
     # - bash
-    # - bash-preexec
+    - bash-preexec
     - bat
     # - black
     - btop
-    # - carapace
+    - carapace
     - cf-terraforming
     # - coreutils
-    # - defaultbrowser
+    # settingsctl defaultBrowser.
+    - defaultbrowser
     - delve
-    # - direnv
+    - direnv
     - duf
     - dust
     - erdtree
@@ -29,29 +29,29 @@ brew:
     - fd
     - ffmpeg
     - ffmpegthumbnailer
-    # - fish
+    - fish
     - flarectl
-    # - forgit
-    # - fzf
+    - forgit
+    - fzf
     - ggh
-    # - gh
+    - gh
     - ghorg
     - ghq
     - git
     - git-crypt
-    # - git-delta
+    - git-delta
     - git-extras
     - git-filter-repo
     - gitleaks
     # backup-home --tar gnutar runs gtar.
     # - gnu-tar
-    # - gnupg
+    - gnupg
     - go
     - gofumpt
     - golangci-lint
     - gopls
     - grc
-    # - grip
+    - grip
     - imagemagick
     - jq
     # - just
@@ -72,32 +72,36 @@ brew:
     - pandoc
     - parallel
     - pigz
-    # - pinentry
+    # gpg-agent.conf and rbw use pinentry-tty.
+    - pinentry
     - poppler
     - pre-commit
     - prettier
     - pv
     # - pyright
     - ranger
-    # - rbw
+    - rbw
     - rclone
     - ripgrep
     - ruff
     - rumdl
-    # - rust
+    # cargo for the cargo packages (common.yaml).
+    - rust
     - rust-analyzer
     - shellcheck
     - shfmt
     - sops
-    # - starship
+    - starship
     - staticcheck
     - statix
     - stylua
     - swiftformat
+    - name: syncthing
+      restartUnits: [launchd:com.ivankovnatsky.syncthing]
     - terraform-docs
     # - tinymist
     - tmux
-    # - tmuxinator
+    - tmuxinator
     - tree
     # nvim-treesitter compiles parsers with it.
     # - tree-sitter-cli
@@ -109,18 +113,18 @@ brew:
     - watchman
     - wget
     - yazi
-    # - z.lua
+    - z.lua
     - zapp
     - zoxide
     # - zsh
-    # - zsh-autosuggestions
-    # - zsh-history-substring-search
-    # - zsh-syntax-highlighting
+    - zsh-autosuggestions
+    - zsh-history-substring-search
+    - zsh-syntax-highlighting
   casks:
     - amethyst
     - bitwarden
     - firefox@developer-edition
-    # - font-hack-nerd-font
+    - font-hack-nerd-font
     - hammerspoon
     - kitty
     - mac-mouse-fix
