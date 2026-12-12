@@ -1,4 +1,4 @@
-# Neovim config (vim.pack), apart from home.yaml: mini keeps nixvim.
+# Neovim config (vim.pack), apart from home.yaml: the laptops keep nixvim.
 files:
   - dir: shared/base/home/dotfiles/config/nvim
     target: ~/.config/nvim
