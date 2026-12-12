@@ -1,14 +1,17 @@
 settingsctl:
   fullDiskAccess:
+    # tools launchd jobs run /bin/bash and read iCloud Drive. settingsctl
+    # matches by the shown name, so add /bin/bash once by hand (+,
+    # Cmd-Shift-G, /bin/bash).
+    - bash
     - sshd-keygen-wrapper
   accessibility:
     - bash
   loginItems:
     - Amethyst
     - Bitwarden
-    # nix-config installs NextDNS there.
-    - ${home}/Applications/Home Manager Apps/NextDNS.app
-  # Off: nix-config sets them.
-  # Every deploy, as nix-config's activation; skips when already at the model's mode.
-  # scalingInit: true
-  # defaultBrowser: chrome
+    # home/nextdns/fetch.yaml installs it.
+    - /Applications/NextDNS.app
+  # Every deploy, as nix-config's activation was; skips when already at the model's mode.
+  scalingInit: true
+  defaultBrowser: chrome

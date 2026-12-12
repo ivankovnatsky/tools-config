@@ -1,20 +1,20 @@
 # User files for Mooings-MacBook-Air and Mooings-MacBook-Pro
 # (nix-config: machines/.mooing/home plus the shared home/ modules).
 
-# Commented entries: nix-config manages them.
+# Commented entries: not deployed on the laptops.
 files:
-  # - target: ~/.config/fish/conf.d/mooing.fish
-  #   source: shared/mooing/home/dotfiles/config/fish/conf.d/mooing.fish
-  #   mode: "0644"
-  # - target: ~/.config/shell/mooing.sh
-  #   source: shared/mooing/home/dotfiles/config/shell/mooing.sh
-  #   mode: "0644"
+  - target: ~/.config/fish/conf.d/mooing.fish
+    source: shared/mooing/home/dotfiles/config/fish/conf.d/mooing.fish
+    mode: "0644"
+  - target: ~/.config/shell/mooing.sh
+    source: shared/mooing/home/dotfiles/config/shell/mooing.sh
+    mode: "0644"
   # - target: ~/.config/uv/uv.toml
   #   source: shared/mooing/home/dotfiles/config/uv/uv.toml
   #   mode: "0644"
-  # - target: ~/.config/direnv/lib/mise.sh
-  #   source: shared/mooing/home/dotfiles/config/direnv/lib/mise.sh
-  #   mode: "0644"
+  - target: ~/.config/direnv/lib/mise.sh
+    source: shared/mooing/home/dotfiles/config/direnv/lib/mise.sh
+    mode: "0644"
   - target: ~/.config/workmux/config.yaml
     source: shared/mooing/home/dotfiles/config/workmux/config.yaml
     mode: "0644"
@@ -22,25 +22,25 @@ files:
     source: shared/mooing/home/dotfiles/pi/agent/settings.json
     mode: "0644"
     backup: false
-  # - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
-  #   source: "shared/mooing/home/dotfiles/Library/Application Support/Firefox/Profiles/default/user.js"
-  #   mode: "0644"
-  # - target: "~/Library/Application Support/Firefox/profiles.ini"
-  #   source: "shared/darwin/home/dotfiles/Library/Application Support/Firefox/profiles.ini"
-  #   mode: "0644"
-  #   backup: false
-  # - target: ~/.hammerspoon/init.lua
-  #   source: shared/mooing/home/dotfiles/hammerspoon/init.lua
-  #   mode: "0644"
-  #   onChange: >-
-  #     pkill -x Hammerspoon; for i in 1 2 3 4 5 6 7 8 9 10; do
-  #     pgrep -xq Hammerspoon || break; sleep 0.5; done;
-  #     open -g -a Hammerspoon
+  - target: "~/Library/Application Support/Firefox/Profiles/default/user.js"
+    source: "shared/mooing/home/dotfiles/Library/Application Support/Firefox/Profiles/default/user.js"
+    mode: "0644"
+  - target: "~/Library/Application Support/Firefox/profiles.ini"
+    source: "shared/darwin/home/dotfiles/Library/Application Support/Firefox/profiles.ini"
+    mode: "0644"
+    backup: false
+  - target: ~/.hammerspoon/init.lua
+    source: shared/mooing/home/dotfiles/hammerspoon/init.lua
+    mode: "0644"
+    onChange: >-
+      pkill -x Hammerspoon; for i in 1 2 3 4 5 6 7 8 9 10; do
+      pgrep -xq Hammerspoon || break; sleep 0.5; done;
+      open -g -a Hammerspoon
   # Own scripts
-  # - target: ${localBin}/terminal-app-profile
-  #   source: shared/mooing/home/dotfiles/local/bin/terminal-app-profile
-  #   mode: "0755"
-  #   onChange: ${localBin}/terminal-app-profile
+  - target: ${localBin}/terminal-app-profile
+    source: shared/mooing/home/dotfiles/local/bin/terminal-app-profile
+    mode: "0755"
+    onChange: ${localBin}/terminal-app-profile
   # tools packages/ scripts.
   - source: ${toolsPath}/packages/aws-profile/aws-profile.sh
     target: ${uvBin}/aws-profile

@@ -28,8 +28,3 @@ uv:
     screenshot-ocr:
       source: git+file://${toolsPath}#subdirectory=packages/screenshot-ocr
       binary: screenshot-ocr
-    # Off: nix-config installs it.
-    # nix-config had it in a python3 env with the cli extra.
-    # jira:
-    #   source: jira[cli]
-    #   binary: jirashell

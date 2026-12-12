@@ -11,3 +11,8 @@
 npm:
   packages:
     defuddle: {}
+
+# genpass comes from shared/darwin. treefmt runs deadnix from PATH.
+cargo:
+  packages:
+    deadnix: {}

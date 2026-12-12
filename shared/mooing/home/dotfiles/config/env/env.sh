@@ -1,4 +1,15 @@
 # Session environment for sh-family shells. Sourced by ~/.profile.
+# Nix profiles while nix is installed, per-user first; ~/.profile then puts
+# Homebrew ahead. Above the guard: nested login shells reorder PATH from
+# /etc/paths.
+for dir in /run/current-system/sw/bin "/etc/profiles/per-user/${USER:-$(id -un)}/bin"; do
+  if [ -d "$dir" ]; then
+    PATH=$(printf '%s' ":$PATH:" | sed "s|:$dir:|:|g; s|^:||; s|:$||")
+    export PATH="$dir:$PATH"
+  fi
+done
+unset dir
+
 if [ -n "${__TOOLS_ENV_SOURCED-}" ]; then return; fi
 export __TOOLS_ENV_SOURCED=1
 

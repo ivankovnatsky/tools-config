@@ -1,48 +1,60 @@
 # Shared by Mooings-MacBook-Air and Mooings-MacBook-Pro
 # (nix-config: machines/.mooing). Host files set hostName.
-# Commented includes: nix-config still manages them. Active ones carry only
-# what nix-config's local.tools handed to tools.
+# Commented includes: nix-config still manages them.
 include:
-  # - home/sops/sops.yaml
+  - home/sops/sops.yaml
   # - home/sops/launchd.yaml
-  # - home/agent-sessions/templates.yaml
-  # - home/aws/sops.yaml
-  # - home/aws/templates.yaml
+  # Shell and CLI dotfiles; shared/base keeps these off for a3.
+  # nvim stays on nixvim (shared/base home/files/nvim.yaml).
+  - ../base/home/files/home.yaml
+  - ../base/home/files/fetch.yaml
+  - ../base/home/gitRepos/repos.yaml
+  - ../base/home/gwq/templates.yaml
+  - ../base/home/hunk/files.yaml
+  - ../base/home/hunk/templates.yaml
+  - ../base/home/kitty/files.yaml
+  - ../base/home/kitty/templates.yaml
+  - home/agent-sessions/templates.yaml
+  - home/aws/sops.yaml
+  - home/aws/templates.yaml
+  # nix-darwin runs it until the cutover.
   # - home/battery/launchd.yaml
   # - system/dns/launchd.yaml
-  # - home/env/templates.yaml
-  # - home/ghorg/templates.yaml
-  # - home/git/sops.yaml
-  # - home/git/templates.yaml
-  # - home/icloud/launchd.yaml
-  # - home/kitty/templates.yaml
-  # - home/mac-mouse-fix/launchd.yaml
-  # - home/mise/templates.yaml
-  # - home/nextdns/sops.yaml
-  # - home/nextdns/fetch.yaml
-  # - home/nextdns/launchd.yaml
-  # - home/nextdns/mgmt.yaml
-  # - home/qmd/launchd.yaml
-  # - home/rbw/sops.yaml
-  # - home/rbw/fetch.yaml
-  # - home/rbw/templates.yaml
-  # - home/reposync/templates.yaml
-  # - home/reposync/launchd.yaml
+  - home/env/templates.yaml
+  - home/ghorg/templates.yaml
+  - home/git/sops.yaml
+  - home/git/templates.yaml
+  - home/icloud/launchd.yaml
+  - home/kitty/templates.yaml
+  - home/mac-mouse-fix/launchd.yaml
+  - home/mise/templates.yaml
+  - home/nextdns/sops.yaml
+  - home/nextdns/fetch.yaml
+  - home/nextdns/launchd.yaml
+  - home/nextdns/mgmt.yaml
+  - home/qmd/launchd.yaml
+  - home/rbw/sops.yaml
+  - home/rbw/fetch.yaml
+  - home/rbw/templates.yaml
+  - home/reposync/templates.yaml
+  - home/reposync/launchd.yaml
   - home/settings-daemon/launchd.yaml
-  # - home/syncthing/launchd.yaml
+  - home/syncthing/launchd.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml
-  # - home/packages/go.yaml
+  # shared/darwin keeps its go list off: mini has its own.
+  - ../darwin/home/packages/go.yaml
+  - home/packages/go.yaml
   - home/packages/brew.yaml
-  # - home/files/fetch.yaml
+  - home/files/fetch.yaml
   - home/files/home.yaml
   - home/files/links.yaml
   - home/tts/templates.yaml
   - home/skills/sources.yaml
-  # - home/templates/home.yaml
-  # - home/defaults/settings.yaml
+  - home/templates/home.yaml
+  - home/defaults/settings.yaml
   # - system/defaults/settings.yaml
-  # - home/dock/apps.yaml
+  - home/dock/apps.yaml
   - home/settingsctl/settings.yaml
   # - system/users/mooing.yaml
   - home/settings.yaml
