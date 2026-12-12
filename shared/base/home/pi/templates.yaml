@@ -6,7 +6,5 @@ templates:
     mode: "0600"
     content:
       anthropic:
-        # sops-nix decrypts it while nix-config owns sops; tools' own sops
-        # section would give ${sopsPath:anthropic-api-key}.
-        key: "!cat ${home}/.config/sops-nix/secrets/anthropic-api-key"
+        key: "!cat ${anthropicApiKeyFile}"
         type: api_key
