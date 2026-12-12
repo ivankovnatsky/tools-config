@@ -26,15 +26,15 @@ include:
   - home/beszel/fetch.yaml
   - home/beszel/launchd.yaml
   - home/beszel/mgmt.yaml
-  # - system/beszel/sops.yaml
-  # - system/beszel/launchd.yaml
-  # - home/caddy/files.yaml
-  # - system/caddy/sops.yaml
-  # - system/caddy/files.yaml
-  # - system/caddy/launchd.yaml
-  # - system/dns/sops.yaml
-  # - system/dns/templates.yaml
-  # - system/dns/launchd.yaml
+  - system/beszel/sops.yaml
+  - system/beszel/launchd.yaml
+  - home/caddy/files.yaml
+  - system/caddy/sops.yaml
+  - system/caddy/files.yaml
+  - system/caddy/launchd.yaml
+  - system/dns/sops.yaml
+  - system/dns/templates.yaml
+  - system/dns/launchd.yaml
   - home/env/templates.yaml
   - home/forgejo/sops.yaml
   - home/forgejo/templates.yaml
@@ -52,9 +52,9 @@ include:
   - ../../shared/base/home/kitty/templates.yaml
   - home/kitty/templates.yaml
   - home/mac-mouse-fix/launchd.yaml
-  # - system/mailpit/sops.yaml
-  # - system/mailpit/templates.yaml
-  # - system/mailpit/launchd.yaml
+  - system/mailpit/sops.yaml
+  - system/mailpit/templates.yaml
+  - system/mailpit/launchd.yaml
   - home/media/sops.yaml
   - home/media/fetch.yaml
   - home/media/templates.yaml
@@ -72,7 +72,7 @@ include:
   - home/podservice/templates.yaml
   - home/podservice/launchd.yaml
   # - home/power/launchd.yaml
-  # - system/power/launchd.yaml
+  - system/power/launchd.yaml
   - home/qmd/links.yaml
   - home/qmd/launchd.yaml
   - home/rabbitmq/templates.yaml
@@ -90,8 +90,8 @@ include:
   - home/syncthing/sops.yaml
   - home/syncthing/launchd.yaml
   - home/syncthing/mgmt.yaml
-  # - system/tailscale/files.yaml
-  # - system/tailscale/launchd.yaml
+  - system/tailscale/files.yaml
+  - system/tailscale/launchd.yaml
   - home/tmuxinator/templates.yaml
   - home/tools/launchd.yaml
   - home/unison/templates.yaml
@@ -107,6 +107,5 @@ include:
   # - system/settingsctl/settings.yaml
   # - system/users/ivan.yaml
   - home/settings.yaml
-  # Enable with shared/darwin's nixDarwin.takeOver; keep it last so it
-  # overrides the daemon paths above.
-  # - system/root-secrets.yaml
+  # Keep it last so it overrides the daemon paths above.
+  - system/root-secrets.yaml

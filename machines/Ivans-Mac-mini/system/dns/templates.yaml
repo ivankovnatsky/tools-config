@@ -1,7 +1,6 @@
-# Configs for the root dns daemons. daemonConfigDir is the user's renderedDir
-# until system/root-secrets.yaml (cutover) points it at
-# /var/db/tools/secrets/rendered;
-# daemonDomainFile is the external domain file caddy and mailpit read.
+# Configs for the root dns daemons. system/root-secrets.yaml points
+# daemonConfigDir at /var/db/tools/secrets/rendered; daemonDomainFile is the
+# external domain file caddy and mailpit read.
 vars:
   daemonConfigDir: ${renderedDir}
   daemonDomainFile: ${sopsPath:external-domain}

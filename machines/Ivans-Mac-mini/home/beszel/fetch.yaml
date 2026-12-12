@@ -1,15 +1,13 @@
 fetch:
-  # Off: nix-config's root beszel-agent daemon still runs; enable with
-  # system/beszel.
-  # /Volumes/Storage/Data/.local/bin/beszel-agent:
-  #   url: https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel-agent_darwin_arm64.tar.gz
-  #   sha256: 9246065f680cdb0af2885b7bf5876dc45b754019f2c90eb28550cf45db978eb8
-  #   install: |
-  #     tar -xzf "$src" beszel-agent
-  #     mv beszel-agent "$out"
-  #   mode: "0755"
-  #   restartUnits:
-  #     - launchd:com.ivankovnatsky.beszel-agent
+  /Volumes/Storage/Data/.local/bin/beszel-agent:
+    url: https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel-agent_darwin_arm64.tar.gz
+    sha256: 9246065f680cdb0af2885b7bf5876dc45b754019f2c90eb28550cf45db978eb8
+    install: |
+      tar -xzf "$src" beszel-agent
+      mv beszel-agent "$out"
+    mode: "0755"
+    restartUnits:
+      - launchd:com.ivankovnatsky.beszel-agent
   /Volumes/Storage/Data/.local/bin/beszel-hub:
     url: https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_darwin_arm64.tar.gz
     sha256: 39778df5354656697ef49f01422910c89b7300126cd38ece007b504821ecded9

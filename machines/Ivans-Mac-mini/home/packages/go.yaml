@@ -14,7 +14,7 @@ go:
     username:
       source: github.com/ivankovnatsky/username
       binary: username
-    # Off: nix-config still builds caddy; enable with home/caddy/files.yaml.
-    # xcaddy:
-    #   source: github.com/caddyserver/xcaddy/cmd/xcaddy
-    #   binary: xcaddy
+    # Builds caddy (home/caddy/files.yaml).
+    xcaddy:
+      source: github.com/caddyserver/xcaddy/cmd/xcaddy
+      binary: xcaddy

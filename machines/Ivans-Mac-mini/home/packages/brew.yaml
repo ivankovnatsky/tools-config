@@ -1,15 +1,14 @@
-# Commented entries and restartUnits: nix-config still installs those
-# packages and runs the launchd jobs.
+# Commented entries: nix-config still installs those packages.
 brew:
   brews:
     - autossh
     - black
-    # - name: dnsmasq
-    #   restartUnits: [launchd:com.ivankovnatsky.dnsmasq]
+    - name: dnsmasq
+      restartUnits: [launchd:com.ivankovnatsky.dnsmasq]
     - name: forgejo
       restartUnits: [launchd:com.ivankovnatsky.forgejo]
-    # - name: mailpit
-    #   restartUnits: [launchd:com.ivankovnatsky.mailpit]
+    - name: mailpit
+      restartUnits: [launchd:com.ivankovnatsky.mailpit]
     - lua-language-server
     - make
     - name: miniserve
@@ -23,10 +22,10 @@ brew:
     - name: rabbitmq
       restartUnits: [launchd:com.ivankovnatsky.rabbitmq]
     # - sevenzip
-    # - name: stubby
-    #   restartUnits: [launchd:com.ivankovnatsky.stubby]
+    - name: stubby
+      restartUnits: [launchd:com.ivankovnatsky.stubby]
     - name: tailscale
-      # restartUnits: [launchd:com.tailscale.tailscaled]
+      restartUnits: [launchd:com.tailscale.tailscaled]
     - tinymist
     - name: transmission-cli
       restartUnits: [launchd:com.ivankovnatsky.transmission]
