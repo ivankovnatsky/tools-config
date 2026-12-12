@@ -1,0 +1,8 @@
+# Neovim config (vim.pack), apart from home.yaml: mini keeps nixvim.
+files:
+  - dir: shared/base/home/dotfiles/config/nvim
+    target: ~/.config/nvim
+  - target: ~/.config/nvim/lua/config/pack.lua
+    source: shared/base/home/dotfiles/config/nvim/lua/config/pack.lua
+    onChange: nvim --headless +qa
+    onUpdate: nvim --headless "+lua vim.pack.update(nil, { force = true })" +qa

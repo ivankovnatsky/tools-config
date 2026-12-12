@@ -19,8 +19,6 @@ files:
     target: ~/.config/lsd
   - dir: shared/base/home/dotfiles/config/mpv
     target: ~/.config/mpv
-  - dir: shared/base/home/dotfiles/config/nvim
-    target: ~/.config/nvim
   - dir: shared/base/home/dotfiles/config/ranger
     target: ~/.config/ranger
   - dir: shared/base/home/dotfiles/config/shell
@@ -54,10 +52,6 @@ files:
   - target: ~/.config/bat/config
     source: shared/base/home/dotfiles/config/bat/config
     onChange: if command -v bat >/dev/null; then bat cache --build; fi
-  - target: ~/.config/nvim/lua/config/pack.lua
-    source: shared/base/home/dotfiles/config/nvim/lua/config/pack.lua
-    onChange: nvim --headless +qa
-    onUpdate: nvim --headless "+lua vim.pack.update(nil, { force = true })" +qa
   - target: ~/.ssh/config
     source: shared/base/home/dotfiles/ssh/config
     mode: "0600"

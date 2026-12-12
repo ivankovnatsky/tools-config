@@ -3,6 +3,7 @@
 include:
   # - home/files/fetch.yaml
   # - home/files/home.yaml
+  # - home/files/nvim.yaml
   # - home/kitty/files.yaml
   # - home/kitty/templates.yaml
   # - system/files/system.yaml
