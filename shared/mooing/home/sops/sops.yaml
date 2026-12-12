@@ -7,6 +7,5 @@ sops:
     generateSshKey: true
   secretsDir: ${secretsDir}
   defaultSopsFile: ${toolsConfigPath}/secrets/mooing.yaml
-  # Off: nix-config's sops-nix still renders it for pi's auth.json.
-  # secrets:
-  #   anthropic-api-key: { key: anthropicApiKey }
+  secrets:
+    anthropic-api-key: { key: anthropicApiKey }

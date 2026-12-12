@@ -1,9 +1,9 @@
 # Shared by the mooing Macs (Mooings-MacBook-Air)
-# (nix-config: machines/.mooing). Host files set hostName.
+# (nix-config: machines/Mooings-MacBook-Air). Host files set hostName.
 # Commented includes: nix-config still manages them.
 include:
   - home/sops/sops.yaml
-  # - home/sops/launchd.yaml
+  - home/sops/launchd.yaml
   # Shell and CLI dotfiles; shared/base keeps these off for a3.
   # nvim stays on nixvim (shared/base home/files/nvim.yaml).
   - ../base/home/files/home.yaml
@@ -17,9 +17,8 @@ include:
   - home/agent-sessions/templates.yaml
   - home/aws/sops.yaml
   - home/aws/templates.yaml
-  # nix-darwin runs it until the cutover.
-  # - home/battery/launchd.yaml
-  # - system/dns/launchd.yaml
+  - home/battery/launchd.yaml
+  - system/dns/launchd.yaml
   - home/env/templates.yaml
   - home/ghorg/templates.yaml
   - home/git/sops.yaml
@@ -53,7 +52,11 @@ include:
   - home/skills/sources.yaml
   - home/templates/home.yaml
   - home/defaults/settings.yaml
-  # - system/defaults/settings.yaml
+  - system/defaults/settings.yaml
+  - ../darwin/system/settingsctl/settings.yaml
+  # nix-darwin owns /etc until the cutover (nixDarwin.takeOver).
+  # - ../darwin/system/files/system.yaml
+  # - ../base/system/files/system.yaml
   - home/dock/apps.yaml
   - home/settingsctl/settings.yaml
   # - system/users/mooing.yaml
