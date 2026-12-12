@@ -27,6 +27,8 @@ brew:
     # - odt2txt
     - name: rabbitmq
       restartUnits: [launchd:com.ivankovnatsky.rabbitmq]
+    # cargo for genpass (common.yaml).
+    - rust
     # - sevenzip
     # - name: stubby
     #   restartUnits: [launchd:com.ivankovnatsky.stubby]
@@ -34,12 +36,14 @@ brew:
       restartUnits: [launchd:com.ivankovnatsky.syncthing]
     - name: tailscale
       # restartUnits: [launchd:com.tailscale.tailscaled]
+    - tmuxinator
     - name: transmission-cli
       restartUnits: [launchd:com.ivankovnatsky.transmission]
     - unison
     # arch-wiki-sync: bsdtar runs zstd for .pkg.tar.zst.
     - zstd
   casks:
+    - font-hack-nerd-font
     - google-chrome
     - name: jellyfin
       restartUnits: [launchd:com.ivankovnatsky.jellyfin]

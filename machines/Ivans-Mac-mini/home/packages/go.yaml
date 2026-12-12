@@ -5,6 +5,15 @@ go:
       binary: gatus
       version: v5.37.0
       restartUnits: [launchd:com.ivankovnatsky.gatus]
+    go-grip:
+      source: github.com/chrishrb/go-grip
+      binary: go-grip
+    gwq:
+      source: github.com/d-kuro/gwq/cmd/gwq
+      binary: gwq
+    username:
+      source: github.com/ivankovnatsky/username
+      binary: username
     # Off: nix-config still builds caddy; enable with home/caddy/files.yaml.
     # xcaddy:
     #   source: github.com/caddyserver/xcaddy/cmd/xcaddy

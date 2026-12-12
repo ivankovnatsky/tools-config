@@ -1,3 +1,8 @@
+cargo:
+  packages:
+    genpass:
+      version: 0.5.1
+
 pi:
   packages:
     npm:pi-antigravity: {}
