@@ -22,6 +22,7 @@ templates:
     content:
       APP_NAME: Forgejo
       RUN_MODE: prod
+      WORK_PATH: ${forgejoDir}
       server:
         HTTP_ADDR: ${bindAddress}
         HTTP_PORT: 3300
