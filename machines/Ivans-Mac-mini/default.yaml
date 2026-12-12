@@ -71,7 +71,7 @@ include:
   - home/podservice/sops.yaml
   - home/podservice/templates.yaml
   - home/podservice/launchd.yaml
-  # - home/power/launchd.yaml
+  - home/power/launchd.yaml
   - system/power/launchd.yaml
   - home/qmd/links.yaml
   - home/qmd/launchd.yaml
@@ -104,8 +104,11 @@ include:
   - home/defaults/settings.yaml
   - home/dock/apps.yaml
   - home/settingsctl/settings.yaml
-  # - system/settingsctl/settings.yaml
-  # - system/users/ivan.yaml
+  - ../../shared/darwin/system/settingsctl/settings.yaml
+  - system/settingsctl/settings.yaml
+  - system/users/ivan.yaml
+  - ../../shared/base/system/files/system.yaml
+  - system/files/system.yaml
   - home/settings.yaml
   # Keep it last so it overrides the daemon paths above.
   - system/root-secrets.yaml
