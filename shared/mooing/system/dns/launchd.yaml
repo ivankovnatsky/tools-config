@@ -1,9 +1,7 @@
 launchd:
   daemons:
-    # nix-config machines/.mooing/darwin/dns.nix (networking.knownNetworkServices):
-    # clear manual DNS servers and search domains on known services so DHCP
-    # and the NextDNS app decide. nix-darwin did this on every switch; this
-    # runs at boot and whenever the job changes.
+    # Clear manual DNS servers and search domains on known services so DHCP
+    # and the NextDNS app decide. Runs at boot and whenever the job changes.
     dns-reset:
       keepAlive: false
       programArguments:

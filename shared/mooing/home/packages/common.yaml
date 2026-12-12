@@ -1,6 +1,4 @@
-# Packages for the mooing Macs, ported from
-# nix-config (machines/.mooing/darwin/homebrew.nix, .mooing/home/*.nix,
-# home/packages*.nix, home/tools.nix). Entries from shared/base/home/packages/ and
+# Packages for the mooing Macs. Entries from shared/base/home/packages/ and
 # shared/darwin/home/packages/ merge in as dict keys; brew lists append.
 #
 # helm-secrets, kubectl-images and kubectl-view-secret come from release

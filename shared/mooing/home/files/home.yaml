@@ -1,5 +1,4 @@
-# User files for the mooing Macs
-# (nix-config: machines/.mooing/home plus the shared home/ modules).
+# User files for the mooing Macs.
 
 # Commented entries: not deployed on the laptops.
 files:

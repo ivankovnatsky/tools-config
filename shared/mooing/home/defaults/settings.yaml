@@ -1,5 +1,4 @@
-# User macOS defaults shared by the mooing Macs (nix-config: darwin/,
-# machines/.mooing).
+# User macOS defaults shared by the mooing Macs.
 
 defaults:
   user:
