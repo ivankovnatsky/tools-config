@@ -2,32 +2,11 @@
 # packages and runs the launchd jobs.
 brew:
   brews:
-    # Shell dotfiles (shared/base) look for these; shared/darwin keeps them
-    # off for the laptops.
-    - atuin
-    - bash-preexec
-    - carapace
-    - direnv
-    - gh
-    - gnupg
-    - rbw
-    - starship
-    - z.lua
-    - zsh-autosuggestions
-    - zsh-history-substring-search
-    - zsh-syntax-highlighting
     - autossh
-    # settingsctl defaultBrowser.
-    - defaultbrowser
     # - name: dnsmasq
     #   restartUnits: [launchd:com.ivankovnatsky.dnsmasq]
-    - fish
-    - forgit
     - name: forgejo
       restartUnits: [launchd:com.ivankovnatsky.forgejo]
-    - fzf
-    - git-delta
-    - grip
     # - name: mailpit
     #   restartUnits: [launchd:com.ivankovnatsky.mailpit]
     - make
@@ -35,29 +14,21 @@ brew:
       restartUnits: [launchd:com.ivankovnatsky.miniserve]
     - name: navidrome
       restartUnits: [launchd:com.ivankovnatsky.navidrome]
-    # gpg-agent.conf and rbw use pinentry-tty.
-    - pinentry
     # ranger scope.sh previews: odt2txt, 7zz (sevenzip), gstat (coreutils).
     # - odt2txt
     - name: rabbitmq
       restartUnits: [launchd:com.ivankovnatsky.rabbitmq]
-    # cargo for genpass (common.yaml).
-    - rust
     # - sevenzip
     # - name: stubby
     #   restartUnits: [launchd:com.ivankovnatsky.stubby]
-    - name: syncthing
-      restartUnits: [launchd:com.ivankovnatsky.syncthing]
     - name: tailscale
       # restartUnits: [launchd:com.tailscale.tailscaled]
-    - tmuxinator
     - name: transmission-cli
       restartUnits: [launchd:com.ivankovnatsky.transmission]
     - unison
     # arch-wiki-sync: bsdtar runs zstd for .pkg.tar.zst.
     - zstd
   casks:
-    - font-hack-nerd-font
     - google-chrome
     - name: jellyfin
       restartUnits: [launchd:com.ivankovnatsky.jellyfin]

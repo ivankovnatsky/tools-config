@@ -10,6 +10,4 @@ settingsctl:
     - sops-install-secrets
   # Only reports when Location Services is off.
   locationInit: true
-  # shared/darwin's keys, for mini only until the laptops move.
-  appearanceInit: true
   defaultBrowser: firefoxdeveloperedition

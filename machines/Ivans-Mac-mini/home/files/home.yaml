@@ -1,9 +1,5 @@
 # Commented entries: nix-config manages them.
 files:
-  # screencapture's location (shared/darwin defaults) must exist.
-  - target: ~/Screenshots
-    directory: true
-    mode: "0755"
   # launchd jobs and GUI apps read this, not the shell-only UV_* vars.
   - target: ~/.config/uv/uv.toml
     source: machines/Ivans-Mac-mini/home/dotfiles/config/uv/uv.toml
@@ -37,22 +33,3 @@ files:
   #   source: machines/Ivans-Mac-mini/home/dotfiles/ssh/authorized_keys
   #   mode: "0600"
   #   backup: true
-  # tools packages/yazi-gpg-preview; gpg and bat from PATH.
-  - source: shared/base/home/dotfiles/config/yazi/scripts/gpg-preview
-    target: ${uvBin}/yazi-gpg-preview
-    mode: "0755"
-  # shared/darwin's entries for these are off for the laptops.
-  - target: ~/.config/amethyst/amethyst.yml
-    source: shared/darwin/home/dotfiles/config/amethyst/amethyst.yml
-    mode: "0644"
-    onChange: >-
-      pkill -x Amethyst; for i in 1 2 3 4 5 6 7 8 9 10; do
-      pgrep -xq Amethyst || break; sleep 0.5; done;
-      open -g -b com.amethyst.Amethyst
-  - target: ~/.gnupg/gpg-agent.conf
-    source: shared/darwin/home/dotfiles/gnupg/gpg-agent.conf
-    mode: "0600"
-    onChange: if command -v gpgconf >/dev/null; then gpgconf --reload gpg-agent; fi
-  - target: ~/.config/fish/functions/wt.fish
-    source: shared/darwin/home/dotfiles/config/fish/functions/wt.fish
-    mode: "0644"

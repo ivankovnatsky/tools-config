@@ -3,7 +3,6 @@
 include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
-  - ../../shared/darwin/home/icloud/launchd.yaml
   - home/sops/sops.yaml
   # - home/sops/launchd.yaml
   - home/files/home.yaml
@@ -14,12 +13,9 @@ include:
   # Clones skip a non-checkout dir: after the rebuild that drops Home
   # Manager's yazi plugin link, trash ~/.config/yazi/plugins if it remains.
   - ../../shared/base/home/gitRepos/repos.yaml
-  - ../../shared/darwin/home/gitRepos/repos.yaml
   - ../../shared/base/home/gwq/templates.yaml
   - ../../shared/base/home/hunk/files.yaml
   - ../../shared/base/home/hunk/templates.yaml
-  # Firefox extensions; shared/darwin keeps it off for the laptops.
-  - ../../shared/darwin/home/files/fetch.yaml
   - home/agent-sessions/templates.yaml
   - home/arch-wiki/launchd.yaml
   - home/battery-monitoring/sops.yaml
@@ -104,11 +100,8 @@ include:
   - home/packages/uv.yaml
   - home/packages/go.yaml
   - home/packages/brew.yaml
-  # shared/darwin's defaults and Dock folders, for mini only until the laptops move.
-  - ../../shared/darwin/home/defaults/settings.yaml
   - home/defaults/settings.yaml
   - home/dock/apps.yaml
-  - ../../shared/darwin/home/dock/others.yaml
   - home/settingsctl/settings.yaml
   # - system/settingsctl/settings.yaml
   # - system/users/ivan.yaml
