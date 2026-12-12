@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: [Ivans-Mac-mini, Mooings-MacBook-Air, Mooings-MacBook-Pro]
+        machine: [Ivans-Mac-mini, Mooings-MacBook-Air]
         platform: [darwin]
         include:
           - machine: a3
@@ -54,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: [Ivans-Mac-mini, Mooings-MacBook-Air, Mooings-MacBook-Pro]
+        machine: [Ivans-Mac-mini, Mooings-MacBook-Air]
         platform: [darwin]
         include:
           - machine: a3
