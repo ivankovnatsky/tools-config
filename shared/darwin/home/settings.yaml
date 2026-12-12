@@ -3,6 +3,8 @@ vars:
   toolsConfigPath: ${home}/Sources/github.com/ivankovnatsky/tools-config
   secretsDir: ${home}/.local/state/tools/secrets
   renderedDir: ${secretsDir}/rendered
+  # pi auth.json; hosts whose tools sops renders it set ${sopsPath:anthropic-api-key}.
+  anthropicApiKeyFile: ${home}/.config/sops-nix/secrets/anthropic-api-key
 
 paths:
   uv: /opt/homebrew/bin
