@@ -1,4 +1,9 @@
 # Session environment for fish. Sourced by ~/.config/fish/config.fish.
+# Login shell is brew fish, which skips nix-darwin's /etc/fish; config.fish
+# moves Homebrew ahead of these afterwards.
+# Above the guard: nested login shells reorder PATH from /etc/paths.
+fish_add_path --global --move --prepend /etc/profiles/per-user/$USER/bin /run/current-system/sw/bin
+
 set -q __TOOLS_ENV_SOURCED; and return
 set -gx __TOOLS_ENV_SOURCED 1
 

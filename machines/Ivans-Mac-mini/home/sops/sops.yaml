@@ -16,10 +16,12 @@ sops:
         - launchd:com.ivankovnatsky.caddy
         - launchd:com.ivankovnatsky.mailpit
     forgejo-user-name: { key: forgejo/users/forgejoUser/name }
+    # rbw config.
+    email: { key: email }
+    # ghorg config.
+    github-token: { key: githubToken }
     # Off: nix-config still owns their consumers; enable with the first tools
     # include that references them.
-    # email: { key: email }
     # anthropic-api-key: { key: anthropicApiKey }
-    # github-token: { key: githubToken }
     # discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
     # youtube-client-secret: { key: youtube/clientSecret }

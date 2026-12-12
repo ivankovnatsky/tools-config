@@ -7,6 +7,17 @@ include:
   - home/sops/sops.yaml
   # - home/sops/launchd.yaml
   - home/files/home.yaml
+  # Shell and CLI dotfiles; shared/base and shared/darwin keep these off for
+  # the other hosts. nvim stays on nixvim (shared/base home/files/nvim.yaml).
+  - ../../shared/base/home/files/home.yaml
+  - ../../shared/base/home/files/fetch.yaml
+  # Clones skip a non-checkout dir: after the rebuild that drops Home
+  # Manager's yazi plugin link, trash ~/.config/yazi/plugins if it remains.
+  - ../../shared/base/home/gitRepos/repos.yaml
+  - ../../shared/darwin/home/gitRepos/repos.yaml
+  - ../../shared/base/home/gwq/templates.yaml
+  - ../../shared/base/home/hunk/files.yaml
+  - ../../shared/base/home/hunk/templates.yaml
   # Firefox extensions; shared/darwin keeps it off for the laptops.
   - ../../shared/darwin/home/files/fetch.yaml
   - home/agent-sessions/templates.yaml
@@ -27,14 +38,14 @@ include:
   # - system/dns/sops.yaml
   # - system/dns/templates.yaml
   # - system/dns/launchd.yaml
-  # - home/env/templates.yaml
+  - home/env/templates.yaml
   - home/forgejo/sops.yaml
   - home/forgejo/templates.yaml
   - home/forgejo/launchd.yaml
   - home/forgejo/mgmt.yaml
   - home/gatus/templates.yaml
   - home/gatus/launchd.yaml
-  # - home/ghorg/templates.yaml
+  - home/ghorg/templates.yaml
   - home/hammerspoon/templates.yaml
   - home/jellyfin/sops.yaml
   - home/jellyfin/launchd.yaml
@@ -69,8 +80,8 @@ include:
   - home/qmd/launchd.yaml
   - home/rabbitmq/templates.yaml
   - home/rabbitmq/launchd.yaml
-  # - home/rbw/fetch.yaml
-  # - home/rbw/templates.yaml
+  - home/rbw/fetch.yaml
+  - home/rbw/templates.yaml
   - home/reposync/sops.yaml
   - home/reposync/templates.yaml
   - home/reposync/launchd.yaml

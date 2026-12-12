@@ -1,18 +1,16 @@
 templates:
-  # Off: nix-config's home/git still sets credential.helper; enable with the
-  # git config move.
-  # forgejo-credential-helper:
-  #   path: ~/.local/bin/forgejo-credential-helper
-  #   file: shared/base/home/dotfiles/local/bin/forgejo-credential-helper
-  #   mode: "0755"
+  forgejo-credential-helper:
+    path: ~/.local/bin/forgejo-credential-helper
+    file: shared/base/home/dotfiles/local/bin/forgejo-credential-helper
+    mode: "0755"
 
   # Optional include of ~/.config/git/config; git ignores it when absent.
-  # forgejo-git-credential:
-  #   path: ~/.config/git/forgejo
-  #   content: |
-  #     [credential]
-  #     	helper = ${home}/.local/bin/forgejo-credential-helper
-  #   mode: "0644"
+  forgejo-git-credential:
+    path: ~/.config/git/forgejo
+    content: |
+      [credential]
+      	helper = ${home}/.local/bin/forgejo-credential-helper
+    mode: "0644"
 
   forgejo-app-ini:
     # Existing repo hooks run `forgejo hook --config=<this path>`.

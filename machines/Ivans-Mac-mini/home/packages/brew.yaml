@@ -2,6 +2,20 @@
 # packages and runs the launchd jobs.
 brew:
   brews:
+    # Shell dotfiles (shared/base) look for these; shared/darwin keeps them
+    # off for the laptops.
+    - atuin
+    - bash-preexec
+    - carapace
+    - direnv
+    - gh
+    - gnupg
+    - rbw
+    - starship
+    - z.lua
+    - zsh-autosuggestions
+    - zsh-history-substring-search
+    - zsh-syntax-highlighting
     - autossh
     # settingsctl defaultBrowser.
     - defaultbrowser
