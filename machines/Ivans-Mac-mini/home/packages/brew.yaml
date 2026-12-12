@@ -3,17 +3,21 @@
 brew:
   brews:
     - autossh
+    - black
     # - name: dnsmasq
     #   restartUnits: [launchd:com.ivankovnatsky.dnsmasq]
     - name: forgejo
       restartUnits: [launchd:com.ivankovnatsky.forgejo]
     # - name: mailpit
     #   restartUnits: [launchd:com.ivankovnatsky.mailpit]
+    - lua-language-server
     - make
     - name: miniserve
       restartUnits: [launchd:com.ivankovnatsky.miniserve]
     - name: navidrome
       restartUnits: [launchd:com.ivankovnatsky.navidrome]
+    - neovim
+    - pyright
     # ranger scope.sh previews: odt2txt, 7zz (sevenzip), gstat (coreutils).
     # - odt2txt
     - name: rabbitmq
@@ -23,8 +27,11 @@ brew:
     #   restartUnits: [launchd:com.ivankovnatsky.stubby]
     - name: tailscale
       # restartUnits: [launchd:com.tailscale.tailscaled]
+    - tinymist
     - name: transmission-cli
       restartUnits: [launchd:com.ivankovnatsky.transmission]
+    # nvim-treesitter compiles parsers with it.
+    - tree-sitter-cli
     - unison
     # arch-wiki-sync: bsdtar runs zstd for .pkg.tar.zst.
     - zstd

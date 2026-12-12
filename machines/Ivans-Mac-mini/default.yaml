@@ -6,10 +6,11 @@ include:
   - home/sops/sops.yaml
   - home/sops/launchd.yaml
   - home/files/home.yaml
-  # Shell and CLI dotfiles; shared/base and shared/darwin keep these off for
-  # the other hosts. nvim stays on nixvim (shared/base home/files/nvim.yaml).
+  # Shell, CLI and nvim dotfiles; shared/base and shared/darwin keep these
+  # off for the other hosts.
   - ../../shared/base/home/files/home.yaml
   - ../../shared/base/home/files/fetch.yaml
+  - ../../shared/base/home/files/nvim.yaml
   # Clones skip a non-checkout dir: after the rebuild that drops Home
   # Manager's yazi plugin link, trash ~/.config/yazi/plugins if it remains.
   - ../../shared/base/home/gitRepos/repos.yaml
