@@ -1,0 +1,5 @@
+files:
+  # Spotlight skips a volume with this marker at its root.
+  - target: /nix/.metadata_never_index
+    source: machines/Ivans-Mac-mini/system/nix/metadata_never_index
+    mode: "0644"
