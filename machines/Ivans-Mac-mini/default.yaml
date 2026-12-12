@@ -108,6 +108,7 @@ include:
   - system/settingsctl/settings.yaml
   - system/users/ivan.yaml
   - ../../shared/base/system/files/system.yaml
+  - ../../shared/darwin/system/files/system.yaml
   - system/files/system.yaml
   - home/settings.yaml
   # Keep it last so it overrides the daemon paths above.
