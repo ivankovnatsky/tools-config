@@ -4,7 +4,7 @@ include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
   - home/sops/sops.yaml
-  # - home/sops/launchd.yaml
+  - home/sops/launchd.yaml
   - home/files/home.yaml
   # Shell and CLI dotfiles; shared/base and shared/darwin keep these off for
   # the other hosts. nvim stays on nixvim (shared/base home/files/nvim.yaml).

@@ -20,8 +20,9 @@ sops:
     email: { key: email }
     # ghorg config.
     github-token: { key: githubToken }
-    # Off: nix-config still owns their consumers; enable with the first tools
-    # include that references them.
-    # anthropic-api-key: { key: anthropicApiKey }
-    # discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
-    # youtube-client-secret: { key: youtube/clientSecret }
+    # pi auth.json.
+    anthropic-api-key: { key: anthropicApiKey }
+    # rebuild failure notifications.
+    discord-webhook-rebuild: { key: discord/webhooks/monitoringRebuild }
+    # youtube CLI.
+    youtube-client-secret: { key: youtube/clientSecret }

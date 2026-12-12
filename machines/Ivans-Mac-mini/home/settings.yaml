@@ -18,6 +18,7 @@ vars:
   podserviceDir: ${externalStoragePath}/.podservice
   transmissionDir: ${externalStoragePath}/.transmission
   agentSessionsDir: ${externalStoragePath}/.local/share/agent-sessions
+  anthropicApiKeyFile: ${sopsPath:anthropic-api-key}
 
 paths:
   uvBin: ${externalStoragePath}/.local/bin
