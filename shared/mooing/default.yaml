@@ -1,4 +1,4 @@
-# Shared by Mooings-MacBook-Air and Mooings-MacBook-Pro
+# Shared by the mooing Macs (Mooings-MacBook-Air)
 # (nix-config: machines/.mooing). Host files set hostName.
 # Commented includes: nix-config still manages them.
 include:

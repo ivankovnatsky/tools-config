@@ -1,5 +1,5 @@
-# User macOS defaults shared by Mooings-MacBook-Air and
-# Mooings-MacBook-Pro (nix-config: darwin/, machines/.mooing).
+# User macOS defaults shared by the mooing Macs (nix-config: darwin/,
+# machines/.mooing).
 
 defaults:
   user:
