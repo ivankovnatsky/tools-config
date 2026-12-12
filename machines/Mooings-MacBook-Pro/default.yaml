@@ -1,7 +1,0 @@
-include:
-  - ../../shared/base/default.yaml
-  - ../../shared/darwin/default.yaml
-  - ../../shared/mooing/default.yaml
-  # nix-config manages the user.
-  # - system/users/mooing.yaml
-  - home/settings.yaml
