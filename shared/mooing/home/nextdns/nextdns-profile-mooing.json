@@ -12,18 +12,7 @@
       "nrd": false,
       "ddns": true,
       "parking": true,
-      "csam": true,
-      "tlds": [
-        {
-          "id": "ru"
-        },
-        {
-          "id": "su"
-        },
-        {
-          "id": "xn--p1ai"
-        }
-      ]
+      "csam": true
     },
     "privacy": {
       "disguisedTrackers": true,
@@ -199,6 +188,18 @@
       },
       {
         "id": "yastatic.net",
+        "active": true
+      },
+      {
+        "id": "ru",
+        "active": true
+      },
+      {
+        "id": "su",
+        "active": true
+      },
+      {
+        "id": "xn--p1ai",
         "active": true
       }
     ],
