@@ -54,7 +54,7 @@ include:
   - home/defaults/settings.yaml
   - system/defaults/settings.yaml
   - ../darwin/system/settingsctl/settings.yaml
-  # nix-darwin owns /etc until the cutover (nixDarwin.takeOver).
+  # nix-darwin owns /etc until the cutover.
   # - ../darwin/system/files/system.yaml
   # - ../base/system/files/system.yaml
   - home/dock/apps.yaml
