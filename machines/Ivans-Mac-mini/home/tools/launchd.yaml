@@ -1,7 +1,8 @@
 launchd:
   agents:
     # Replaces the nix *-mgmt agents (arr, beszel, forgejo, jellyfin,
-    # nextdns, syncthing): at load, then every 3h like forgejo-mgmt.
+    # syncthing): at load, then every 3h like forgejo-mgmt. nextdns runs
+    # at login only (home/nextdns/launchd.yaml).
     # preStart waits for the slow-starting APIs after boot.
     tools-mgmt:
       waitForMounts:

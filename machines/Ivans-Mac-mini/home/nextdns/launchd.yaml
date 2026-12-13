@@ -1,0 +1,15 @@
+launchd:
+  agents:
+    # At login only; tools-mgmt leaves nextdns (onlySelected) out.
+    nextdns-mgmt:
+      waitForMounts:
+        - ${externalVolume}
+      keepAlive: false
+      waitForSecrets: true
+      environment:
+        PATH: /opt/homebrew/bin:/usr/bin:/bin
+      command: |-
+        ${uvBin}/tools deploy \
+        --config ${toolsConfigPath} \
+        --only mgmt:nextdns \
+        --approve

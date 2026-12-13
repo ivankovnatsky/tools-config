@@ -2,6 +2,7 @@ mgmt:
   # a3 has no profile id secret: the profile is looked up by name (created
   # on first run if missing).
   nextdns:
+    onlySelected: true
     profiles:
       pro: &nextdnsProfile
         profileFile: machines/Ivans-Mac-mini/home/nextdns/nextdns-profile.json

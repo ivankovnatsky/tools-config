@@ -67,6 +67,7 @@ include:
   - home/navidrome/launchd.yaml
   - home/nextdns/sops.yaml
   - home/nextdns/mgmt.yaml
+  - home/nextdns/launchd.yaml
   - home/notifications/launchd.yaml
   - home/podservice/sops.yaml
   - home/podservice/templates.yaml
