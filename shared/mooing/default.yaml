@@ -1,6 +1,4 @@
-# Shared by the mooing Macs (Mooings-MacBook-Air)
-# (nix-config: machines/Mooings-MacBook-Air). Host files set hostName.
-# Commented includes: nix-config still manages them.
+# Shared by the mooing Macs (Mooings-MacBook-Air). Host files set hostName.
 include:
   - home/sops/sops.yaml
   - home/sops/launchd.yaml
@@ -54,10 +52,9 @@ include:
   - home/defaults/settings.yaml
   - system/defaults/settings.yaml
   - ../darwin/system/settingsctl/settings.yaml
-  # nix-darwin owns /etc until the cutover.
-  # - ../darwin/system/files/system.yaml
-  # - ../base/system/files/system.yaml
+  - ../darwin/system/files/system.yaml
+  - ../base/system/files/system.yaml
   - home/dock/apps.yaml
   - home/settingsctl/settings.yaml
-  # - system/users/mooing.yaml
+  - system/users/mooing.yaml
   - home/settings.yaml
