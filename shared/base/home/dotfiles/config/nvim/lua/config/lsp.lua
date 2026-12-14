@@ -108,7 +108,7 @@ local servers = {
   tinymist = {},
 }
 
--- Nix tooling only exists where nix does (a3); skip nil_ls elsewhere.
+-- nil comes from nix (a3) or cargo (Macs); skip nil_ls where it is missing.
 if vim.fn.executable("nil") == 0 then
   servers.nil_ls = nil
 end
