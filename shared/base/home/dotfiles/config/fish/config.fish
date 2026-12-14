@@ -86,6 +86,10 @@ set -gx FORGIT_DIFF_FZF_OPTS "--preview-window=bottom:90%"
 set -gx FORGIT_SHOW_FZF_OPTS "--preview-window=bottom:90%"
 set -gx FORGIT_BLAME_FZF_OPTS "--preview-window=bottom:90%"
 set -gx FORGIT_REFLOG_FZF_OPTS "--preview-window=bottom:90%"
+# git's pager is hunk (~/.config/git/hunk); forgit previews need delta
+set -gx FORGIT_PAGER delta
+set -gx FORGIT_DIFF_PAGER delta
+set -gx FORGIT_SHOW_PAGER delta
 
 # Only offer forgit subcommands until one is entered
 complete -c git-forgit -n __fish_is_first_arg -a "add attributes blame branch_delete checkout_branch checkout_commit checkout_file checkout_tag cherry_pick cherry_pick_from_branch clean diff fixup squash reword ignore log reflog rebase reset_head revert_commit show stash_show stash_push"
