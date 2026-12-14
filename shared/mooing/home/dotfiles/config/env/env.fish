@@ -3,6 +3,10 @@
 set -q __TOOLS_ENV_SOURCED; and return
 set -gx __TOOLS_ENV_SOURCED 1
 
+# Brew fish skips Determinate's /etc/fish/conf.d hook.
+test -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
+and source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
+
 set -gx AUTOSSH_PORT 0
 set -gx EDITOR nvim
 set -gx VISUAL nvim
