@@ -2,6 +2,9 @@ fetch:
   /Volumes/Storage/Data/.local/bin/stash:
     url: https://github.com/stashapp/stash/releases/download/v0.29.1/stash-macos
     sha256: b8c54d619021b97ee8c6f230f31d430009f45518e9d868505b413351011a7f35
+    install: |
+      lipo -thin arm64 "$src" -output "$out"
+      codesign --force -s - -i cc.stashapp.stash "$out"
     mode: "0755"
     restartUnits:
       - launchd:com.ivankovnatsky.stash
