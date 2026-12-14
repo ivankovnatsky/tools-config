@@ -11,6 +11,7 @@ brew:
     - aws-cdk
     - aws-sso-cli
     - awscli
+    - black
     - bun
     - coreutils
     - curlie
@@ -30,13 +31,19 @@ brew:
     - kubernetes-cli
     - kustomize
     - ldns
+    - lua-language-server
     - mise
+    - neovim
     - openclaw/tap/peekaboo
     - raine/workmux/workmux
     # A new major comes in as a dependency, left unlinked behind the old one.
     - name: python
       link: overwrite
+    - pyright
     - python-yq
+    - tinymist
+    # nvim-treesitter compiles parsers with it.
+    - tree-sitter-cli
     # mise completions.
     - usage
     - vals

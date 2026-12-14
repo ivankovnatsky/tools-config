@@ -4,10 +4,10 @@
 include:
   - home/sops/sops.yaml
   - home/sops/launchd.yaml
-  # Shell and CLI dotfiles; shared/base keeps these off for a3.
-  # nvim stays on nixvim (shared/base home/files/nvim.yaml).
+  # Shell, CLI and nvim dotfiles; shared/base keeps these off for a3.
   - ../base/home/files/home.yaml
   - ../base/home/files/fetch.yaml
+  - ../base/home/files/nvim.yaml
   - ../base/home/gitRepos/repos.yaml
   - ../base/home/gwq/templates.yaml
   - ../base/home/hunk/files.yaml
