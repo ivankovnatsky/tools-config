@@ -54,7 +54,7 @@ brew:
     - grip
     - imagemagick
     - jq
-    # - just
+    - just
     - lsd
     # - lua-language-server
     - macmon
