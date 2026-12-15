@@ -11,9 +11,6 @@ files:
   # - target: ~/.config/uv/uv.toml
   #   source: shared/mooing/home/dotfiles/config/uv/uv.toml
   #   mode: "0644"
-  - target: ~/.config/direnv/lib/mise.sh
-    source: shared/mooing/home/dotfiles/config/direnv/lib/mise.sh
-    mode: "0644"
   - target: ~/.config/workmux/config.yaml
     source: shared/mooing/home/dotfiles/config/workmux/config.yaml
     mode: "0644"
