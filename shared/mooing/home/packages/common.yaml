@@ -8,6 +8,8 @@
 
 npm:
   packages:
+    # Cloudflare CLI (API and Workers); token per command, cloudflare skill.
+    cf: {}
     defuddle: {}
 
 # genpass comes from shared/darwin. treefmt runs deadnix from PATH.
