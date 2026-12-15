@@ -8,6 +8,7 @@ include:
   - home/packages/brew.yaml
   - home/files/fetch.yaml
   - home/files/home.yaml
+  - home/hammerspoon/files.yaml
   - home/hammerspoon/templates.yaml
   # - system/files/system.yaml
   - home/gitRepos/repos.yaml
