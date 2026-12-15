@@ -43,7 +43,6 @@ include:
   - home/gatus/templates.yaml
   - home/gatus/launchd.yaml
   - home/ghorg/templates.yaml
-  - home/hammerspoon/templates.yaml
   - home/jellyfin/sops.yaml
   - home/jellyfin/launchd.yaml
   - home/jellyfin/mgmt.yaml

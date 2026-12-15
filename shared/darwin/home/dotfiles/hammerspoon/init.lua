@@ -12,11 +12,14 @@ ext = {
 
 local mash = { "alt" }
 
+-- Rendered by tools templates from the host's vars.
+local isMini = "${hostName}" == "Ivans-Mac-mini"
+
 hs.fnutils.each({
   { key = "1", app = "Finder" },
   { key = "2", app = "kitty" },
-  { key = "3", app = "Firefox Developer Edition" },
-  { key = "4", app = "Cursor" },
+  { key = "3", app = isMini and "Firefox Developer Edition" or "Google Chrome" },
+  { key = "4", app = isMini and "Cursor" or "Firefox Developer Edition" },
   { key = "9", app = "System Settings" }
 }, function(object)
   hs.hotkey.bind(mash, object.key, function()
@@ -146,8 +149,50 @@ ext.cache.bar.menu:setClickCallback(function()
   end
 end)
 
-if not hs.application.get("com.amethyst.Amethyst") then
-  hs.application.launchOrFocusByBundleID("com.amethyst.Amethyst")
+function ext.utils.hasExternalScreen()
+  for _, screen in ipairs(hs.screen.allScreens()) do
+    if not (screen:name() or ""):match("^Built%-in") then
+      return true
+    end
+  end
+  return false
+end
+
+function ext.app.syncAmethyst()
+  local bundleID = "com.amethyst.Amethyst"
+  local amethyst = hs.application.get(bundleID)
+  local external = ext.utils.hasExternalScreen()
+  local launch = function()
+    hs.application.launchOrFocusByBundleID(bundleID)
+  end
+  if external then
+    if amethyst then
+      amethyst:kill()
+    end
+  elseif amethyst and ext.cache.amethystHadExternal then
+    amethyst:kill()
+    ext.cache.amethystRelaunchTimer = hs.timer.waitUntil(function()
+      return hs.application.get(bundleID) == nil
+    end, launch, 0.5)
+  elseif not amethyst then
+    launch()
+  end
+  ext.cache.amethystHadExternal = external
+end
+
+if isMini then
+  if not hs.application.get("com.amethyst.Amethyst") then
+    hs.application.launchOrFocusByBundleID("com.amethyst.Amethyst")
+  end
+else
+  -- The watcher fires several times while displays change; act once they settle.
+  ext.watchers.amethystScreens = hs.screen.watcher.new(function()
+    if ext.cache.amethystSyncTimer then
+      ext.cache.amethystSyncTimer:stop()
+    end
+    ext.cache.amethystSyncTimer = hs.timer.doAfter(5, ext.app.syncAmethyst)
+  end):start()
+  ext.app.syncAmethyst()
 end
 
 ext.cache.sys = {
@@ -160,10 +205,12 @@ ext.cache.sys = {
   disk = "–",
   net = "–",
   extra = {},
-  extraDisks = {
-    { icon = "\u{F01BC}", path = "${externalVolume}" }
-  },
+  extraDisks = {},
 }
+
+if isMini then
+  table.insert(ext.cache.sys.extraDisks, { icon = "\u{F01BC}", path = "${externalVolume}" })
+end
 
 local function pct(x)
   return math.floor(x + 0.5) .. "%"
@@ -311,49 +358,52 @@ ext.app.updateSysStats()
 ext.cache.sysTimer = hs.timer.doEvery(20, ext.app.updateSysStats)
 ext.cache.sysDiskTimer = hs.timer.doEvery(600, ext.app.updateSysDisks)
 
--- Nerd Font: md-battery, md-battery_10, md-power_plug, md-arrow_up_bold.
-ext.app.barSet("battery", 30, "\u{F0079} …")
+-- Battery reading from the battery-monitoring service on the mini.
+if isMini then
+  -- Nerd Font: md-battery, md-battery_10, md-power_plug, md-arrow_up_bold.
+  ext.app.barSet("battery", 30, "\u{F0079} …")
 
-function ext.app.updateBatterySoc()
-  hs.http.asyncGet("http://127.0.0.1:8787/soc", nil, function(status, body)
-    if status ~= 200 then
-      ext.app.barSet("battery", 30, "\u{F0079} ?",
-        "battery-monitoring unreachable (HTTP " .. tostring(status) .. ")")
-      return
-    end
-    local ok, data = pcall(hs.json.decode, body)
-    local dev = nil
-    if ok and type(data) == "table" then
-      if data.soc ~= nil then
-        dev = data
-      else
-        for _, d in ipairs(data) do
-          if d.primary then
-            dev = d
-            break
+  function ext.app.updateBatterySoc()
+    hs.http.asyncGet("http://127.0.0.1:8787/soc", nil, function(status, body)
+      if status ~= 200 then
+        ext.app.barSet("battery", 30, "\u{F0079} ?",
+          "battery-monitoring unreachable (HTTP " .. tostring(status) .. ")")
+        return
+      end
+      local ok, data = pcall(hs.json.decode, body)
+      local dev = nil
+      if ok and type(data) == "table" then
+        if data.soc ~= nil then
+          dev = data
+        else
+          for _, d in ipairs(data) do
+            if d.primary then
+              dev = d
+              break
+            end
           end
         end
       end
-    end
-    if not dev or dev.soc == nil then
-      ext.app.barSet("battery", 30, "\u{F0079} ?", "no primary device reading")
-      return
-    end
-    local st = type(dev.status) == "table" and dev.status or {}
-    local outW = tonumber(st.output_power_total) or tonumber(dev.ac_w) or 0
-    local inW = (tonumber(st.ac_input_power_total) or tonumber(dev.ac_in_w) or 0)
-      + (tonumber(st.dc_input_power_total) or 0)
-    local batt = dev.soc <= 20 and "\u{F007A}" or "\u{F0079}"
-    local title = string.format("\u{F06A5} +%dW  %s %d%%  \u{F0737} -%dW",
-      math.floor(inW + 0.5), batt, math.floor(dev.soc), math.floor(outW + 0.5))
-    if dev.stale then
-      title = title .. "*"
-    end
-    ext.app.barSet("battery", 30, title, string.format("%s · %s%s",
-      dev.name or "Battery", dev.ts or "", dev.stale and " (stale)" or ""))
-  end)
-end
+      if not dev or dev.soc == nil then
+        ext.app.barSet("battery", 30, "\u{F0079} ?", "no primary device reading")
+        return
+      end
+      local st = type(dev.status) == "table" and dev.status or {}
+      local outW = tonumber(st.output_power_total) or tonumber(dev.ac_w) or 0
+      local inW = (tonumber(st.ac_input_power_total) or tonumber(dev.ac_in_w) or 0)
+        + (tonumber(st.dc_input_power_total) or 0)
+      local batt = dev.soc <= 20 and "\u{F007A}" or "\u{F0079}"
+      local title = string.format("\u{F06A5} +%dW  %s %d%%  \u{F0737} -%dW",
+        math.floor(inW + 0.5), batt, math.floor(dev.soc), math.floor(outW + 0.5))
+      if dev.stale then
+        title = title .. "*"
+      end
+      ext.app.barSet("battery", 30, title, string.format("%s · %s%s",
+        dev.name or "Battery", dev.ts or "", dev.stale and " (stale)" or ""))
+    end)
+  end
 
-ext.app.barOnClick(ext.app.updateBatterySoc)
-ext.cache.batteryTimer = hs.timer.doEvery(60, ext.app.updateBatterySoc)
-ext.app.updateBatterySoc()
+  ext.app.barOnClick(ext.app.updateBatterySoc)
+  ext.cache.batteryTimer = hs.timer.doEvery(60, ext.app.updateBatterySoc)
+  ext.app.updateBatterySoc()
+end

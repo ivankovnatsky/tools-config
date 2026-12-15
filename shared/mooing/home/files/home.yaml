@@ -25,13 +25,6 @@ files:
     source: "shared/darwin/home/dotfiles/Library/Application Support/Firefox/profiles.ini"
     mode: "0644"
     backup: false
-  - target: ~/.hammerspoon/init.lua
-    source: shared/mooing/home/dotfiles/hammerspoon/init.lua
-    mode: "0644"
-    onChange: >-
-      pkill -x Hammerspoon; for i in 1 2 3 4 5 6 7 8 9 10; do
-      pgrep -xq Hammerspoon || break; sleep 0.5; done;
-      open -g -a Hammerspoon
   # Own scripts
   - target: ${localBin}/terminal-app-profile
     source: shared/mooing/home/dotfiles/local/bin/terminal-app-profile
