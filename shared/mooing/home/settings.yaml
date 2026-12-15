@@ -3,6 +3,7 @@ vars:
   uvBin: ${localBin}
   npmBin: ${home}/.npm/bin
   goBin: ${home}/.go/bin
+  bunBin: ${home}/.bun/bin
 
 paths:
   uvBin: ${uvBin}

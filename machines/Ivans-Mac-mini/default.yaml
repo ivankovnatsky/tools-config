@@ -50,7 +50,6 @@ include:
   # shared/base keeps these off for the other hosts.
   - ../../shared/base/home/kitty/files.yaml
   - ../../shared/base/home/kitty/templates.yaml
-  - home/kitty/templates.yaml
   - home/mac-mouse-fix/launchd.yaml
   - system/mailpit/sops.yaml
   - system/mailpit/templates.yaml

@@ -10,6 +10,7 @@ vars:
   uvBin: ${externalStoragePath}/.local/bin
   npmBin: ${externalStoragePath}/.npm/bin
   goBin: ${externalStoragePath}/.go/bin
+  bunBin: ${externalStoragePath}/.bun/bin
   forgejoDir: ${externalStoragePath}/.forgejo
   stashDataDir: ${externalStoragePath}/.stash
   stashDir: ${externalStoragePath}/Stash

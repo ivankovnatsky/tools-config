@@ -23,7 +23,6 @@ include:
   - home/git/sops.yaml
   - home/git/templates.yaml
   - home/icloud/launchd.yaml
-  - home/kitty/templates.yaml
   - home/mac-mouse-fix/launchd.yaml
   - home/mise/templates.yaml
   - home/nextdns/sops.yaml

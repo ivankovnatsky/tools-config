@@ -10,6 +10,7 @@ include:
   - home/files/home.yaml
   - home/hammerspoon/files.yaml
   - home/hammerspoon/templates.yaml
+  - home/kitty/templates.yaml
   # - system/files/system.yaml
   - home/gitRepos/repos.yaml
   - ../base/home/pi/links.yaml

@@ -1,5 +1,0 @@
-templates:
-  kitty:
-    path: ~/.config/kitty/kitty.conf
-    file: shared/mooing/home/dotfiles/config/kitty/kitty.conf
-    mode: "0644"
