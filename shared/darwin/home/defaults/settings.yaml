@@ -73,7 +73,6 @@ defaults:
       MetricsReportingEnabled: false
       PasswordManagerEnabled: false
       PromotionsEnabled: false
-      RestoreOnStartup: 1
       SearchSuggestEnabled: false
       SpellcheckEnabled: true
       SpellcheckLanguage:
