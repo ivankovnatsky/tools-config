@@ -1,0 +1,13 @@
+templates:
+  env-common-sh:
+    path: ~/.config/env/common.sh
+    file: shared/base/home/dotfiles/config/env/common.sh
+    mode: "0644"
+  env-common-fish:
+    path: ~/.config/env/common.fish
+    file: shared/base/home/dotfiles/config/env/common.fish
+    mode: "0644"
+  env-common-nu:
+    path: ~/.config/env/common.nu
+    file: shared/base/home/dotfiles/config/env/common.nu
+    mode: "0644"

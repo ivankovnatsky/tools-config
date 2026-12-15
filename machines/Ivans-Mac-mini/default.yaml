@@ -35,6 +35,7 @@ include:
   - system/dns/sops.yaml
   - system/dns/templates.yaml
   - system/dns/launchd.yaml
+  - ../../shared/base/home/env/templates.yaml
   - home/env/templates.yaml
   - home/forgejo/sops.yaml
   - home/forgejo/templates.yaml

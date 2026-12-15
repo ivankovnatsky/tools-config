@@ -17,6 +17,7 @@ include:
   - home/aws/templates.yaml
   - home/battery/launchd.yaml
   - system/dns/launchd.yaml
+  - ../base/home/env/templates.yaml
   - home/env/templates.yaml
   - home/ghorg/templates.yaml
   - home/git/sops.yaml

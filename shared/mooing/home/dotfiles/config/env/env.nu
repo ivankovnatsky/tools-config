@@ -1,16 +1,9 @@
 # Session environment for nushell. Sourced by config.nu.
+const common_file = ("~/.config/env/common.nu" | path expand)
+const common_source = if ($common_file | path exists) { $common_file } else { null }
+source $common_source
+
 load-env {
-    AUTOSSH_PORT: "0"
-    EDITOR: "nvim"
-    VISUAL: "nvim"
-    LESS: "-R"
-    FZF_CTRL_R_COMMAND: ""
-    FZF_DEFAULT_COMMAND: "fd --type f --hidden --no-ignore --follow --exclude .git"
-    GIT_CONFIG_NOSYSTEM: "true"
-    GNUPGHOME: ($env.HOME | path join ".gnupg")
-    STARSHIP_CONFIG: ($env.HOME | path join ".config" "starship.toml")
-    OLLAMA_BASE_URL: "http://${a3Ip}:11434/v1"
-    _ZL_HYPHEN: "1"
     GOPATH: "${home}/.go"
     TASKFORGE_VAULT: "${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"
     UV_TOOL_BIN_DIR: "${localBin}"

@@ -6,6 +6,7 @@
 include:
   - ../../shared/base/default.yaml
   # - home/sops/sops.yaml
+  # - ../../shared/base/home/env/templates.yaml
   # - home/env/templates.yaml
   # - home/firefox/fetch.yaml
   # - home/forgejo/sops.yaml
