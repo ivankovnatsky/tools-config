@@ -25,7 +25,7 @@ files:
     mode: "0644"
     backup: false
   - target: ~/.pi/agent/models.json
-    source: machines/Ivans-Mac-mini/home/dotfiles/pi/agent/models.json
+    source: shared/base/home/dotfiles/pi/agent/models.json
     mode: "0644"
   - target: ${externalStoragePath}/.opentofu/plugin-cache
     directory: true

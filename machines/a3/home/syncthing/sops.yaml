@@ -1,3 +1,0 @@
-sops:
-  secrets:
-    syncthing-devices: { key: syncthing/devices }

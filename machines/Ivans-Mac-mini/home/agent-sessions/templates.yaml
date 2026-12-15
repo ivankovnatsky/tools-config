@@ -1,15 +1,5 @@
+# On top of shared/darwin/home/agent-sessions/templates.yaml.
 templates:
   agent-sessions-config:
-    path: ${renderedDir}/agent-sessions.json
-    format: json
-    mode: "0444"
     content:
       dir: ${agentSessionsDir}
-      sources:
-        claude: ${home}/.claude/projects
-        codex: ${home}/.codex/sessions
-        pi: ${home}/.pi/agent/sessions
-        grok: ${home}/.grok/sessions
-      # true: full transcripts in md/ (thinking, tool calls and unredacted
-      # output, subagent files; ~25x the size), not user/assistant text only.
-      full: false

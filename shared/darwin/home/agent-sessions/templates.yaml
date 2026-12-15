@@ -4,6 +4,7 @@ templates:
     format: json
     mode: "0444"
     content:
+      # mini sets its own dir.
       dir: ${home}/.local/share/agent-sessions
       sources:
         claude: ${home}/.claude/projects

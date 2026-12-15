@@ -1,4 +1,6 @@
 vars:
+  # Laptops: services listen on localhost only.
+  bindAddress: 127.0.0.1
   localBin: ${home}/.local/bin
   uvBin: ${localBin}
   npmBin: ${home}/.npm/bin

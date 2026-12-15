@@ -4,6 +4,7 @@ include:
   - ../../shared/base/default.yaml
   - ../../shared/darwin/default.yaml
   - home/sops/sops.yaml
+  - ../../shared/darwin/home/sops/launchd.yaml
   - home/sops/launchd.yaml
   - home/files/home.yaml
   # Shell, CLI and nvim dotfiles; shared/base and shared/darwin keep these
@@ -17,6 +18,7 @@ include:
   - ../../shared/base/home/gwq/templates.yaml
   - ../../shared/base/home/hunk/files.yaml
   - ../../shared/base/home/hunk/templates.yaml
+  - ../../shared/darwin/home/agent-sessions/templates.yaml
   - home/agent-sessions/templates.yaml
   - home/arch-wiki/launchd.yaml
   - home/battery-monitoring/sops.yaml
@@ -43,6 +45,7 @@ include:
   - home/forgejo/mgmt.yaml
   - home/gatus/templates.yaml
   - home/gatus/launchd.yaml
+  - ../../shared/darwin/home/ghorg/templates.yaml
   - home/ghorg/templates.yaml
   - home/jellyfin/sops.yaml
   - home/jellyfin/launchd.yaml
@@ -79,16 +82,17 @@ include:
   - home/rabbitmq/launchd.yaml
   - home/rbw/fetch.yaml
   - home/rbw/templates.yaml
-  - home/reposync/sops.yaml
+  - ../../shared/base/home/reposync/sops.yaml
   - home/reposync/templates.yaml
+  - ../../shared/darwin/home/reposync/launchd.yaml
   - home/reposync/launchd.yaml
   - home/settings-daemon/launchd.yaml
   - home/stash/sops.yaml
   - home/stash/fetch.yaml
   - home/stash/templates.yaml
   - home/stash/launchd.yaml
-  - home/syncthing/sops.yaml
-  - home/syncthing/launchd.yaml
+  - ../../shared/base/home/syncthing/sops.yaml
+  - ../../shared/darwin/home/syncthing/launchd.yaml
   - home/syncthing/mgmt.yaml
   - system/tailscale/files.yaml
   - system/tailscale/launchd.yaml

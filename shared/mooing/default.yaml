@@ -1,7 +1,7 @@
 # Shared by the mooing Macs (Mooings-MacBook-Air). Host files set hostName.
 include:
   - home/sops/sops.yaml
-  - home/sops/launchd.yaml
+  - ../darwin/home/sops/launchd.yaml
   # Shell, CLI and nvim dotfiles; shared/base keeps these off for a3.
   - ../base/home/files/home.yaml
   - ../base/home/files/fetch.yaml
@@ -12,13 +12,14 @@ include:
   - ../base/home/hunk/templates.yaml
   - ../base/home/kitty/files.yaml
   - ../base/home/kitty/templates.yaml
-  - home/agent-sessions/templates.yaml
+  - ../darwin/home/agent-sessions/templates.yaml
   - home/aws/sops.yaml
   - home/aws/templates.yaml
   - home/battery/launchd.yaml
   - system/dns/launchd.yaml
   - ../base/home/env/templates.yaml
   - home/env/templates.yaml
+  - ../darwin/home/ghorg/templates.yaml
   - home/ghorg/templates.yaml
   - home/git/sops.yaml
   - home/git/templates.yaml
@@ -34,9 +35,9 @@ include:
   - home/rbw/fetch.yaml
   - home/rbw/templates.yaml
   - home/reposync/templates.yaml
-  - home/reposync/launchd.yaml
+  - ../darwin/home/reposync/launchd.yaml
   - home/settings-daemon/launchd.yaml
-  - home/syncthing/launchd.yaml
+  - ../darwin/home/syncthing/launchd.yaml
   - home/packages/common.yaml
   - home/packages/uv.yaml
   # shared/darwin keeps its go list off: mini has its own.

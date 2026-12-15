@@ -12,7 +12,7 @@ files:
   #   mode: "0644"
   #   backup: false
   - target: ~/.pi/agent/models.json
-    source: machines/a3/home/dotfiles/pi/agent/models.json
+    source: shared/base/home/dotfiles/pi/agent/models.json
     mode: "0644"
   - target: ~/.grok/config.toml
     source: shared/base/home/dotfiles/grok/config.toml

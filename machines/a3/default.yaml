@@ -18,10 +18,10 @@ include:
   # - system/open-webui/systemd.yaml
   # - home/plasma/ini.yaml
   # - home/rbw/templates.yaml
-  # - home/reposync/sops.yaml
+  # - ../../shared/base/home/reposync/sops.yaml
   # - home/reposync/templates.yaml
   # - home/steam/templates.yaml
-  # - home/syncthing/sops.yaml
+  # - ../../shared/base/home/syncthing/sops.yaml
   # - home/syncthing/mgmt.yaml
   # - home/templates/dotfiles.yaml
   # - system/packages/pacman.yaml

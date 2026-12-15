@@ -1,17 +1,7 @@
+# On top of shared/darwin/home/reposync/launchd.yaml.
 launchd:
   agents:
-    # REPOSYNC_TIMER=1 marks a timer run: reposync waits out the first
-    # minutes after boot.
     reposync:
       waitForMounts:
         - ${externalVolume}
-      runAtLoad: false
-      keepAlive: false
       waitForSecrets: true
-      startInterval: 300
-      environment:
-        PATH: /opt/homebrew/bin:/usr/bin:/bin
-        REPOSYNC_TIMER: "1"
-      command: |-
-        ${uvBin}/reposync sync \
-        --config-file ${home}/.config/reposync/config.json
