@@ -1,7 +1,7 @@
 fetch:
   "~/Library/Application Support/Firefox/Profiles/default/extensions/{446900e4-71c2-419f-a6a7-df9c091e268b}.xpi":
-    url: https://addons.mozilla.org/firefox/downloads/file/5125667/bitwarden_password_manager-2026.10.0.xpi
-    sha256: a25e02e961f4ffcecda12584f32f1993102ad7509e9ca84582e5287109f5bd20
+    url: https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi
+    keepUpdates: true
   ~/.local/bin/kubectl-images:
     url: https://github.com/chenjiandongx/kubectl-images/releases/download/v0.6.5/kubectl-images_darwin_arm64.tar.gz
     sha256: a621fd63e4af013c6433fdf8c7521f1d5d7a9f2077bcbb15625b3edd6081cbe1

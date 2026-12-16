@@ -1,4 +1,4 @@
 fetch:
   "~/Library/Application Support/Firefox/Profiles/default/extensions/addon@darkreader.org.xpi":
-    url: https://addons.mozilla.org/firefox/downloads/file/5055786/darkreader-4.9.133.xpi
-    sha256: eb06c5096d761616c7f1d954c11524ca4bff4fe7229044dc1fce288a8c0853ab
+    url: https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi
+    keepUpdates: true
