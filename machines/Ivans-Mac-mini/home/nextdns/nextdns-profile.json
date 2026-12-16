@@ -3,7 +3,6 @@
     "security": {
       "threatIntelligenceFeeds": true,
       "aiThreatDetection": true,
-      "googleSafeBrowsing": true,
       "cryptojacking": true,
       "dnsRebinding": false,
       "nrd": false,
