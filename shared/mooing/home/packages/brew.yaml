@@ -52,6 +52,7 @@ brew:
     - coconutbattery
     - google-chrome
     - microsoft-teams
+    - rex-app
     - session-manager-plugin
     - signal
   masApps:
