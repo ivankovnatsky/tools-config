@@ -3,6 +3,7 @@
     "security": {
       "threatIntelligenceFeeds": true,
       "aiThreatDetection": true,
+      "algorithmicallyGeneratedDomains": true,
       "cryptojacking": true,
       "dnsRebinding": false,
       "nrd": false,
