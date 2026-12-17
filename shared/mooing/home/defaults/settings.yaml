@@ -18,6 +18,9 @@ defaults:
       Workspace.terminalFontPointSize: 13.0
       Workspace.terminalCellHeightPercent: 5.0
       Workspace.darkThemeID: static-noir
+      Workspace.tabBarEdge: top
+      Workspace.tabStyle: horizontal
+      Workspace.toolbarBehavior: hidden
     # Stop Outlook adding its "Get Outlook for Mac" signature by default.
     com.microsoft.Outlook:
       DisableDefaultAppSignature: true
