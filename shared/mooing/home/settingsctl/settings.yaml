@@ -5,8 +5,11 @@ settingsctl:
     # Cmd-Shift-G, /bin/bash).
     - bash
     - sshd-keygen-wrapper
+    - Rex
+    - Rex Server
   accessibility:
     - bash
+    - Rex
   loginItems:
     - Amethyst
     - Bitwarden
