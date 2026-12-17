@@ -12,6 +12,12 @@ defaults:
     com.apple.Terminal:
       Default Window Settings: Basic
       Startup Window Settings: Basic
+    # Rex terminal: same font as kitty and Terminal.app.
+    com.superlogical.rex:
+      Workspace.terminalFontName: Hack Nerd Font Mono
+      Workspace.terminalFontPointSize: 13.0
+      Workspace.terminalCellHeightPercent: 5.0
+      Workspace.darkThemeID: static-noir
     # Stop Outlook adding its "Get Outlook for Mac" signature by default.
     com.microsoft.Outlook:
       DisableDefaultAppSignature: true
