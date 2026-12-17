@@ -135,7 +135,7 @@ include_nc_hints = true
 include_stage_manager_hints = true
 include_pip_hints = true
 include_screen_capture_hints = true
-detect_mission_control = false
+detect_mission_control = true
 # No default, so these stay commented out.
 # on_mission_control_activated = "idle"     # Deprecated, removed in v2. Use [hooks]
 # on_mission_control_deactivated = ["hints"]  # Deprecated, removed in v2. Use [hooks]
