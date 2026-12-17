@@ -20,7 +20,7 @@ defaults:
       Workspace.darkThemeID: static-noir
       Workspace.tabBarEdge: top
       Workspace.tabStyle: horizontal
-      Workspace.toolbarBehavior: hidden
+      Workspace.toolbarBehavior: alwaysShow
     # Stop Outlook adding its "Get Outlook for Mac" signature by default.
     com.microsoft.Outlook:
       DisableDefaultAppSignature: true
