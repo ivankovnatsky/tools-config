@@ -2,10 +2,12 @@ brew:
   taps:
     - openclaw/homebrew-tap
     - raine/homebrew-workmux
+    - y3owk1n/homebrew-tap
   trust:
     taps:
       - openclaw/tap
       - raine/workmux
+      - y3owk1n/tap
   brews:
     - argocd
     - aws-cdk
@@ -55,6 +57,7 @@ brew:
     - rex-app
     - session-manager-plugin
     - signal
+    - y3owk1n/tap/neru
   masApps:
     Microsoft Excel: 462058435
     Microsoft Outlook: 985367838

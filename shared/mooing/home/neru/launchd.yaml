@@ -1,0 +1,9 @@
+launchd:
+  agents:
+    # In code instead of `neru services install`; the label matches the cask's uninstall.
+    neru:
+      label: com.y3owk1n.neru
+      # Restart only on a crash, so quitting from the menu bar sticks (as Neru's own plist).
+      keepAlive:
+        successfulExit: false
+      command: /Applications/Neru.app/Contents/MacOS/neru launch
