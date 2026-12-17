@@ -16,6 +16,7 @@ dock:
     - /System/Applications/Passwords.app
     - spacer
     - /Applications/kitty.app
+    - /Applications/Rex.app
     - /Applications/Google Chrome.app
     - /Applications/Firefox Developer Edition.app
     - /Applications/Bitwarden.app
