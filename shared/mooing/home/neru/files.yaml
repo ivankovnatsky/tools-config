@@ -2,5 +2,5 @@ files:
   - target: ~/.config/neru/config.toml
     source: shared/mooing/home/dotfiles/config/neru/config.toml
     mode: "0644"
-    # Neru doesn't watch its config; reload fails when it isn't running.
-    onChange: /Applications/Neru.app/Contents/MacOS/neru config reload || true
+    # Restart so every change applies; fails harmlessly when the agent isn't loaded yet.
+    onChange: launchctl kickstart -k "gui/$(id -u)/com.y3owk1n.neru" || true
