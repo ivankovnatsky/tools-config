@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Rex skill and agent hooks; the content comes from the rex CLI, so it follows Rex updates.
+set -euo pipefail
+
+/opt/homebrew/bin/rex skill setup

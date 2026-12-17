@@ -30,6 +30,10 @@ files:
     source: shared/mooing/home/dotfiles/local/bin/terminal-app-profile
     mode: "0755"
     onChange: ${localBin}/terminal-app-profile
+  - target: ${localBin}/rex-skill-setup
+    source: shared/mooing/home/dotfiles/local/bin/rex-skill-setup
+    mode: "0755"
+    onChange: ${localBin}/rex-skill-setup
   # tools packages/ scripts.
   - source: ${toolsPath}/packages/aws-profile/aws-profile.sh
     target: ${uvBin}/aws-profile
