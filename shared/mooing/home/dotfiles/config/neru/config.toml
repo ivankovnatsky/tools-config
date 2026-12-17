@@ -57,7 +57,7 @@ text = "#E8EEFF"
 # See https://github.com/y3owk1n/neru/blob/main/docs/reference/configuration.md#hotkeys
 # See https://github.com/y3owk1n/neru/blob/main/docs/reference/cli.md
 [hotkeys]
-"Primary+Shift+Space" = "hints"
+"Primary+Shift+Space" = "hints --action left_click"
 "Primary+Shift+G" = "grid"
 "Primary+Shift+C" = "recursive_grid"
 "Primary+Shift+B" = "bisect"
