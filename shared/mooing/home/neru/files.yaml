@@ -1,0 +1,6 @@
+files:
+  - target: ~/.config/neru/config.toml
+    source: shared/mooing/home/dotfiles/config/neru/config.toml
+    mode: "0644"
+    # Neru doesn't watch its config; reload fails when it isn't running.
+    onChange: /Applications/Neru.app/Contents/MacOS/neru config reload || true
