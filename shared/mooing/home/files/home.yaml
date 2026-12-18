@@ -14,6 +14,11 @@ files:
   - target: ~/.config/workmux/config.yaml
     source: shared/mooing/home/dotfiles/config/workmux/config.yaml
     mode: "0644"
+  # Rex reads init.lua only on reload.
+  - target: ~/.config/rex/init.lua
+    source: shared/mooing/home/dotfiles/config/rex/init.lua
+    mode: "0644"
+    onChange: rex config reload || true
   - target: ~/.pi/agent/settings.json
     source: shared/mooing/home/dotfiles/pi/agent/settings.json
     mode: "0644"
