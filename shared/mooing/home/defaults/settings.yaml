@@ -21,6 +21,8 @@ defaults:
       Workspace.tabBarEdge: top
       Workspace.tabStyle: horizontal
       Workspace.toolbarBehavior: alwaysShow
+      Workspace.terminalCopyOnSelect: true
+      Workspace.terminalSmoothScrolling: true
     # Stop Outlook adding its "Get Outlook for Mac" signature by default.
     com.microsoft.Outlook:
       DisableDefaultAppSignature: true
