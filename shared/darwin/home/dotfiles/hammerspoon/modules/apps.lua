@@ -2,7 +2,7 @@ local mash = { "alt" }
 
 hs.fnutils.each({
   { key = "1", app = "Finder" },
-  { key = "2", app = "kitty" },
+  { key = "2", app = ext.host.isMini and "kitty" or "Rex" },
   { key = "3", app = ext.host.isMini and "Firefox Developer Edition" or "Google Chrome" },
   { key = "4", app = ext.host.isMini and "Cursor" or "Firefox Developer Edition" },
   { key = "9", app = "System Settings" }
