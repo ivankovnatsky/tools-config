@@ -13,7 +13,6 @@ include:
   - home/kitty/templates.yaml
   # - system/files/system.yaml
   - home/gitRepos/repos.yaml
-  - ../base/home/pi/links.yaml
   - ../base/home/pi/templates.yaml
   - home/skills/qmd.yaml
   - home/defaults/settings.yaml

@@ -9,7 +9,6 @@ include:
   # - system/files/system.yaml
   # - home/gitRepos/repos.yaml
   # Not on a3; shared/darwin includes them.
-  # - home/pi/links.yaml
   # - home/pi/templates.yaml
   - home/claude/templates.yaml
   # - home/gwq/templates.yaml
