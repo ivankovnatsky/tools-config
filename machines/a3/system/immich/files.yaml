@@ -1,6 +1,6 @@
-# Not included from machines/a3/default.yaml until the hand-built AUR immich package
-# (system/packages/pacman.yaml) has created the immich user; tmpfiles fails on an
-# unknown user. Then append to system/files/system.yaml.
+# Not included from machines/a3/default.yaml until the first aur deploy
+# (system/packages/aur.yaml) has installed immich and its immich user; tmpfiles
+# fails on an unknown user. Then append to system/files/system.yaml.
 files:
   - target: /etc/tmpfiles.d/immich-a3.conf
     source: machines/a3/system/etc/tmpfiles.d/immich-a3.conf
