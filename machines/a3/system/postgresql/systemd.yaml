@@ -1,5 +1,6 @@
-# Not included from machines/a3/default.yaml: the AUR postgresql16 build is manual
-# (system/packages/pacman.yaml) and its config waits in system/postgresql/files.yaml.
+# Not included from machines/a3/default.yaml until the first aur deploy
+# (system/packages/aur.yaml) has installed postgresql16; its config waits in
+# system/postgresql/files.yaml.
 systemd:
   system:
     # AUR postgresql16 ships postgresql16.service with a fixed data dir; the

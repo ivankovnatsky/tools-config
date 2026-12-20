@@ -1,6 +1,6 @@
-# Not included from machines/a3/default.yaml until the hand-built AUR postgresql16
-# package (system/packages/pacman.yaml) has created the postgres user; tmpfiles
-# fails on an unknown user. Then append to system/files/system.yaml.
+# Not included from machines/a3/default.yaml until the first aur deploy
+# (system/packages/aur.yaml) has installed postgresql16 and its postgres user;
+# tmpfiles fails on an unknown user. Then append to system/files/system.yaml.
 files:
   - target: /etc/tmpfiles.d/postgresql-a3.conf
     source: machines/a3/system/etc/tmpfiles.d/postgresql-a3.conf
