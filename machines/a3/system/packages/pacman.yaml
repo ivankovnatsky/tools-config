@@ -1,6 +1,5 @@
-# Repo and AUR names checked against the archlinux.org packages JSON API and
-# AUR RPC v5 on 2026-11-21. Needs [multilib] (system/files/system.yaml).
-# Source order: official repos, then AUR, then custom builds (caddy).
+# Repo names checked against the archlinux.org packages JSON API on
+# 2026-11-21. Needs [multilib] (system/files/system.yaml).
 pacman:
   packages:
     # Kernel, initramfs, GPU driver, sudo, sshd and NetworkManager came with
@@ -24,8 +23,8 @@ pacman:
     - caddy
     - ollama-cuda
     # immich-server needs these; valkey provides redis and redis.service.
-    # Postgres and its extensions come from the AUR list below.
-    # /usr/bin/pg_dump and psql for immich backups (AUR list note).
+    # /usr/bin/pg_dump and psql for immich backups: the 18 client dumps the
+    # postgresql16 server (aur.yaml) fine.
     - postgresql-libs
     - jellyfin-ffmpeg
     - libvips
@@ -34,6 +33,8 @@ pacman:
     - bluez
     - bluez-utils
     - pacman-contrib
+    # makepkg for aur.yaml.
+    - base-devel
     # tools trashes removals with gio (glib2) or trash-put.
     - trash-cli
     - git
@@ -198,29 +199,4 @@ pacman:
     - pacman
     - archlinux-keyring
 
-# AUR, manual for now (tools installs from the sync databases only): built as
-# the invoking user, never by root. Read each PKGBUILD first.
-#   nct6687d-dkms-git
-#   zenpower5-dkms-git: same zenpower5 commit (66871d8) and kernel 7.2
-#     patch as nixpkgs zenpower; ships a modprobe.d blacklist for k10temp
-#   zsa-zapp
-#   powerstat
-#   beszel-agent-bin
-#   open-webui
-#   postgresql16 (/opt/postgresql16): same major as nix-config, so both run
-#     the data dir in /storage/data/system. Its unversioned provides=postgresql
-#     fails immich's postgresql>=14, so build it with provides=postgresql=16.15
-#     or the repo postgresql 18 gets pulled in
-#   pgvector16 and vectorchord16: the repo PKGBUILDs renamed and rebuilt
-#     with PATH=/opt/postgresql16/bin:$PATH, providing pgvector and
-#     vectorchord for immich; own names so -Syu can't swap in the repo
-#     builds for postgresql 18. a3 runs pgvector 0.8.7 and vectorchord 1.1.1.
-#     Immich backups use /usr/bin/pg_dump from the repo postgresql-libs (18),
-#     which dumps a 16 server fine. Switching the cluster between NixOS and
-#     Arch can change glibc collations: check and REINDEX after a switch
-#   immich-server (split package: clone and build pkgbase `immich`)
-#   immich-machine-learning (/etc/immich.conf enables ML on 127.0.0.1:3003)
-#   ungoogled-chromium-bin
-#   z.lua
-#   forgit
-#   velocidrone
+# AUR packages: system/packages/aur.yaml.

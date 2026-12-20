@@ -1,0 +1,36 @@
+# Built in this order; an entry's AUR dependencies come before it. Repo
+# dependencies are installed by tools; base-devel and git are in pacman.yaml.
+aur:
+  packages:
+    - nct6687d-dkms-git
+    # Same zenpower5 commit (66871d8) and kernel 7.2 patch as nixpkgs zenpower;
+    # ships a modprobe.d blacklist for k10temp.
+    - zenpower5-dkms-git
+    - zsa-zapp
+    - powerstat
+    - beszel-agent-bin
+    - open-webui
+    # /opt/postgresql16, same major as nix-config so both run the data dir in
+    # /storage/data/system. Versioned provides: immich needs postgresql>=14.
+    # Switching the cluster between NixOS and Arch can change glibc
+    # collations: check and REINDEX after a switch.
+    - name: postgresql16-libs
+      path: machines/a3/system/packages/aur/postgresql16
+    - name: postgresql16
+      path: machines/a3/system/packages/aur/postgresql16
+    # Own names so -Syu can't swap in the repo builds for postgresql 18.
+    - name: pgvector16
+      path: machines/a3/system/packages/aur/pgvector16
+    - name: vectorchord16
+      path: machines/a3/system/packages/aur/vectorchord16
+    - name: immich-server
+      pkgbase: immich
+    - python-aiocache
+    - python-rapidocr
+    - python-tokenizers
+    # /etc/immich.conf enables ML on 127.0.0.1:3003.
+    - immich-machine-learning
+    - ungoogled-chromium-bin
+    - z.lua
+    - forgit
+    - velocidrone

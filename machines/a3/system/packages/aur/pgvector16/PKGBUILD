@@ -1,0 +1,27 @@
+# Arch's pgvector 0.8.7-1 PKGBUILD, built against /opt/postgresql16.
+
+pkgname=pgvector16
+pkgver=0.8.7
+pkgrel=1
+pkgdesc="Open-source vector similarity search for Postgres (PostgreSQL 16)"
+arch=('x86_64')
+url="https://github.com/pgvector/pgvector"
+license=('PostgreSQL')
+depends=('postgresql16')
+makedepends=('clang' 'git' 'llvm')
+provides=("pgvector=$pkgver")
+source=("git+https://github.com/pgvector/pgvector.git#tag=v$pkgver")
+sha512sums=('9d94c69ea619bf6a612b87bf8a0116b76005bc43fe551acdf223e5c99a2b84af9bea9fcde4250b3dfba1c792746448980e994b35d80ab988985601697e76d83e')
+
+build() {
+  export PATH="/opt/postgresql16/bin:$PATH"
+  cd pgvector
+  make OPTFLAGS=""
+}
+
+package() {
+  export PATH="/opt/postgresql16/bin:$PATH"
+  cd pgvector
+  make OPTFLAGS="" DESTDIR="$pkgdir" install
+  install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
+}
