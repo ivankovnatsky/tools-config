@@ -8,3 +8,9 @@ launchd:
       label: com.tailscale.tailscaled
       keepAlive: false
       command: /opt/homebrew/bin/tailscaled
+    # Keep the tailnet's global nameserver from replacing the local
+    # dnsmasq/stubby resolver; ts.net names go through /etc/resolver/ts.net.
+    tailscale-set:
+      keepAlive: false
+      command: |-
+        /bin/bash -c 'until /opt/homebrew/bin/tailscale set --accept-dns=false; do sleep 5; done'
