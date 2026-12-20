@@ -25,6 +25,7 @@ include:
   # - home/syncthing/mgmt.yaml
   # - home/templates/dotfiles.yaml
   # - system/packages/pacman.yaml
+  # - system/packages/aur.yaml
   - home/packages/common.yaml
   - home/packages/npm.yaml
   - home/packages/uv.yaml
