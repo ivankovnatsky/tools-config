@@ -15,6 +15,7 @@ include:
   - home/gitRepos/repos.yaml
   - ../base/home/pi/templates.yaml
   - home/skills/qmd.yaml
+  - home/skills/peekaboo.yaml
   - home/defaults/settings.yaml
   - home/dock/others.yaml
   - home/settingsctl/settings.yaml

@@ -1,0 +1,8 @@
+skills:
+  sources:
+    peekaboo:
+      url: https://github.com/openclaw/Peekaboo
+      subdir: skills
+  targets: [~/.agents/skills]
+  enable:
+    - peekaboo/peekaboo

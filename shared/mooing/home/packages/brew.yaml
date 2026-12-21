@@ -1,11 +1,9 @@
 brew:
   taps:
-    - openclaw/homebrew-tap
     - raine/homebrew-workmux
     - y3owk1n/homebrew-tap
   trust:
     taps:
-      - openclaw/tap
       - raine/workmux
       - y3owk1n/tap
   brews:
@@ -36,7 +34,6 @@ brew:
     - lua-language-server
     - mise
     - neovim
-    - openclaw/tap/peekaboo
     - raine/workmux/workmux
     # A new major comes in as a dependency, left unlinked behind the old one.
     - name: python
