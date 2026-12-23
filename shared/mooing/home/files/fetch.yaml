@@ -17,6 +17,14 @@ fetch:
       tar -xzf "$src" kubectl-view-secret
       mv kubectl-view-secret "$out"
     mode: "0755"
+  # Tests alert rules; keep at the clusters' vmalert version.
+  ~/.local/bin/vmalert-tool:
+    url: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.155.0/vmutils-darwin-arm64-v1.155.0.tar.gz
+    sha256: 30c316c0bfb840962a8b878a451acf6dcdae50294543b3a829d54ca0bb6674e1
+    install: |
+      tar -xzf "$src" vmalert-tool-prod
+      mv vmalert-tool-prod "$out"
+    mode: "0755"
   # brew helm reads plugins from ~/Library/helm/plugins on macOS.
   ~/Library/helm/plugins/secrets:
     url: https://github.com/jkroepke/helm-secrets/releases/download/v4.7.11/secrets-4.7.11.tgz
