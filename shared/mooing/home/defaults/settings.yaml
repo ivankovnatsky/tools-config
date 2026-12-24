@@ -20,7 +20,7 @@ defaults:
       Workspace.darkThemeID: static-noir
       Workspace.tabBarEdge: top
       Workspace.tabStyle: horizontal
-      Workspace.toolbarBehavior: alwaysShow
+      Workspace.toolbarBehavior: onHover
       Workspace.terminalCopyOnSelect: true
       Workspace.terminalSmoothScrolling: true
     # Stop Outlook adding its "Get Outlook for Mac" signature by default.
