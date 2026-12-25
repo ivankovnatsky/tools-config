@@ -3,7 +3,7 @@ launchd:
 
 templates:
   launchd-mgmt:
-    path: ~/.config/launchd-mgmt/config.json
+    path: ~/.config/tools/launchd-mgmt.json
     content: |
       {
         "labelPrefix": "com.ivankovnatsky"

@@ -6,7 +6,7 @@ templates:
     mode: "0755"
 
   homelab:
-    path: ~/.config/homelab/config.json
+    path: ~/.config/tools/homelab.json
     mode: "0600"
     content: |
       {
@@ -29,7 +29,7 @@ templates:
       }
 
   backup-home:
-    path: ~/.config/backup-home/config.json
+    path: ~/.config/tools/backup-home.json
     mode: "0600"
     content: |
       {
@@ -39,14 +39,14 @@ templates:
       }
 
   rebuild:
-    path: ~/.config/rebuild/config.json
+    path: ~/.config/tools/rebuild.json
     content: |
       {
         "configPath": "~/Sources/github.com/ivankovnatsky/nix-config"
       }
 
   tasks-cli:
-    path: ~/.config/tasks-cli/config.json
+    path: ~/.config/tools/tasks-cli.json
     content: |
       {
         "root": "${notesPath}/Planning/Tasks",
