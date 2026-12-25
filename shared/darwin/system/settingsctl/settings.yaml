@@ -1,4 +1,8 @@
 settingsctl:
   hostName: ${hostName}
   localHostName: ${hostName}
-  timeZone: Etc/UTC
+  timeZoneFile: ${sopsPath:time-zone}
+
+sops:
+  secrets:
+    time-zone: { key: timeZone }

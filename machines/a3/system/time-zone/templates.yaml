@@ -1,0 +1,8 @@
+# Not included from machines/a3/default.yaml yet: root credstore entries, live
+# with system/credstore/sops.yaml (see its header).
+templates:
+  time-zone-a3.conf:
+    path: /etc/tmpfiles.d/time-zone-a3.conf
+    mode: "0644"
+    content: |
+      L+ /etc/localtime - - - - ../usr/share/zoneinfo/${sops:time-zone}
