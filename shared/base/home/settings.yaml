@@ -3,4 +3,6 @@ stateFile: ~/.local/state/tools/state.json
 vars:
   home: ${env:HOME}
   homeWorkPath: ${home}
+  # backup-home archive dir; empty means /tmp.
+  backupStoragePath: ""
   toolsPath: ${home}/Sources/github.com/ivankovnatsky/tools

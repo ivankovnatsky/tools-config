@@ -4,3 +4,51 @@ templates:
     path: ${uvBin}/turnoff
     file: shared/base/home/dotfiles/local/bin/turnoff
     mode: "0755"
+
+  homelab:
+    path: ~/.config/homelab/config.json
+    mode: "0600"
+    content: |
+      {
+        "server": "mini",
+        "wake": "a3",
+        "broadcast": ["192.168.50.255", "255.255.255.255"],
+        "gatusPort": 8086,
+        "machines": {
+          "a3": {
+            "ip": "${a3Ip}",
+            "user": "ivan",
+            "mac": "34:5a:60:eb:04:8b",
+            "powerOff": "sudo poweroff"
+          },
+          "mini": {
+            "ip": "${miniIp}",
+            "user": "ivan"
+          }
+        }
+      }
+
+  backup-home:
+    path: ~/.config/backup-home/config.json
+    mode: "0600"
+    content: |
+      {
+        "miniserveUrl": "http://${miniIp}:8080",
+        "uploadRoot": "/Backup/Machines",
+        "storagePath": "${backupStoragePath}"
+      }
+
+  rebuild:
+    path: ~/.config/rebuild/config.json
+    content: |
+      {
+        "configPath": "~/Sources/github.com/ivankovnatsky/nix-config"
+      }
+
+  tasks-cli:
+    path: ~/.config/tasks-cli/config.json
+    content: |
+      {
+        "root": "${notesPath}/Planning/Tasks",
+        "archiveRoot": "${notesPath}/Archive/Tasks"
+      }

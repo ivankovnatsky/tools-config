@@ -3,6 +3,7 @@ vars:
   miniIp: 192.168.50.4
   a3Ip: 192.168.50.6
   a3WifiIp: 192.168.50.11
+  notesPath: ${home}/Notes
   bindAddress: 0.0.0.0
   localAddress: 127.0.0.1
   localBin: ${home}/.local/bin

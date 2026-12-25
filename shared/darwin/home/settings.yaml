@@ -1,5 +1,7 @@
 vars:
+  miniIp: 192.168.50.4
   a3Ip: 192.168.50.6
+  notesPath: ${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes
   toolsConfigPath: ${home}/Sources/github.com/ivankovnatsky/tools-config
   secretsDir: ${home}/.local/state/tools/secrets
   renderedDir: ${secretsDir}/rendered

@@ -1,8 +1,8 @@
 vars:
   externalVolume: /Volumes/Storage
   externalStoragePath: ${externalVolume}/Data
+  backupStoragePath: ${externalStoragePath}
   hostName: Ivans-Mac-mini
-  miniIp: 192.168.50.4
   miniWifiIp: 192.168.50.12
   a3WifiIp: 192.168.50.11
   bindAddress: 0.0.0.0
