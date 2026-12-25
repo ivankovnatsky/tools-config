@@ -2,6 +2,6 @@ mgmt:
   nextdns:
     profiles:
       mooing:
-        profileFile: shared/mooing/home/nextdns/nextdns-profile-mooing.json
+        profileFile: machines/Mooings-MacBook-Air/home/nextdns/nextdns-profile-mooing.json
         apiKeyFile: ${sopsPath:nextdns-api-key}
         profileIdFile: ${sopsPath:nextdns-profile-mooing}

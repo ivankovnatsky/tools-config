@@ -1,4 +1,4 @@
-# macOS settings mini and the mooing laptops share. Host files add their own
+# macOS settings mini and the Air share. Host files add their own
 # domains and list entries; dock.apps stays per host (order differs).
 
 defaults:

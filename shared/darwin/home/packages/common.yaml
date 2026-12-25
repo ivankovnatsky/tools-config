@@ -1,4 +1,4 @@
-# Packages mini and the mooing laptops share. Host files add their own
+# Packages mini and the Air share. Host files add their own
 # entries: maps merge by key, brew lists append.
 
 cargo:

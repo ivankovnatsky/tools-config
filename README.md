@@ -5,19 +5,18 @@ Per-host declarative config consumed by
 `machines/<host>/default.yaml` is a host's entry point and uses `include:` to
 pull in shared configs.
 
-Every layer has the same shape: `machines/<host>/`, `shared/base/` (every
-host), `shared/darwin/` (the Macs) and `shared/mooing/` (the mooing laptops).
-A layer root holds only `default.yaml`, and it holds only `include:`. All config
-sits under `home/` (user scope, targets under `~`) or `system/` (root scope,
-targets under `/`). The layer's tools settings (`vars`, `paths`, `env`,
-`stateFile`) sit in `home/settings.yaml`, included last so they win. Inside
-each, section config sits in dirs named after the section (`files/`,
-`packages/`, `templates/`, `sops/`, `launchd/` or `systemd/`, `defaults/`, ...;
-brew and `mgmt/` run as the user so they sit under `home/`, `users/` under
-`system/`). `shared/`, `machines/Ivans-Mac-mini` and `machines/a3` use the tool
-layout: a dir per tool or topic holding one file per section it needs
-(`system/caddy/` has `files.yaml`, `launchd.yaml`, `sops.yaml`; `home/media/`
-the arr apps and transmission), like nix-config modules. A tool with both scopes gets
+Every layer has the same shape: `machines/<host>/`, `shared/base/` (every host)
+and `shared/darwin/` (the Macs). A layer root holds only `default.yaml`, and it
+holds only `include:`. All config sits under `home/` (user scope, targets under
+`~`) or `system/` (root scope, targets under `/`). The layer's tools settings
+(`vars`, `paths`, `env`, `stateFile`) sit in `home/settings.yaml`, included last
+so they win. Inside each, section config sits in dirs named after the section
+(`files/`, `packages/`, `templates/`, `sops/`, `launchd/` or `systemd/`,
+`defaults/`, ...; brew and `mgmt/` run as the user so they sit under `home/`,
+`users/` under `system/`). `shared/` and every machine use the tool layout: a
+dir per tool or topic holding one file per section it needs (`system/caddy/` has
+`files.yaml`, `launchd.yaml`, `sops.yaml`; `home/media/` the arr apps and
+transmission), like nix-config modules. A tool with both scopes gets
 `home/<tool>/` and `system/<tool>/`. Plain lists and one-offs stay in section
 dirs (`home/packages/`, `home/files/`, `home/defaults/`, ...).
 Files the layer deploys live in `home/dotfiles/` (mirrors `~`) and

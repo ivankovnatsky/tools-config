@@ -1,10 +1,10 @@
-# Packages for the mooing Macs. Entries from shared/base/home/packages/ and
+# Packages for the Air. Entries from shared/base/home/packages/ and
 # shared/darwin/home/packages/ merge in as dict keys; brew lists append.
 #
 # helm-secrets, kubectl-images and kubectl-view-secret come from release
 # archives in home/files/fetch.yaml.
 #
-# No pi packages on the laptops.
+# No pi packages on the Air.
 
 npm:
   packages:

@@ -1,4 +1,4 @@
-# Rendered files for the Mooing laptops. Work identifiers come only from sops.
+# Rendered files for the Air. Work identifiers come only from sops.
 templates:
   npmrc:
     path: ~/.npmrc

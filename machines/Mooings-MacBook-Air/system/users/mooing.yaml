@@ -1,3 +1,4 @@
 users:
   mooing:
     uid: 501
+    shell: /opt/homebrew/bin/fish

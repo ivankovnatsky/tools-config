@@ -3,5 +3,5 @@ templates:
   # (nix-config: supertonicModel and piperVoices activations).
   tts:
     path: ${uvBin}/tts
-    file: shared/mooing/home/dotfiles/local/bin/tts
+    file: machines/Mooings-MacBook-Air/home/dotfiles/local/bin/tts
     mode: "0755"

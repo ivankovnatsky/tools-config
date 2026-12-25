@@ -1,4 +1,4 @@
-# macOS config mini and the mooing laptops share; host files add the rest.
+# macOS config mini and the Air share; host files add the rest.
 # Commented includes: nix-config still manages them.
 include:
   - home/packages/common.yaml
