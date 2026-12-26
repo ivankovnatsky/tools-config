@@ -32,11 +32,11 @@ never split even when big; providers with a single entry share the dir's
 
 ```console
 # Create the GitHub repo
-gh repo create ivankovnatsky/tools-config --private \
+gh repo create ivankovnatsky/tools-config --public --disable-wiki \
   --description "Per-host declarative config for tools"
 
-# Or switch an existing public repo
-gh repo edit ivankovnatsky/tools-config --visibility private \
+# Or switch an existing private repo
+gh repo edit ivankovnatsky/tools-config --visibility public \
   --accept-visibility-change-consequences
 
 # Clone via ghq
@@ -56,10 +56,10 @@ gh repo edit ivankovnatsky/tools-config --default-branch main
 
 A fresh Mac has no Homebrew; tools installs it (and everything else) on the
 first deploy. Only git (Xcode Command Line Tools) and uv are needed first.
-Both repos are private: clone over SSH with a key added to GitHub. sops
-decrypts secrets with `~/.ssh/id_ed25519`: restore that key, or add the new
-key's age recipient to `.sops.yaml` and re-encrypt before the first deploy.
-The key must have no passphrase; tools can't convert a protected one.
+Both repos are public, so cloning needs no key. sops decrypts secrets with
+`~/.ssh/id_ed25519`: restore that key, or add the new key's age recipient to
+`.sops.yaml` and re-encrypt before the first deploy. The key must have no
+passphrase; tools can't convert a protected one.
 
 ```console
 # git comes with the Xcode Command Line Tools; finish the GUI installer
@@ -73,7 +73,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 source "$HOME/.local/bin/env"
 
 # Clone tools where shared/base/default.yaml installs its packages from (toolsPath)
-git clone git@github.com:ivankovnatsky/tools.git ~/Sources/github.com/ivankovnatsky/tools
+git clone https://github.com/ivankovnatsky/tools.git ~/Sources/github.com/ivankovnatsky/tools
 
 # Install tools CLI into an isolated venv (--force reinstalls it after the
 # tools repo changes; --managed-python matches how tools installs itself)
@@ -88,7 +88,7 @@ uv tool install --force --managed-python "git+file://$HOME/Sources/github.com/iv
 #   sudo "$(command -v tools)" deploy --config . --update --scope uv
 
 # Clone this repo
-git clone git@github.com:ivankovnatsky/tools-config.git ~/Sources/github.com/ivankovnatsky/tools-config
+git clone https://github.com/ivankovnatsky/tools-config.git ~/Sources/github.com/ivankovnatsky/tools-config
 cd ~/Sources/github.com/ivankovnatsky/tools-config
 
 # First deploy, `just deploy` plus --machine (this deploy installs just).
