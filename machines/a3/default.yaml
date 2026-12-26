@@ -29,7 +29,7 @@ include:
   - home/packages/common.yaml
   - home/packages/npm.yaml
   - home/packages/uv.yaml
-  # - home/packages/go.yaml
+  - home/packages/go.yaml
   - home/packages/curl-shell.yaml
   # - home/files/fetch.yaml
   - home/files/home.yaml

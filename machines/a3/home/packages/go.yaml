@@ -1,23 +1,24 @@
 go:
   packages:
-    go-grip:
-      source: github.com/chrishrb/go-grip
-      binary: go-grip
-    gwq:
-      source: github.com/d-kuro/gwq/cmd/gwq
-      binary: gwq
-    ggh:
-      source: github.com/byawitz/ggh
-      binary: ggh
-    ghorg:
-      source: github.com/gabrie30/ghorg
-      binary: ghorg
-    q:
-      source: github.com/natesales/q
-      binary: q
     username:
       source: github.com/ivankovnatsky/username
       binary: username
-    xcaddy:
-      source: github.com/caddyserver/xcaddy/cmd/xcaddy
-      binary: xcaddy
+    # For Arch; nix-config owns these on NixOS.
+    # go-grip:
+    #   source: github.com/chrishrb/go-grip
+    #   binary: go-grip
+    # gwq:
+    #   source: github.com/d-kuro/gwq/cmd/gwq
+    #   binary: gwq
+    # ggh:
+    #   source: github.com/byawitz/ggh
+    #   binary: ggh
+    # ghorg:
+    #   source: github.com/gabrie30/ghorg
+    #   binary: ghorg
+    # q:
+    #   source: github.com/natesales/q
+    #   binary: q
+    # xcaddy:
+    #   source: github.com/caddyserver/xcaddy/cmd/xcaddy
+    #   binary: xcaddy
