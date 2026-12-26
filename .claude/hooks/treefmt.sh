@@ -9,7 +9,7 @@ esac
 command -v treefmt >/dev/null || exit 0
 
 cd "$CLAUDE_PROJECT_DIR" || exit 0
-if ! RESULT=$(treefmt "$FILE_PATH" 2>&1); then
+if ! RESULT=$(treefmt --allow-missing-formatter "$FILE_PATH" 2>&1); then
   echo "treefmt failed on $FILE_PATH" >&2
   echo "$RESULT" >&2
   exit 2
