@@ -51,50 +51,50 @@ Each of the first three looks the same inside:
 which must have no passphrase. Restore the old key, or add the new one to
 `.sops.yaml` and encrypt the secrets again.
 
-1. Install git, and finish the installer it opens:
+Install git, and finish the installer it opens:
 
-   ```console
-   xcode-select --install
-   ```
+```console
+xcode-select --install
+```
 
-2. Install [uv](https://docs.astral.sh/uv/):
+Install [uv](https://docs.astral.sh/uv/):
 
-   ```console
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   source "$HOME/.local/bin/env"
-   ```
+```console
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source "$HOME/.local/bin/env"
+```
 
-3. Get both repos and install `tools`. Keep these paths, the config expects them:
+Get both repos and install `tools`. Keep these paths, the config expects them:
 
-   ```console
-   mkdir -p ~/Sources/github.com/ivankovnatsky
-   cd ~/Sources/github.com/ivankovnatsky
-   git clone https://github.com/ivankovnatsky/tools.git
-   git clone https://github.com/ivankovnatsky/tools-config.git
-   uv tool install --managed-python "git+file://$PWD/tools"
-   ```
+```console
+mkdir -p ~/Sources/github.com/ivankovnatsky
+cd ~/Sources/github.com/ivankovnatsky
+git clone https://github.com/ivankovnatsky/tools.git
+git clone https://github.com/ivankovnatsky/tools-config.git
+uv tool install --managed-python "git+file://$PWD/tools"
+```
 
-4. Deploy, using the folder name under `machines/`. Run it twice, because Homebrew is
-   only found on the second run:
+Deploy, using the folder name under `machines/`. Run it twice, because Homebrew is only
+found on the second run:
 
-   ```console
-   cd tools-config
-   sudo "$(command -v tools)" deploy --config . --machine <machine>
-   ```
+```console
+cd tools-config
+sudo "$(command -v tools)" deploy --config . --machine <machine>
+```
 
-   This also sets the hostname, so later `just deploy` is enough.
+This also sets the hostname, so later `just deploy` is enough.
 
-5. Give `/bin/bash` Full Disk Access, or background jobs can't reach external disks
-   and iCloud Drive. Open System Settings > Privacy & Security > Full Disk Access,
-   press +, then Cmd-Shift-G, and enter `/bin/bash`. Restart jobs that failed before
-   that:
+Give `/bin/bash` Full Disk Access, or background jobs can't reach external disks
+and iCloud Drive. Open System Settings > Privacy & Security > Full Disk Access,
+press +, then Cmd-Shift-G, and enter `/bin/bash`. Restart jobs that failed before
+that:
 
-   ```console
-   launchctl kickstart -k gui/$(id -u)/com.ivankovnatsky.<job>
-   ```
+```console
+launchctl kickstart -k gui/$(id -u)/com.ivankovnatsky.<job>
+```
 
 After changing `tools` itself, commit there and install it again by adding `--force`
-to the install command in step 3.
+to the `uv tool install` command above.
 
 ## Check on GitHub
 
