@@ -1,5 +1,10 @@
 dock:
   apps:
+    - /Applications/Rex.app
+    - /Applications/Google Chrome.app
+    - /Applications/Bitwarden.app
+    - /Applications/Obsidian.app
+    - spacer
     - /System/Applications/Apps.app
     - /Applications/Safari.app
     - /System/Applications/Messages.app
@@ -15,12 +20,8 @@ dock:
     - /System/Applications/Utilities/Activity Monitor.app
     - /System/Applications/Passwords.app
     - spacer
-    - /Applications/Rex.app
     - /Applications/kitty.app
-    - /Applications/Google Chrome.app
     - /Applications/Firefox Developer Edition.app
-    - /Applications/Bitwarden.app
-    - /Applications/Obsidian.app
     - /Applications/TaskForge.app
     - /Applications/WhatsApp.app
     - /Applications/Signal.app
