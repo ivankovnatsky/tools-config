@@ -2,6 +2,7 @@
 brew:
   brews:
     - autossh
+    - betterleaks
     - black
     - name: dnsmasq
       restartUnits: [launchd:com.ivankovnatsky.dnsmasq]
@@ -31,6 +32,7 @@ brew:
       restartUnits: [launchd:com.ivankovnatsky.transmission]
     # nvim-treesitter compiles parsers with it.
     - tree-sitter-cli
+    - trufflehog
     - unison
     # arch-wiki-sync: bsdtar runs zstd for .pkg.tar.zst.
     - zstd
