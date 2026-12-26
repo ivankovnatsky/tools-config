@@ -21,20 +21,11 @@ jobs:
           - machine: a3
             platform: linux
     steps:
-      - name: Require the tools repo token
-        env:
-          TOOLS_GITHUB_TOKEN: ${{ secrets.TOOLS_GITHUB_TOKEN }}
-        run: |
-          if [ -z "$TOOLS_GITHUB_TOKEN" ]; then
-            echo "::error::Repository secret TOOLS_GITHUB_TOKEN is not set"
-            exit 1
-          fi
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
           repository: ivankovnatsky/tools
           ref: ${{ env.TOOLS_REV }}
-          token: ${{ secrets.TOOLS_GITHUB_TOKEN }}
           path: .tools
           persist-credentials: false
       - name: Put the tools checkout at toolsPath
@@ -58,20 +49,11 @@ jobs:
           - machine: a3
             platform: linux
     steps:
-      - name: Require the tools repo token
-        env:
-          TOOLS_GITHUB_TOKEN: ${{ secrets.TOOLS_GITHUB_TOKEN }}
-        run: |
-          if [ -z "$TOOLS_GITHUB_TOKEN" ]; then
-            echo "::error::Repository secret TOOLS_GITHUB_TOKEN is not set"
-            exit 1
-          fi
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
           repository: ivankovnatsky/tools
           ref: ${{ env.TOOLS_REV }}
-          token: ${{ secrets.TOOLS_GITHUB_TOKEN }}
           path: .tools
           persist-credentials: false
       - name: Put the tools checkout at toolsPath
@@ -80,7 +62,7 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/.tools" "$HOME/Sources/github.com/ivankovnatsky/tools"
       - uses: cachix/install-nix-action@v31
         with:
-          github_access_token: ${{ secrets.TOOLS_GITHUB_TOKEN }}
+          github_access_token: ${{ github.token }}
       - run: >-
           nix run "github:ivankovnatsky/tools/${TOOLS_REV}#tools" --
           validate "machines/${{ matrix.machine }}/default.yaml"
