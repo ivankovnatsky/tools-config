@@ -4,7 +4,8 @@ hs.fnutils.each({
   { key = "1", app = "Finder" },
   { key = "2", app = ext.host.isMini and "kitty" or "Rex" },
   { key = "3", app = "Google Chrome" },
-  { key = "4", app = ext.host.isMini and "Cursor" or "Firefox Developer Edition" },
+  { key = "4", app = "Bitwarden" },
+  { key = "5", app = "Obsidian" },
   { key = "9", app = "System Settings" }
 }, function(object)
   hs.hotkey.bind(mash, object.key, function()
