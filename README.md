@@ -108,17 +108,10 @@ gh run list -R ivankovnatsky/tools-config -L 3
 
 ## Repo setup
 
-For creating the repo again from scratch:
+Create repo:
 
 ```console
 gh repo create ivankovnatsky/tools-config --public --disable-wiki \
   --description "Per-host declarative config for tools"
 git push -u origin main
-```
-
-To make an existing private repo public:
-
-```console
-gh repo edit ivankovnatsky/tools-config --visibility public \
-  --accept-visibility-change-consequences
 ```
