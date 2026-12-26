@@ -100,6 +100,7 @@ if test "$TERM" != dumb; and command -q starship
 end
 
 if command -q carapace
+    set -gx CARAPACE_MATCH CASE_INSENSITIVE
     carapace _carapace fish | source
 end
 
