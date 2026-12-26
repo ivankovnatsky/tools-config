@@ -47,7 +47,6 @@ brew:
     - git-delta
     - git-extras
     - git-filter-repo
-    - gitleaks
     - gnu-tar
     - gnupg
     - go
