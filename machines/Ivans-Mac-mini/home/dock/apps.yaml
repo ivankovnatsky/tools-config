@@ -1,5 +1,10 @@
 dock:
   apps:
+    - /Applications/kitty.app
+    - /Applications/Google Chrome.app
+    - /Applications/Bitwarden.app
+    - /Applications/Obsidian.app
+    - spacer
     - /System/Applications/Apps.app
     - /Applications/Safari.app
     - /System/Applications/Messages.app
@@ -18,10 +23,6 @@ dock:
     - /System/Applications/Utilities/Activity Monitor.app
     - /System/Applications/Passwords.app
     - spacer
-    - /Applications/kitty.app
     - /Applications/Firefox Developer Edition.app
-    - /Applications/Google Chrome.app
-    - /Applications/Bitwarden.app
-    - /Applications/Obsidian.app
     - /Applications/TaskForge.app
     - /Applications/WhatsApp.app
