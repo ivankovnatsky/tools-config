@@ -48,8 +48,7 @@ brew:
     - git-extras
     - git-filter-repo
     - gitleaks
-    # backup-home --tar gnutar runs gtar.
-    # - gnu-tar
+    - gnu-tar
     - gnupg
     - go
     - gofumpt
