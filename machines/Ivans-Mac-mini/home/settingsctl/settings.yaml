@@ -10,4 +10,4 @@ settingsctl:
     - sops-install-secrets
   # Only reports when Location Services is off.
   locationInit: true
-  defaultBrowser: safari
+  defaultBrowser: chrome
