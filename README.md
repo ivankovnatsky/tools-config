@@ -115,3 +115,7 @@ gh repo create ivankovnatsky/tools-config --public --disable-wiki \
   --description "Per-host declarative config for tools"
 git push -u origin main
 ```
+
+## License
+
+[MIT](LICENSE)
