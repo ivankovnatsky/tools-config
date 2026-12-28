@@ -1,3 +1,5 @@
+# Goes live with system/open-webui/files.yaml, which gives its /storage dir to the
+# open-webui user.
 systemd:
   system:
     # AUR open-webui serves on 8080 and its wrapper takes no arguments; Caddy

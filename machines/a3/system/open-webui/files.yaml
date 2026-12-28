@@ -1,0 +1,8 @@
+# Not included from machines/a3/default.yaml until the first aur deploy
+# (system/packages/aur.yaml) has installed open-webui and its open-webui user;
+# tmpfiles fails on an unknown user.
+files:
+  - target: /etc/tmpfiles.d/open-webui-a3.conf
+    source: machines/a3/system/etc/tmpfiles.d/open-webui-a3.conf
+    mode: "0644"
+    onChange: systemd-tmpfiles --create /etc/tmpfiles.d/open-webui-a3.conf
