@@ -4,6 +4,7 @@ dock:
     - /Applications/Google Chrome.app
     - /Applications/Bitwarden.app
     - /Applications/Obsidian.app
+    - /System/Applications/System Settings.app
     - spacer
     - /System/Applications/Apps.app
     - /Applications/Safari.app
@@ -17,7 +18,6 @@ dock:
     - /System/Applications/Podcasts.app
     - /System/Applications/App Store.app
     - /System/Applications/iPhone Mirroring.app
-    - /System/Applications/System Settings.app
     - spacer
     - /System/Applications/Utilities/Terminal.app
     - /System/Applications/Utilities/Activity Monitor.app
