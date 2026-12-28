@@ -5,3 +5,4 @@ files:
   - target: /etc/tmpfiles.d/ollama-a3.conf
     source: machines/a3/system/etc/tmpfiles.d/ollama-a3.conf
     mode: "0644"
+    onChange: systemd-tmpfiles --create /etc/tmpfiles.d/ollama-a3.conf
