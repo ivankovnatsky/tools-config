@@ -97,6 +97,8 @@ files:
   # - target: ~/.local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
   #   source: machines/a3/home/dotfiles/local/share/ksysguard/sensorfaces/local.textonly.compact/contents/ui/GroupedText.qml
   #   mode: "0644"
+  # Only after the first Plasma login: the hook needs a running plasmashell, and
+  # a failed hook skips the root phase.
   # - target: ~/.config/plasma-workspace/systemmonitor-colors.js
   #   source: machines/a3/home/dotfiles/config/plasma-workspace/systemmonitor-colors.js
   #   mode: "0644"
