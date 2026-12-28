@@ -4,6 +4,7 @@ dock:
     - /Applications/Google Chrome.app
     - /Applications/Bitwarden.app
     - /Applications/Obsidian.app
+    - /Applications/Microsoft Teams.app
     - spacer
     - /System/Applications/Apps.app
     - /Applications/Safari.app
@@ -25,7 +26,6 @@ dock:
     - /Applications/TaskForge.app
     - /Applications/WhatsApp.app
     - /Applications/Signal.app
-    - /Applications/Microsoft Teams.app
     - /Applications/Microsoft Outlook.app
     - /Applications/Microsoft Excel.app
     - /Applications/Microsoft Word.app
