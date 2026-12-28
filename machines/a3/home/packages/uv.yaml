@@ -13,3 +13,8 @@ uv:
     # Off: nix-config installs them.
     # markitdown: {}
     # grip: {}
+    # dbus-python builds against the Arch dbus and glib2 headers.
+    # settingsctl:
+    #   source: git+file://${toolsPath}#subdirectory=packages/settingsctl
+    #   binary: settings
+    #   restartUnits: [systemd-user:settings-daemon.service]

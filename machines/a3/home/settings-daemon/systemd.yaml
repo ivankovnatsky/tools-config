@@ -1,5 +1,5 @@
 # Not included from machines/a3/default.yaml yet: goes live with the other a3 units
-# (see system/systemd/base.yaml).
+# (see system/systemd/base.yaml), once home/packages/uv.yaml installs settingsctl.
 systemd:
   user:
     settings-daemon.service:
