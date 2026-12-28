@@ -14,6 +14,7 @@ ext = {
 local isMini = "${hostName}" == "Ivans-Mac-mini"
 ext.host = {
   isMini = isMini,
+  browser = "${defaultBrowserApp}",
   extraDisks = isMini and {
     { icon = "\u{F01BC}", path = "${externalVolume}" },
   } or {},

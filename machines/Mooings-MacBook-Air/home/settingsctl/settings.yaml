@@ -17,4 +17,4 @@ settingsctl:
     - /Applications/NextDNS.app
   # Every deploy, as nix-config's activation was; skips when already at the model's mode.
   scalingInit: true
-  defaultBrowser: chrome
+  defaultBrowser: ${defaultBrowser}

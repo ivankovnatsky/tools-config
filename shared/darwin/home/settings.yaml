@@ -7,6 +7,9 @@ vars:
   renderedDir: ${secretsDir}/rendered
   # pi auth.json; hosts whose tools sops renders it set ${sopsPath:anthropic-api-key}.
   anthropicApiKeyFile: ${home}/.config/sops-nix/secrets/anthropic-api-key
+  # Same browser twice: the defaultbrowser CLI name and the app name.
+  defaultBrowser: chrome
+  defaultBrowserApp: Google Chrome
 
 paths:
   uv: /opt/homebrew/bin
