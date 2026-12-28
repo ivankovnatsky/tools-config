@@ -1,10 +1,11 @@
 # Not included from machines/a3/default.yaml until the first aur deploy
 # (system/packages/aur.yaml) has installed postgresql16 and its postgres user;
-# tmpfiles fails on an unknown user. Then append to system/files/system.yaml.
+# tmpfiles fails on an unknown user.
 files:
   - target: /etc/tmpfiles.d/postgresql-a3.conf
     source: machines/a3/system/etc/tmpfiles.d/postgresql-a3.conf
     mode: "0644"
+    onChange: systemd-tmpfiles --create /etc/tmpfiles.d/postgresql-a3.conf
   - target: /etc/postgresql16/postgresql.conf
     source: machines/a3/system/etc/postgresql16/postgresql.conf
     mode: "0644"
