@@ -1,0 +1,9 @@
+# Not included from machines/a3/default.yaml: goes live with
+# system/dns/systemd.yaml and system/dns/templates.yaml (dnsmasq-domain.conf);
+# dnsmasq exits without its included file.
+files:
+  - target: /etc/dnsmasq.conf
+    source: machines/a3/system/etc/dnsmasq.conf
+    mode: "0644"
+    # The conf-file include is rendered by root sops, which runs after files.
+    check: grep -v '^conf-file=' %s | dnsmasq --test -C /dev/stdin

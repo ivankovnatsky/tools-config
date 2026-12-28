@@ -1,14 +1,7 @@
-# Not included from machines/a3/default.yaml: append to system/files/system.yaml once
-# system/dns/systemd.yaml (dnsmasq, stubby) and system/dns/templates.yaml
-# (dnsmasq-domain.conf, stubby.yml) are live. Earlier, resolved would point
-# at a dnsmasq that is not running, and dnsmasq exits without its included
-# file: no DNS after boot.
+# Not included from machines/a3/default.yaml until dnsmasq and stubby run
+# (system/dns/dnsmasq.yaml, system/dns/systemd.yaml): resolved would point at a
+# dnsmasq that is not running, so no DNS after boot.
 files:
-  - target: /etc/dnsmasq.conf
-    source: machines/a3/system/etc/dnsmasq.conf
-    mode: "0644"
-    # The conf-file include is rendered by root sops, which runs after files.
-    check: grep -v '^conf-file=' %s | dnsmasq --test -C /dev/stdin
   # Manual: no validator. Deploy by hand with a console open; resolved has no
   # FallbackDNS, so a bad file here leaves the host without DNS.
   - target: /etc/systemd/resolved.conf.d/a3.conf
