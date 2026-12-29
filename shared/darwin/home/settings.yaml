@@ -1,4 +1,9 @@
 vars:
+  # Right after the old one quits, macOS can refuse to open it (error -600), so retry.
+  restartHammerspoon: >-
+    pkill -x Hammerspoon;
+    for i in 1 2 3 4 5 6 7 8 9 10; do pgrep -xq Hammerspoon || break; sleep 0.5; done;
+    for i in 1 2 3 4 5; do open -g -a Hammerspoon && exit; sleep 1; done; exit 1
   miniIp: 192.168.50.4
   a3Ip: 192.168.50.6
   notesPath: ${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes
