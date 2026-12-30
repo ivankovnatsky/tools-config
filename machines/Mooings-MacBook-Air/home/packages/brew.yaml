@@ -51,6 +51,7 @@ brew:
     - coconutbattery
     - google-chrome
     - microsoft-teams
+    - mullvad-vpn
     - rex-app
     - session-manager-plugin
     - signal
