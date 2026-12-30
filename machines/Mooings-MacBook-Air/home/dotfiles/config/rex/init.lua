@@ -18,3 +18,6 @@ end
 for _, dir in ipairs({ "left", "down", "up", "right" }) do
   rex.bind("ctrl+shift+" .. dir, "pane.focus", { direction = dir })
 end
+
+-- Paste, as well as cmd+v.
+rex.bind("ctrl+shift+v", "pane.paste")
