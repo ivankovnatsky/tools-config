@@ -6,6 +6,7 @@ dock:
     - /Applications/Bitwarden.app
     - /Applications/Obsidian.app
     - /Applications/Microsoft Teams.app
+    - /System/Applications/Reminders.app
     - /System/Applications/System Settings.app
     - spacer
     - /System/Applications/Apps.app
