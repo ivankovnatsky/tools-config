@@ -5,7 +5,6 @@ source $common_source
 
 load-env {
     GOPATH: "${home}/.go"
-    TASKFORGE_VAULT: "${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"
     UV_TOOL_BIN_DIR: "${localBin}"
     UV_TOOL_DIR: "${home}/.local/share/uv/tools"
     GPG_TTY: (do { ^tty } | complete | get stdout | str trim)

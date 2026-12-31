@@ -24,7 +24,6 @@ dock:
     - spacer
     - /Applications/kitty.app
     - /Applications/Firefox Developer Edition.app
-    - /Applications/TaskForge.app
     - /Applications/WhatsApp.app
     - /Applications/Signal.app
     - /Applications/Microsoft Outlook.app

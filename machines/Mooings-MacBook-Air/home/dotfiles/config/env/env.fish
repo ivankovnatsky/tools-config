@@ -10,7 +10,6 @@ and source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
 test -f ~/.config/env/common.fish; and source ~/.config/env/common.fish
 
 set -gx GOPATH ${home}/.go
-set -gx TASKFORGE_VAULT "${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"
 set -gx UV_TOOL_BIN_DIR ${localBin}
 set -gx UV_TOOL_DIR ${home}/.local/share/uv/tools
 
