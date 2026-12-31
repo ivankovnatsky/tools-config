@@ -1,5 +1,6 @@
 dock:
   restart: true
+  # alt+N opens the Nth app (Finder is 1): change it with hammerspoon/modules/apps.lua.
   apps:
     - /Applications/kitty.app
     - /Applications/Google Chrome.app
