@@ -12,7 +12,6 @@ fi
 export GOPATH="${home}/.go"
 export CARGO_HOME="${home}/.cargo"
 export CARGO_INSTALL_ROOT="${home}/.local"
-export TASKFORGE_VAULT="${home}/Notes"
 export UV_TOOL_BIN_DIR="${uvBin}"
 export UV_TOOL_DIR="${home}/.local/share/uv/tools"
 export UV_PYTHON_PREFERENCE="only-managed"

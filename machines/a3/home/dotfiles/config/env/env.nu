@@ -7,7 +7,6 @@ load-env {
     GOPATH: "${home}/.go"
     CARGO_HOME: "${home}/.cargo"
     CARGO_INSTALL_ROOT: "${home}/.local"
-    TASKFORGE_VAULT: "${home}/Notes"
     UV_TOOL_BIN_DIR: "${uvBin}"
     UV_TOOL_DIR: "${home}/.local/share/uv/tools"
     UV_PYTHON_PREFERENCE: "only-managed"

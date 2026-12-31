@@ -12,7 +12,6 @@ end
 set -gx GOPATH ${home}/.go
 set -gx CARGO_HOME ${home}/.cargo
 set -gx CARGO_INSTALL_ROOT ${home}/.local
-set -gx TASKFORGE_VAULT ${home}/Notes
 set -gx UV_TOOL_BIN_DIR ${uvBin}
 set -gx UV_TOOL_DIR ${home}/.local/share/uv/tools
 set -gx UV_PYTHON_PREFERENCE only-managed
