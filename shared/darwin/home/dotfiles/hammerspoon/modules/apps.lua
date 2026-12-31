@@ -1,13 +1,14 @@
 local mash = { "alt" }
 
+-- alt+N follows the Dock order (Finder is 1): change it with machines/*/home/dock/apps.yaml.
 hs.fnutils.each({
   { key = "1", app = "Finder" },
   { key = "2", app = ext.host.isMini and "kitty" or "Rex" },
   { key = "3", app = ext.host.browser },
   { key = "4", app = "Bitwarden" },
   { key = "5", app = "Obsidian" },
-  { key = "6", app = "Microsoft Teams" },
-  { key = "7", app = "Reminders" },
+  { key = "6", app = ext.host.isMini and "Reminders" or "Microsoft Teams" },
+  not ext.host.isMini and { key = "7", app = "Reminders" } or nil,
   { key = "9", app = "System Settings" }
 }, function(object)
   hs.hotkey.bind(mash, object.key, function()
