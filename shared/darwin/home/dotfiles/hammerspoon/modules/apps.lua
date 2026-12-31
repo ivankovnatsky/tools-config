@@ -7,6 +7,7 @@ hs.fnutils.each({
   { key = "4", app = "Bitwarden" },
   { key = "5", app = "Obsidian" },
   { key = "6", app = "Microsoft Teams" },
+  { key = "7", app = "Reminders" },
   { key = "9", app = "System Settings" }
 }, function(object)
   hs.hotkey.bind(mash, object.key, function()
