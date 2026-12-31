@@ -8,7 +8,6 @@ load-env {
     CARGO_HOME: "${externalStoragePath}/.cargo"
     CARGO_INSTALL_ROOT: "${externalStoragePath}/.local"
     HF_HOME: "${externalStoragePath}/.cache/huggingface"
-    TASKFORGE_VAULT: "${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"
     UV_PYTHON_INSTALL_DIR: "${externalStoragePath}/.local/share/uv/python"
     UV_TOOL_BIN_DIR: "${externalStoragePath}/.local/bin"
     UV_TOOL_DIR: "${externalStoragePath}/.local/share/uv/tools"
