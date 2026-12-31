@@ -30,10 +30,6 @@ files:
     source: "shared/darwin/home/dotfiles/Library/Application Support/Firefox/profiles.ini"
     mode: "0644"
     backup: false
-  # Vimium.
-  - target: "~/Library/Application Support/Google/Chrome/External Extensions/dbepggeogbaibhgnhhndojpepiihcmeb.json"
-    source: "machines/Mooings-MacBook-Air/home/dotfiles/Library/Application Support/Google/Chrome/External Extensions/dbepggeogbaibhgnhhndojpepiihcmeb.json"
-    mode: "0644"
   # Own scripts
   - target: ${localBin}/terminal-app-profile
     source: machines/Mooings-MacBook-Air/home/dotfiles/local/bin/terminal-app-profile
