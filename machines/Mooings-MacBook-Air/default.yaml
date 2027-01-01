@@ -27,8 +27,6 @@ include:
   - home/icloud/launchd.yaml
   - home/mac-mouse-fix/launchd.yaml
   - home/mise/templates.yaml
-  - home/neru/files.yaml
-  - home/neru/launchd.yaml
   - home/nextdns/sops.yaml
   - home/nextdns/fetch.yaml
   - home/nextdns/launchd.yaml

@@ -1,6 +1,6 @@
 files:
   - target: ~/.config/neru/config.toml
-    source: machines/Mooings-MacBook-Air/home/dotfiles/config/neru/config.toml
+    source: shared/darwin/home/dotfiles/config/neru/config.toml
     mode: "0644"
     # Restart so every change applies; fails harmlessly when the agent isn't loaded yet.
     onChange: launchctl kickstart -k "gui/$(id -u)/com.y3owk1n.neru" || true

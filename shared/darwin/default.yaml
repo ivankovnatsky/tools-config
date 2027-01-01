@@ -21,6 +21,8 @@ include:
   - home/settingsctl/settings.yaml
   # - system/settingsctl/settings.yaml
   - home/mac-mouse-fix/plist.yaml
+  - home/neru/files.yaml
+  - home/neru/launchd.yaml
   - home/launchd/label-prefix.yaml
   - home/icloud/launchd.yaml
   - home/settings.yaml

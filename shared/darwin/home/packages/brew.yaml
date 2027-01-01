@@ -3,9 +3,11 @@
 brew:
   taps:
     - openclaw/homebrew-tap
+    - y3owk1n/homebrew-tap
   trust:
     taps:
       - openclaw/tap
+      - y3owk1n/tap
   environment:
     HOMEBREW_NO_ENV_HINTS: "1"
   onActivation:
@@ -134,3 +136,4 @@ brew:
     - mac-mouse-fix
     - obsidian
     - whatsapp
+    - y3owk1n/tap/neru
