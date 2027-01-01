@@ -1,5 +1,10 @@
 # Commented entries: nix-config still installs those packages.
 brew:
+  taps:
+    - ivankovnatsky/homebrew-tap
+  trust:
+    taps:
+      - ivankovnatsky/tap
   brews:
     - autossh
     - betterleaks
@@ -22,6 +27,7 @@ brew:
     # - odt2txt
     - name: rabbitmq
       restartUnits: [launchd:com.ivankovnatsky.rabbitmq]
+    - ivankovnatsky/tap/rems
     # - sevenzip
     - name: stubby
       restartUnits: [launchd:com.ivankovnatsky.stubby]
