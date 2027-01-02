@@ -41,4 +41,6 @@ templates:
         retry_delays: [30, 300, 1800]
         reconnect_delay: 5
       kafka: { enabled: false }
+      notifications:
+        webhook_file: ${sopsPath:discord-webhook-notifications}
       log_level: INFO
