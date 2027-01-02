@@ -7,5 +7,7 @@ defaults:
       PreferSampleRateMultiples: false
       com.vincent-neo.LosslessSwitcher-Key-BitDepthDetection: true
       com.vincent-neo.LosslessSwitcher-Key-UserPreferIconStatusBarItem: false
+    com.apple.Safari:
+      WBSAutoDarkModeEnabled: true
     com.apple.campo:
       NSStatusItem VisibleCC Item-0: false
