@@ -9,8 +9,8 @@ launchd:
           set -e
           echo "Starting pmset management..."
 
-          echo "Setting auto restart on power connect: enabled"
-          /usr/bin/pmset -a autorestartatconnect 1
+          echo "Setting auto restart on power connect: disabled"
+          /usr/bin/pmset -a autorestartatconnect 0
 
           echo "Verifying power mode settings:"
           /usr/bin/pmset -g custom
